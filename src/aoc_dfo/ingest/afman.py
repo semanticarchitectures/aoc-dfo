@@ -21,7 +21,9 @@ anchor             what                                            kind
 
 Text is what ``pdftotext -layout`` extracts, with running headers removed and lines joined. It is
 not corrected: the PDF's own glitches (e.g. "Genera2l") are kept so a quotation matches the source.
-Most figures are images; their text is not extracted here (see MANIFEST ``figures_without_text``).
+Most figures are images, so only their captions extract. Hand transcriptions of them live in
+``corpus/text/AFMAN-13-1AOCV3/figures/fig-<n>.md`` and are added as separate segments
+``fig-<n>-transcribed`` (kind ``figure-transcription``), so a citation shows it is a transcription.
 """
 
 from __future__ import annotations
@@ -45,6 +47,7 @@ URL = ("https://static.e-publishing.af.mil/production/1/af_a3/publication/"
 SHA256 = "d96d11dc35eb6ca66b3bbafeef472a25e504b2d022a71ee745cb86ebbc0f99a3"
 RAW_PATH = REPO_ROOT / "corpus" / "raw" / SOURCE_ID / "afman13-1aocv3_.pdf"
 OUT_DIR = REPO_ROOT / "corpus" / "text" / SOURCE_ID
+FIGURES_DIR = OUT_DIR / "figures"
 
 RUNNING_HEADER = re.compile(r"^\s*(\d+\s+)?AFMAN13-1AOCV3\s+25 JUNE 2024(\s+\d+)?\s*$")
 PARA = re.compile(r"^\s*(\d+(?:\.\d+)+)\.\s+(.*)$")
@@ -234,8 +237,31 @@ def segment(page_lines: list[list[str]]) -> tuple[list[Seg], dict]:
     return [s for s in segs if s.text], notes
 
 
+def add_transcriptions(segs: list[Seg], fig_dir: Path = FIGURES_DIR) -> list[str]:
+    """Insert ``fig-<n>-transcribed`` after each ``fig-<n>`` that has a transcription file. The
+    file's first line must repeat the extracted caption, so a transcription cannot be attached to
+    the wrong figure."""
+    added = []
+    out: list[Seg] = []
+    for s in segs:
+        out.append(s)
+        path = fig_dir / f"{s.anchor}.md"
+        if s.kind != "figure" or not path.exists():
+            continue
+        lines = path.read_text(encoding="utf-8").strip().splitlines()
+        title = lines[0].lstrip("# ").strip()
+        if not s.text.startswith(title):
+            raise ValueError(f"{path.name}: heading {title!r} is not the caption of {s.anchor}")
+        out.append(Seg(f"{s.anchor}-transcribed", "figure-transcription", s.page,
+                       "\n".join([title, *lines[1:]]).strip()))
+        added.append(s.anchor)
+    segs[:] = out
+    return added
+
+
 def build(pdf: Path, out: Path = OUT_DIR) -> dict:
     segs, notes = segment(pages(pdf))
+    notes["figures_transcribed"] = add_transcriptions(segs)
     out.mkdir(parents=True, exist_ok=True)
     with (out / "segments.jsonl").open("w", encoding="utf-8", newline="\n") as f:
         for s in segs:
