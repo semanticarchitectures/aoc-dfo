@@ -235,8 +235,9 @@ sources:
     notes: >-
       Official host (WHS FOIA reading room), so no R1.6 amendment needed. Title page checked
       2026-11-11: "Joint Publication 3-60, Joint Targeting, 28 September 2018"; 133 pp. A scanned
-      copy with OCR text (OmniPage), so extracted text has OCR errors; ingest must flag them.
-      Downloaded by browser.
+      copy with OCR text (OmniPage). Ingested 2026-11-29 to corpus/text/JP-3-60-2018 with OCR
+      corrections (corrections.yaml, each checked against the page image) and its 23 figures
+      transcribed. Downloaded by browser.
 
   - id: JP-3-09
     title: "JP 3-09, Joint Fires"

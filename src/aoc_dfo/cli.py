@@ -96,6 +96,11 @@ def cmd_ingest(args: argparse.Namespace) -> int:
 
         m = afman.build(afman.fetch())
         print(f"{m['source_id']}: {m['counts']}")
+    elif args.source == "jp-3-60":
+        from .ingest import jointpub
+
+        m = jointpub.build(jointpub.JP_3_60_2018)
+        print(f"{m['source_id']}: {m['counts']} ({m['corrections_applied']} OCR corrections)")
     return 0
 
 
@@ -122,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("validate", help="run SHACL provenance shapes").set_defaults(func=cmd_validate)
     sub.add_parser("citations", help="check every citation resolves to an ingested anchor").set_defaults(func=cmd_citations)
     i = sub.add_parser("ingest", help="ingest a registered source into anchored text or tables")
-    i.add_argument("source", choices=["niem", "afman-v3"])
+    i.add_argument("source", choices=["niem", "afman-v3", "jp-3-60"])
     i.set_defaults(func=cmd_ingest)
     s = sub.add_parser("site", help="build the GitHub Pages site that w3id IRIs redirect to")
     s.add_argument("--out", default="site")
