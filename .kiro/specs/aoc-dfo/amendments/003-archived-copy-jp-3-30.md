@@ -19,8 +19,13 @@ R1.6 gains one exception, for JP 3-30 only:
 > THE system SHALL ingest a source only from an official government or standards-body release, and
 > SHALL NOT ingest unofficial mirrors, EXCEPT the 25 Jul 2019 edition of JP 3-30 (registry id
 > `JP-3-30-2019`), which MAY be ingested from a non-government archive WHEN its title page shows
-> that edition and date and a public-release distribution statement, and its host, retrieval date
-> and SHA-256 are recorded in the registry.
+> that edition and date, the publication itself states that access to it is unrestricted (a
+> distribution statement, or the joint publications' standard "access to unclassified publications
+> is unrestricted"), and its host, retrieval date and SHA-256 are recorded in the registry.
+
+*Revised 2026-11-29 (Kevin):* the 2019 cover carries no distribution statement; the
+"Distribution of Publications" paragraph in the back matter is accepted in its place. Checked
+2026-11-11 on the downloaded copy.
 
 ## How the provenance is recorded
 
