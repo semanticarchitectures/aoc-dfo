@@ -1,0 +1,34 @@
+id,label,alt_label,context,citation,note
+AOCCommanderRole,AOC Commander/Director,AOC/CC,AirOperationsCenter,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.3,
+WeaponSystemManagerRole,Weapon System Manager,WSM,AirOperationsCenter,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.10.1,AOC/CC's staff.
+ConfigurationManagerRole,Configuration Manager,CM,AirOperationsCenter,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.10.2,AOC/CC's staff.
+InformationSecuritySystemOfficerRole,Information Security System Officer,ISSO,AirOperationsCenter,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.10.3,Title as printed in 2.3.10.3.
+AOCLegalAdvisorRole,AOC Legal Advisor,,AirOperationsCenter,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.7,
+StrategyDivisionChiefRole,Strategy Division Chief,SRD Chief,StrategyDivision,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.1,
+StrategyPlansTeamChiefRole,Strategy Plans Team Chief,,StrategyPlansTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.2.1,
+StrategyGuidanceTeamChiefRole,Strategy Guidance Team Chief,,StrategyGuidanceTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.3.1,
+OperationalAssessmentTeamChiefRole,Operational Assessment Team Chief,,OperationalAssessmentTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.4.1,
+CombatPlansDivisionChiefRole,Combat Plans Division Chief,CPD Chief,CombatPlansDivision,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.1,
+TETChiefRole,TET Chief,,TargetingEffectsTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.2.2,
+MAAPChiefRole,MAAP Chief,,MasterAirAttackPlanTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.3.1,
+C2PlansChiefRole,C2 Plans Chief,,C2PlanningTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.4.1,
+ATOProductionTeamChiefRole,ATO Production Team Chief,,ATOProductionTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.5.1,
+CombatOperationsDivisionChiefRole,COD Chief,,CombatOperationsDivision,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.1,5.5.1 names the COD Chief and the CCO together.
+ChiefOfCombatOperationsRole,Chief of Combat Operations,CCO,CombatOperationsDivision,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.1 https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.6,2.3.6: there may be more than one CCO.
+SeniorOffensiveDutyOfficerRole,Senior Offensive Duty Officer,SODO,OffensiveOperationsTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.1,
+OffensiveDutyOfficerRole,Offensive Duty Officer,ODO,OffensiveOperationsTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.3,
+SeniorAirDefenseOfficerRole,Senior Air Defense Officer,SADO,DefensiveOperationsTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.1,
+C2DutyOfficerRole,C2 Duty Officer,,DefensiveOperationsTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.5,
+SeniorIntelligenceDutyOfficerRole,Senior Intelligence Duty Officer,SIDO,SeniorIntelligenceDutyOfficerTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.4.1,
+ComponentJDNOEquivalentRole,Component JDNO Equivalent,CJE,CJETeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1,
+ChiefOfISRDivisionRole,"Chief of Intelligence, Surveillance, and Reconnaissance Division",CISR,ISRDivision,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.1,
+ACFTeamChiefRole,ACF Team Chief,,AnalysisCorrelationFusionTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.1,
+TGTTATeamChiefRole,TGT/TA Team Chief,,TargetsTacticalAssessmentTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.3.1,
+ISROperationsTeamChiefRole,ISR Operations Team Chief,,ISROperationsTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.4.1,
+AirMobilityDivisionChiefRole,Air Mobility Division Chief,AMD Chief,AirMobilityDivision,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.1,
+ALCTChiefRole,ALCT Chief,,AirliftControlTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.3.1,
+ARCTChiefRole,ARCT Chief,,AirRefuelingControlTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.4.1,
+AMCTChiefRole,AMCT Chief,,AirMobilityControlTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.6.1,
+AECTChiefRole,AECT Chief,,AeromedicalEvacuationControlTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.7.1,
+WeatherSpecialtyTeamChiefRole,Weather Specialty Team Chief,WST Chief,WeatherSpecialtyTeam,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.8.1,
+CTPManagerRole,Common Tactical Picture Manager,CTP Manager,CTPManagementCell,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16.1,
