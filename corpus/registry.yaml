@@ -161,10 +161,23 @@ sources:
     issuer: ACC/A3Y (e-Publishing)
     edition: "1 Jun 2009"
     tier: 1a
-    status: verify-date
+    status: unavailable
     url: https://static.e-publishing.af.mil/production/1/af_a3_5/publication/afi13-114v3/afi13-114v3.pdf
     role: ASOC↔AOC flows (AIRSUPREQ, CAS tasking); TACS node
-    notes: "Check e-publishing for a newer edition before ingest."
+    notes: >-
+      Not found on e-Publishing, 2026-12-03 (Kevin): the registered URL and the af_a3 folder both
+      return "Not Found"; search engines still index the 1 Jun 2009 PDF. Probably moved or rescinded;
+      not confirmed. ASOC material for task 2.2 comes from AFDP-3-03 instead.
+
+  - id: AFDP-3-03
+    title: "AFDP 3-03, Counterland Operations"
+    issuer: LeMay Center
+    edition: "check title page on download"
+    tier: 1a
+    status: verify-date
+    url: https://www.doctrine.af.mil/Portals/61/documents/AFDP_3-03/3-03-AFDP-COUNTERLAND.pdf
+    role: ASOC and TACP as TACS nodes; air interdiction and close air support requests (replaces AFI-13-114V3 for task 2.2)
+    notes: "URL from a web search 2026-12-03; edition and date to be read from the file."
 
   - id: AFTTP-3-3.AOC
     title: "AFTTP 3-3.AOC, Combat Fundamentals—Air Operations Center"
