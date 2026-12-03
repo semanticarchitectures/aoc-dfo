@@ -2,7 +2,7 @@ source_id: AFMAN-13-1AOCV3
 url: https://static.e-publishing.af.mil/production/1/af_a3/publication/afman13-1aocv3/afman13-1aocv3_.pdf
 sha256: d96d11dc35eb6ca66b3bbafeef472a25e504b2d022a71ee745cb86ebbc0f99a3
 extractor: pdftotext version 24.02.0 -layout
-built: '2026-11-29'
+built: '2026-12-03'
 counts:
   abbreviation: 210
   figure: 11

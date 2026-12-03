@@ -1,0 +1,15 @@
+source_id: AFDP-3-52
+url: https://www.doctrine.af.mil/Portals/61/documents/AFDP_3-52/3-52-AFDP-AIRSPACE-CONTROL.pdf
+sha256: 5560c44df8c3cbd8d16123f25e0b2d34fc140c77834de4689efaea33fefc3eea
+extractor: pdftotext version 24.02.0 -bbox-layout
+built: '2026-12-03'
+counts:
+  bullet: 99
+  figure-text: 10
+  footnote: 42
+  front-matter: 2
+  heading: 111
+  paragraph: 284
+footnotes: 42
+rejoined: 24
+footnote_numbers_missing: []

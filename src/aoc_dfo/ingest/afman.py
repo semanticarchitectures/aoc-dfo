@@ -41,17 +41,50 @@ import yaml
 
 from .. import REPO_ROOT
 
-SOURCE_ID = "AFMAN-13-1AOCV3"
-URL = ("https://static.e-publishing.af.mil/production/1/af_a3/publication/"
-       "afman13-1aocv3/afman13-1aocv3_.pdf")
-SHA256 = "d96d11dc35eb6ca66b3bbafeef472a25e504b2d022a71ee745cb86ebbc0f99a3"
-RAW_PATH = REPO_ROOT / "corpus" / "raw" / SOURCE_ID / "afman13-1aocv3_.pdf"
-OUT_DIR = REPO_ROOT / "corpus" / "text" / SOURCE_ID
-FIGURES_DIR = OUT_DIR / "figures"
+@dataclass(frozen=True)
+class Manual:
+    """One AFMAN 13-1AOC volume: where it comes from and how its pages are headed."""
+    source_id: str
+    url: str
+    sha256: str
+    pdf_name: str
+    header: str        # running header text, e.g. "AFMAN13-1AOCV3\s+25 JUNE 2024"
 
-RUNNING_HEADER = re.compile(r"^\s*(\d+\s+)?AFMAN13-1AOCV3\s+25 JUNE 2024(\s+\d+)?\s*$")
+    @property
+    def raw(self) -> Path:
+        return REPO_ROOT / "corpus" / "raw" / self.source_id / self.pdf_name
+
+    @property
+    def out_dir(self) -> Path:
+        return REPO_ROOT / "corpus" / "text" / self.source_id
+
+    @property
+    def figures_dir(self) -> Path:
+        return self.out_dir / "figures"
+
+    def running_header(self) -> re.Pattern:
+        return re.compile(rf"^\s*(\d+\s+)?{self.header}(\s+\d+)?\s*$")
+
+
+V3 = Manual("AFMAN-13-1AOCV3",
+            "https://static.e-publishing.af.mil/production/1/af_a3/publication/"
+            "afman13-1aocv3/afman13-1aocv3_.pdf",
+            "d96d11dc35eb6ca66b3bbafeef472a25e504b2d022a71ee745cb86ebbc0f99a3",
+            "afman13-1aocv3_.pdf", r"AFMAN13-1AOCV3\s+25 JUNE 2024")
+V2 = Manual("AFMAN-13-1AOCV2",
+            "https://static.e-publishing.af.mil/production/1/af_a3/publication/"
+            "afman13-1aocv2/afman13-1aocv2.pdf",
+            "da9eeb34e6fccfcc6a585117ad61101a6f7972815a98242296feeafd912e8218",
+            "afman13-1aocv2.pdf", r"AFMAN13-1AOCV2\s+18 FEBRUARY 2020")
+MANUALS = {m.source_id: m for m in (V3, V2)}
+
+# Volume 3 names, kept for existing callers
+SOURCE_ID, URL, SHA256 = V3.source_id, V3.url, V3.sha256
+RAW_PATH, OUT_DIR, FIGURES_DIR = V3.raw, V3.out_dir, V3.figures_dir
+RUNNING_HEADER = V3.running_header()
 PARA = re.compile(r"^\s*(\d+(?:\.\d+)+)\.\s+(.*)$")
 FIGURE = re.compile(r"^\s*Figure (\d+)\.(\d+)\.\s*(.*)$")
+TABLE = re.compile(r"^\s*Table (\d+)\.(\d+)\.\s*(.*)$")
 TOC_START = re.compile(r"^\s*Chapter 1—")   # first table-of-contents entry
 CHAPTER = re.compile(r"^\s*Chapter (\d+)\s*$")
 ATTACHMENT = re.compile(r"^\s*Attachment (\d+)\s*$")
@@ -76,9 +109,11 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def fetch(dest: Path = RAW_PATH) -> Path:
+def fetch(manual: Manual = V3, dest: Path | None = None) -> Path:
     """Return the pinned PDF, downloading it if absent. e-Publishing refuses most non-browser
     clients; if the download fails, save the file from a browser to ``dest``."""
+    dest = dest or manual.raw
+    URL, SHA256 = manual.url, manual.sha256
     if not dest.exists():
         dest.parent.mkdir(parents=True, exist_ok=True)
         req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0", "Accept": "application/pdf"})
@@ -98,14 +133,15 @@ def pdftotext_version() -> str:
     return (out.stderr or out.stdout).splitlines()[0].strip()
 
 
-def pages(pdf: Path) -> list[list[str]]:
+def pages(pdf: Path, manual: Manual = V3) -> list[list[str]]:
     """Lines of each page, running headers removed."""
     text = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(pdf), "-"],
                           capture_output=True, text=True, check=True).stdout
     raw = text.split("\f")
     if raw and not raw[-1].strip():
         raw.pop()
-    return [[ln for ln in p.splitlines() if not RUNNING_HEADER.match(ln)] for p in raw]
+    header = manual.running_header()
+    return [[ln for ln in p.splitlines() if not header.match(ln)] for p in raw]
 
 
 def _next_ok(prev: tuple[int, ...], cand: tuple[int, ...]) -> bool:
@@ -149,6 +185,7 @@ def segment(page_lines: list[list[str]]) -> tuple[list[Seg], dict]:
     state = "front"
     para: tuple[int, ...] = (0,)
     last_fig = (0, 0)
+    last_tbl = (0, 0)
     pending_heading: tuple[str, int, str] | None = None   # (kind, number, anchor) awaiting title
     att1 = None
     used: set[str] = set()
@@ -208,6 +245,12 @@ def segment(page_lines: list[list[str]]) -> tuple[list[Seg], dict]:
                         last_fig = fig
                         start(Seg(unique(f"fig-{fig[0]}.{fig[1]}"), "figure", pno, ""), s)
                         continue
+                if (m := TABLE.match(ln)):
+                    tbl = (int(m.group(1)), int(m.group(2)))
+                    if tbl > last_tbl and m.group(3).count(")") <= m.group(3).count("("):
+                        last_tbl = tbl
+                        start(Seg(unique(f"tbl-{tbl[0]}.{tbl[1]}"), "table", pno, ""), s)
+                        continue
                 if cur is None:   # text after a figure caption with no paragraph yet
                     continue
                 buf.append(ln)
@@ -259,9 +302,10 @@ def add_transcriptions(segs: list[Seg], fig_dir: Path = FIGURES_DIR) -> list[str
     return added
 
 
-def build(pdf: Path, out: Path = OUT_DIR) -> dict:
-    segs, notes = segment(pages(pdf))
-    notes["figures_transcribed"] = add_transcriptions(segs)
+def build(pdf: Path, out: Path | None = None, manual: Manual = V3) -> dict:
+    out = out or manual.out_dir
+    segs, notes = segment(pages(pdf, manual))
+    notes["figures_transcribed"] = add_transcriptions(segs, manual.figures_dir)
     out.mkdir(parents=True, exist_ok=True)
     with (out / "segments.jsonl").open("w", encoding="utf-8", newline="\n") as f:
         for s in segs:
@@ -270,8 +314,8 @@ def build(pdf: Path, out: Path = OUT_DIR) -> dict:
     for s in segs:
         counts[s.kind] = counts.get(s.kind, 0) + 1
     manifest = {
-        "source_id": SOURCE_ID,
-        "url": URL,
+        "source_id": manual.source_id,
+        "url": manual.url,
         "sha256": sha256(pdf),
         "extractor": f"{pdftotext_version()} -layout",
         "built": date.today().isoformat(),

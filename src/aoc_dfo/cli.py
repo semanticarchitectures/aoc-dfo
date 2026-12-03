@@ -121,6 +121,17 @@ def cmd_ingest(args: argparse.Namespace) -> int:
 
         m = afman.build(afman.fetch())
         print(f"{m['source_id']}: {m['counts']}")
+    elif args.source == "afman-v2":
+        from .ingest import afman
+
+        m = afman.build(afman.fetch(afman.V2), manual=afman.V2)
+        print(f"{m['source_id']}: {m['counts']}")
+    elif args.source == "afdp":
+        from .ingest import afdp
+
+        for pub in afdp.PUBS.values():
+            m = afdp.build(pub)
+            print(f"{m['source_id']}: {m['counts']}")
     elif args.source == "jp-3-60":
         from .ingest import jointpub
 
@@ -156,7 +167,7 @@ def main(argv: list[str] | None = None) -> int:
     q.set_defaults(func=cmd_cq)
     sub.add_parser("citations", help="check every citation resolves to an ingested anchor").set_defaults(func=cmd_citations)
     i = sub.add_parser("ingest", help="ingest a registered source into anchored text or tables")
-    i.add_argument("source", choices=["niem", "afman-v3", "jp-3-60"])
+    i.add_argument("source", choices=["niem", "afman-v3", "afman-v2", "jp-3-60", "afdp"])
     i.set_defaults(func=cmd_ingest)
     s = sub.add_parser("site", help="build the GitHub Pages site that w3id IRIs redirect to")
     s.add_argument("--out", default="site")

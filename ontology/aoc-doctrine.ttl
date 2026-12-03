@@ -74,7 +74,8 @@ dfo:AMDStrategy a owl:Class ;
 
 dfo:AOCCommanderRole a owl:Class ;
     rdfs:label "AOC Commander/Director role"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.3> ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.3> ;
     rdfs:comment "CQ: CQ-D3"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty cco:ont00001992 ;
@@ -800,7 +801,9 @@ dfo:C2Node a owl:Class ;
 
 dfo:StrategyDivision a owl:Class ;
     rdfs:label "Strategy Division"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-3.1-transcribed>,
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p7>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV2#para-1.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-3.1-transcribed>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.4>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5> ;
     rdfs:comment "CQ: CQ-D1 CQ-D2"@en ;
@@ -808,8 +811,10 @@ dfo:StrategyDivision a owl:Class ;
             owl:onProperty obo:BFO_0000176 ;
             owl:someValuesFrom dfo:AirOperationsCenter ],
         dfo:AOCDivision ;
-    skos:altLabel "SRD"@en ;
-    skos:definition "An AOC division that is part of an Air Operations Center."@en .
+    skos:altLabel "A35"@en,
+        "SRD"@en ;
+    skos:definition "An AOC division that is part of an Air Operations Center."@en ;
+    skos:editorialNote "A35: its designation in AFDP 3-0.1's AOC organization."@en .
 
 dfo:AOCDivision a owl:Class ;
     rdfs:label "AOC division"@en ;
@@ -822,7 +827,9 @@ dfo:AOCDivision a owl:Class ;
 
 dfo:CombatPlansDivision a owl:Class ;
     rdfs:label "Combat Plans Division"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-4.1-transcribed>,
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV2#para-1.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-4.1-transcribed>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.5>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5> ;
     rdfs:comment "CQ: CQ-D1 CQ-D2"@en ;
@@ -830,12 +837,16 @@ dfo:CombatPlansDivision a owl:Class ;
             owl:onProperty obo:BFO_0000176 ;
             owl:someValuesFrom dfo:AirOperationsCenter ],
         dfo:AOCDivision ;
-    skos:altLabel "CPD"@en ;
-    skos:definition "An AOC division that is part of an Air Operations Center."@en .
+    skos:altLabel "A34"@en,
+        "CPD"@en ;
+    skos:definition "An AOC division that is part of an Air Operations Center."@en ;
+    skos:editorialNote "A34: its designation in AFDP 3-0.1's AOC organization."@en .
 
 dfo:AirMobilityDivision a owl:Class ;
     rdfs:label "Air Mobility Division"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-7.1-transcribed>,
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV2#para-1.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-7.1-transcribed>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.8>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.5> ;
     rdfs:comment "CQ: CQ-D1 CQ-D2"@en ;
@@ -843,12 +854,16 @@ dfo:AirMobilityDivision a owl:Class ;
             owl:onProperty obo:BFO_0000176 ;
             owl:someValuesFrom dfo:AirOperationsCenter ],
         dfo:AOCDivision ;
-    skos:altLabel "AMD"@en ;
-    skos:definition "An AOC division that is part of an Air Operations Center."@en .
+    skos:altLabel "A3M"@en,
+        "AMD"@en ;
+    skos:definition "An AOC division that is part of an Air Operations Center."@en ;
+    skos:editorialNote "A3M: its designation in AFDP 3-0.1's AOC organization."@en .
 
 dfo:CombatOperationsDivision a owl:Class ;
     rdfs:label "Combat Operations Division"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-5.1-transcribed>,
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV2#para-1.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-5.1-transcribed>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.6>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5> ;
     rdfs:comment "CQ: CQ-D1 CQ-D2"@en ;
@@ -856,12 +871,16 @@ dfo:CombatOperationsDivision a owl:Class ;
             owl:onProperty obo:BFO_0000176 ;
             owl:someValuesFrom dfo:AirOperationsCenter ],
         dfo:AOCDivision ;
-    skos:altLabel "COD"@en ;
-    skos:definition "An AOC division that is part of an Air Operations Center."@en .
+    skos:altLabel "A33"@en,
+        "COD"@en ;
+    skos:definition "An AOC division that is part of an Air Operations Center."@en ;
+    skos:editorialNote "A33: its designation in AFDP 3-0.1's AOC organization."@en .
 
 dfo:ISRDivision a owl:Class ;
     rdfs:label "Intelligence, Surveillance, and Reconnaissance Division"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV2#para-1.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.7>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5> ;
     rdfs:comment "CQ: CQ-D1 CQ-D2"@en ;
@@ -869,13 +888,16 @@ dfo:ISRDivision a owl:Class ;
             owl:onProperty obo:BFO_0000176 ;
             owl:someValuesFrom dfo:AirOperationsCenter ],
         dfo:AOCDivision ;
-    skos:altLabel "ISRD"@en ;
+    skos:altLabel "A32"@en,
+        "IRD"@en,
+        "ISRD"@en ;
     skos:definition "An AOC division that is part of an Air Operations Center."@en ;
-    skos:editorialNote "AFMAN 13-1AOC Vol 3 (2024) abbreviates it ISRD; the design's 'IRD' follows Vol 2."@en .
+    skos:editorialNote "Abbreviated ISRD in AFMAN 13-1AOC Vol 3 (2024) and AFDP 3-0.1 (2025), IRD in AFMAN 13-1AOC Vol 2 (2020); both kept as labels. A32: its designation in AFDP 3-0.1's AOC organization."@en .
 
 dfo:AirOperationsCenter a owl:Class ;
     rdfs:label "Air Operations Center"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.3-transcribed>,
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.3-transcribed>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.1>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3> ;
     rdfs:comment "CQ: CQ-D2"@en ;

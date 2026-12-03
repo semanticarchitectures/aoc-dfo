@@ -1,0 +1,16 @@
+source_id: AFDP-3-03
+url: https://www.doctrine.af.mil/Portals/61/documents/AFDP_3-03/3-03-AFDP-COUNTERLAND.pdf
+sha256: 4d9b51920819f05159658cbdac140a5310defae4c9fae721fac5f6a03063b183
+extractor: pdftotext version 24.02.0 -bbox-layout
+built: '2026-12-03'
+counts:
+  bullet: 42
+  figure-text: 7
+  footnote: 49
+  front-matter: 2
+  heading: 73
+  paragraph: 255
+footnotes: 49
+rejoined: 27
+footnote_numbers_missing:
+- 47

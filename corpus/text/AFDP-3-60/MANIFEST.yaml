@@ -1,0 +1,15 @@
+source_id: AFDP-3-60
+url: https://www.doctrine.af.mil/Portals/61/documents/AFDP_3-60/3-60-AFDP-TARGETING.pdf
+sha256: 115657093e6822440dec65212bbdffff8cc0c7cc22b6872aa11184110d0822d4
+extractor: pdftotext version 24.02.0 -bbox-layout
+built: '2026-12-03'
+counts:
+  bullet: 17
+  figure-text: 2
+  footnote: 46
+  front-matter: 2
+  heading: 54
+  paragraph: 196
+footnotes: 46
+rejoined: 20
+footnote_numbers_missing: []

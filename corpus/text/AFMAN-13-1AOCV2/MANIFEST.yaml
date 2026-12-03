@@ -1,0 +1,17 @@
+source_id: AFMAN-13-1AOCV2
+url: https://static.e-publishing.af.mil/production/1/af_a3/publication/afman13-1aocv2/afman13-1aocv2.pdf
+sha256: da9eeb34e6fccfcc6a585117ad61101a6f7972815a98242296feeafd912e8218
+extractor: pdftotext version 24.02.0 -layout
+built: '2026-12-03'
+counts:
+  abbreviation: 87
+  front-matter: 1
+  heading: 11
+  paragraph: 717
+  reference-list: 2
+  table: 3
+  term: 32
+rejected_paragraph_numbers:
+- 'p48: 9.1'
+figures_without_text: []
+figures_transcribed: []

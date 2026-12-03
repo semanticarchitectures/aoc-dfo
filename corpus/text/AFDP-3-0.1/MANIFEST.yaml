@@ -1,0 +1,15 @@
+source_id: AFDP-3-0.1
+url: https://www.doctrine.af.mil/Portals/61/documents/AFDP_3-0_1/AFDP3-0.1CommandandControl.pdf
+sha256: 82c18a5816c4a343f238076bc7de7fd808ab4e069a3d4ff5003b3877663e496f
+extractor: pdftotext version 24.02.0 -bbox-layout
+built: '2026-12-03'
+counts:
+  bullet: 122
+  figure-text: 9
+  footnote: 27
+  front-matter: 2
+  heading: 68
+  paragraph: 267
+footnotes: 27
+rejoined: 106
+footnote_numbers_missing: []

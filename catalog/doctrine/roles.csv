@@ -1,5 +1,5 @@
 id,label,alt_label,context,citation,note
-AOCCommanderRole,AOC Commander/Director,AOC/CC,AirOperationsCenter,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.3,
+AOCCommanderRole,AOC Commander/Director,AOC/CC,AirOperationsCenter,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.3 https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p2,
 WeaponSystemManagerRole,Weapon System Manager,WSM,AirOperationsCenter,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.10.1,AOC/CC's staff.
 ConfigurationManagerRole,Configuration Manager,CM,AirOperationsCenter,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.10.2,AOC/CC's staff.
 InformationSecuritySystemOfficerRole,Information Security System Officer,ISSO,AirOperationsCenter,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.10.3,Title as printed in 2.3.10.3.

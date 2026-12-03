@@ -35,7 +35,7 @@ Tasks changed or added by Amendment 001 are marked *(A001)*.
 
 ## Phase 2 — Doctrine layer
 
-- [ ] **2.1** Extract AOC divisions and teams from AFMAN 13-1AOC Vol 3, AFMAN 13-1AOC Vol 2 and AFDP 3-0.1; model as `dfo:C2Node` subclasses/instances with roles. _Requirements: R2.1_ *(A001)* — in progress 2026-11-30: AFMAN 13-1AOC Vol 3 done (44 nodes, 33 positions, Amendment 004; `catalog/doctrine/`); Vol 2 and AFDP 3-0.1 wait on downloads
+- [x] **2.1** Extract AOC divisions and teams from AFMAN 13-1AOC Vol 3, AFMAN 13-1AOC Vol 2 and AFDP 3-0.1; model as `dfo:C2Node` subclasses/instances with roles. _Requirements: R2.1_ *(A001)* — done 2026-12-03: 44 nodes and 33 positions from AFMAN 13-1AOC Vol 3 (Amendment 004; `catalog/doctrine/`); AFMAN Vol 2 (IRD) and AFDP 3-0.1 (A-staff codes, AOC organization) added as labels and citations. AFDP 3-0.1 moved AOC internal organization out of AFDP-level doctrine (foreword), so it adds no units
 - [ ] **2.2** Extract external nodes (JFC/JOC, JFACC staff, component LNOs, TACS elements, ISR nodes, coalition AOC) from AFDP 3-0.1, AFDP 3-52, AFI 13-114 Vol 3 and the public JP 3-30 edition. _Requirements: R2.2_ *(A001)*
 - [ ] **2.3** Extract doctrinal processes and decisions per node; model as `dfo:DoctrineProcess` and `dfo:Decision` with agents and provenance. _Requirements: R2.3, R14.1_ *(A001)*
 - [ ] **2.4** Model the six air tasking cycle stages (AFDP 3-60) with ordering and stated durations. _Requirements: R2.4_ *(A001)*

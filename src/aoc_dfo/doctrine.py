@@ -111,8 +111,8 @@ def _annotate(g: Graph, cls: URIRef, label: str, alt: str, definition: str, cite
               note: str = "") -> None:
     g.add((cls, RDF.type, OWL.Class))
     g.add((cls, RDFS.label, Literal(label, lang="en")))
-    if alt:
-        g.add((cls, SKOS.altLabel, Literal(alt, lang="en")))
+    for a in filter(None, (x.strip() for x in alt.split(";"))):
+        g.add((cls, SKOS.altLabel, Literal(a, lang="en")))
     g.add((cls, SKOS.definition, Literal(definition, lang="en")))
     g.add((cls, RDFS.comment, Literal(f"CQ: {cqs}", lang="en")))
     if note:
