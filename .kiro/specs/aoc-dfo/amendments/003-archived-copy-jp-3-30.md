@@ -31,7 +31,7 @@ R1.6 gains one exception, for JP 3-30 only:
 
 | Where | What |
 | --- | --- |
-| `corpus/registry.yaml`, `JP-3-30-2019` | `url` = the archive copy fetched; `archive: true`; `handling` = "archived copy of a publicly released edition; not an official host"; `retrieved`, `sha256` once downloaded; the CSIS copy noted as a second host |
+| `corpus/registry.yaml`, `JP-3-30-2019` | `url` = the archive copy fetched; `archive: true`; `handling` = "archived copy of a publicly released edition; not an official host"; `retrieved`, `sha256` once downloaded. *2026-12-03:* the CSIS copy, a corrected printing of the same edition, is the working copy; the earlier FAS printing's hash and differences are in the entry's notes |
 | `provenance/sources.trig` | `prov:atLocation` (host), `dfo:handlingCaveat` (the caveat above), `prov:generatedAtTime`, `dfo:contentSha256`, `dfo:supersededBy` → `JP-3-30` |
 | Registry check | a source on a non-official host must carry `archive: true`, and only `JP-3-30-2019` may (so the exception cannot spread silently) |
 

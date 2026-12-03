@@ -33,7 +33,7 @@ Sources: search results 2026-11-11 for each title (links in the table's hosts):
 ## Decision (R1.6) — Amendment 003, 2026-11-11
 
 Kevin chose option 2 for **JP 3-30 only**: the 25 Jul 2019 edition is used from an archive
-(irp.fas.org; CSIS as a second host), with its host, retrieval date, SHA-256 and the caveat
+(since 2026-12-03 the CSIS copy, a corrected printing; irp.fas.org has an earlier printing), with its host, retrieval date, SHA-256 and the caveat
 "archived copy of a publicly released edition; not an official host" recorded on `JP-3-30-2019`
 in the registry and in `provenance/sources.trig`. The registry check rejects any other source on a
 non-official host. The 2010 DTIC edition was the strict alternative and is not used.
