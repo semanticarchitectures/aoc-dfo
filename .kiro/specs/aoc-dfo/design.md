@@ -5,7 +5,7 @@
 **Status:** Approved (Kevin Kelly, 2026-11-11)
 **Date:** 2026-10-22 (baseline v1.0: 2026-09-04)
 **Traces to:** AOC-DFO-REQ v1.1
-**Amendments:** [001](amendments/001-aks-role-pins-od1-od4-mission-threads.md); [002](amendments/002-citation-form-and-niem-usmtf.md) (accepted 2026-11-11) — citation form, provenance module, NIEM USMTF vocabulary
+**Amendments:** [001](amendments/001-aks-role-pins-od1-od4-mission-threads.md); [002](amendments/002-citation-form-and-niem-usmtf.md) (accepted 2026-11-11) — citation form, provenance module, NIEM USMTF vocabulary; [003](amendments/003-archived-copy-jp-3-30.md) (accepted) — archived JP 3-30 (2019); [004](amendments/004-doctrine-nodes-and-roles.md) (proposed) — doctrine nodes as kinds, `dfo:Role`, AOC cells
 
 Sections changed by Amendment 001 are marked *(A001)*. Names such as `cco:InformationContentEntity`
 are CCO label shorthand; ontology files use CCO 2.2 IRIs, listed in `docs/cco-label-map.md`.

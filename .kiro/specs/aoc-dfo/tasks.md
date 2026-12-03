@@ -6,7 +6,7 @@
 **Date:** 2026-10-22 (baseline v1.0: 2026-09-04)
 **Traces to:** AOC-DFO-REQ v1.1, AOC-DFO-DES v1.1
 **Repo:** all tasks land in `semanticarchitectures/aoc-dfo` unless marked *(umbrella)*.
-**Amendments:** [001](amendments/001-aks-role-pins-od1-od4-mission-threads.md); [002](amendments/002-citation-form-and-niem-usmtf.md) (accepted 2026-11-11) — citation form, provenance module, NIEM USMTF vocabulary
+**Amendments:** [001](amendments/001-aks-role-pins-od1-od4-mission-threads.md); [002](amendments/002-citation-form-and-niem-usmtf.md) (accepted 2026-11-11) — citation form, provenance module, NIEM USMTF vocabulary; [003](amendments/003-archived-copy-jp-3-30.md) (accepted) — archived JP 3-30 (2019); [004](amendments/004-doctrine-nodes-and-roles.md) (proposed) — doctrine nodes as kinds, `dfo:Role`, AOC cells
 
 Conventions: tasks are ordered for execution; `[ ]` incomplete, `[x]` done; each task cites the
 requirements it satisfies. Phases 0–1 are sequential; Phases 2–4 can overlap once their inputs exist;
@@ -35,7 +35,7 @@ Tasks changed or added by Amendment 001 are marked *(A001)*.
 
 ## Phase 2 — Doctrine layer
 
-- [ ] **2.1** Extract AOC divisions and teams from AFMAN 13-1AOC Vol 3, AFMAN 13-1AOC Vol 2 and AFDP 3-0.1; model as `dfo:C2Node` subclasses/instances with roles. _Requirements: R2.1_ *(A001)*
+- [ ] **2.1** Extract AOC divisions and teams from AFMAN 13-1AOC Vol 3, AFMAN 13-1AOC Vol 2 and AFDP 3-0.1; model as `dfo:C2Node` subclasses/instances with roles. _Requirements: R2.1_ *(A001)* — in progress 2026-11-30: AFMAN 13-1AOC Vol 3 done (44 nodes, 33 positions, Amendment 004; `catalog/doctrine/`); Vol 2 and AFDP 3-0.1 wait on downloads
 - [ ] **2.2** Extract external nodes (JFC/JOC, JFACC staff, component LNOs, TACS elements, ISR nodes, coalition AOC) from AFDP 3-0.1, AFDP 3-52, AFI 13-114 Vol 3 and the public JP 3-30 edition. _Requirements: R2.2_ *(A001)*
 - [ ] **2.3** Extract doctrinal processes and decisions per node; model as `dfo:DoctrineProcess` and `dfo:Decision` with agents and provenance. _Requirements: R2.3, R14.1_ *(A001)*
 - [ ] **2.4** Model the six air tasking cycle stages (AFDP 3-60) with ordering and stated durations. _Requirements: R2.4_ *(A001)*
