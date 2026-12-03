@@ -55,6 +55,18 @@ src:AFDP-3-01 {
         dfo:sourceTier "1a" .
 }
 
+src:AFDP-3-03 {
+    src:AFDP-3-03 a prov:Entity ;
+        dcterms:identifier "AFDP-3-03" ;
+        dcterms:publisher "LeMay Center" ;
+        dcterms:title "AFDP 3-03, Counterland Operations" ;
+        prov:atLocation <https://www.doctrine.af.mil/Portals/61/documents/AFDP_3-03/3-03-AFDP-COUNTERLAND.pdf> ;
+        dfo:availability "verify-date" ;
+        dfo:edition "check title page on download" ;
+        dfo:handlingCaveat "UNCLASSIFIED" ;
+        dfo:sourceTier "1a" .
+}
+
 src:AFDP-3-30-LEGACY {
     src:AFDP-3-30-LEGACY a prov:Entity ;
         dcterms:identifier "AFDP-3-30-LEGACY" ;
@@ -133,7 +145,7 @@ src:AFI-13-114V3 {
         dcterms:publisher "ACC/A3Y (e-Publishing)" ;
         dcterms:title "AFI 13-114 Vol 3, Air Support Operations Center (ASOC) Operations Procedures" ;
         prov:atLocation <https://static.e-publishing.af.mil/production/1/af_a3_5/publication/afi13-114v3/afi13-114v3.pdf> ;
-        dfo:availability "verify-date" ;
+        dfo:availability "unavailable" ;
         dfo:edition "1 Jun 2009" ;
         dfo:handlingCaveat "UNCLASSIFIED" ;
         dfo:sourceTier "1a" .
