@@ -1,0 +1,21 @@
+source_id: JP-3-30-2019
+url: https://aerospace.csis.org/wp-content/uploads/2019/09/JointAirOperations_jp3_30.pdf
+sha256: 3e6c7becbcdb8e8bdb0ecdf5de2b6a78a21a53b92f25b8df2407ee17bc7bca2c
+extractor: pdftotext version 24.02.0 -layout
+built: '2026-12-03'
+corrections_applied: 0
+counts:
+  abbreviation: 166
+  back-matter: 1
+  exec-summary: 10
+  figure: 20
+  front-matter: 1
+  heading: 18
+  paragraph: 588
+  term: 19
+  vignette: 1
+rejected_markers:
+- 'p78: 2. Assessment is a continuous process th'
+figures_without_box_title: []
+figure_ocr_lines_dropped: {}
+figures_transcribed: []

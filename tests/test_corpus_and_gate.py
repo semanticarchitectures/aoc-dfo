@@ -47,7 +47,8 @@ def test_every_citation_in_the_repo_resolves():
     (SOURCE_BASE + "AOC-DFO-DES-1.1#sec-99", "no anchor"),
     (SOURCE_BASE + "NIEM-6.0#usmtf:Invented", "no anchor"),
     (SOURCE_BASE + "AFMAN-13-1AOCV3#para-99.1", "no anchor"),
-    (SOURCE_BASE + "JP-3-30-2019#para-1", "not ingested"),
+    (SOURCE_BASE + "JP-3-30-2019#para-1", "no anchor"),
+    (SOURCE_BASE + "JP-3-30#II-1", "not ingested"),  # the current edition is Tier 1b, unavailable
     (SOURCE_BASE + "AOC-DFO-DES-1.1", "is not <"),
     ("https://example.org/doc#p1", "is not <"),
 ])

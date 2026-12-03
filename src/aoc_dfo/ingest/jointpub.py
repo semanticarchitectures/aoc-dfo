@@ -1,8 +1,9 @@
 """Joint publications as anchored text segments (task 1.3 follow-on, R1.4).
 
 First user: JP 3-60, Joint Targeting, 28 Sep 2018 (``JP-3-60-2018``), a scanned DoD FOIA release
-whose text layer is OCR. The same segmenter is meant for JP 3-30 (2019), whose text is born
-digital.
+whose text layer is OCR. Second: JP 3-30, Joint Air Operations, 25 Jul 2019 (``JP-3-30-2019``,
+CSIS archived copy, Amendment 003), whose text is born digital and needs no corrections; its
+title-case running headers are found by repetition (``frequent_headers``).
 
 Pipeline: ``pdftotext -layout`` → page text → **corrections** (``corrections.yaml``, each checked
 against the page image and applied only if its text is found exactly as many times as expected) →
@@ -56,6 +57,7 @@ class Pub:
     sha256: str
     vignettes: tuple[str, ...] = ()       # all-caps titles of boxed vignettes
     ocr: bool = False
+    frequent_headers: bool = False        # drop edge lines repeated on many pages (title-case headers)
 
     @property
     def raw(self) -> Path:
@@ -76,7 +78,16 @@ JP_3_60_2018 = Pub(
     vignettes=("COMBINED JOINT TASK FORCE 180", "JOINT FORCE COMMANDER-CRITICAL TARGETS"),
     ocr=True,
 )
-PUBS = {p.source_id: p for p in (JP_3_60_2018,)}
+JP_3_30_2019 = Pub(
+    source_id="JP-3-30-2019",
+    short="JP 3-30",
+    pdf_name="JointAirOperations_jp3_30.pdf",
+    url="https://aerospace.csis.org/wp-content/uploads/2019/09/JointAirOperations_jp3_30.pdf",
+    sha256="3e6c7becbcdb8e8bdb0ecdf5de2b6a78a21a53b92f25b8df2407ee17bc7bca2c",
+    vignettes=("ODYSSEY DAWN",),
+    frequent_headers=True,
+)
+PUBS = {p.source_id: p for p in (JP_3_60_2018, JP_3_30_2019)}
 
 
 @dataclass
@@ -155,11 +166,22 @@ def _roman(n: int) -> str:
     return out
 
 
-def page_lines(page: str, short: str) -> tuple[list[str], str | None]:
+def frequent_edge_lines(pages: list[str], min_pages: int = 3) -> set[str]:
+    """Lines that open or close at least ``min_pages`` pages: running headers such as a chapter's
+    title-case name. Chapter-opening headings are all caps, so they are not caught."""
+    from collections import Counter
+    c: Counter = Counter()
+    for page in pages:
+        idx = [ln.strip() for ln in page.splitlines() if ln.strip()]
+        c.update(set(idx[:2] + idx[-2:]))
+    return {ln for ln, n in c.items() if n >= min_pages and not ln.isupper()}
+
+
+def page_lines(page: str, short: str, extra: set[str] = frozenset()) -> tuple[list[str], str | None]:
     """Lines without running headers and footers, and the printed page label if found."""
     footer = re.compile(
-        rf"^\s*(?:(?P<a>[ivx]+|(?:[IVX]+|[A-F]|GL)\s*-\s*\d[\d ]*)\s+{re.escape(short)}"
-        rf"|{re.escape(short)}|(?P<b>[ivx]+|(?:[IVX]+|[A-F]|GL)\s*-\s*\d[\d ]*))\s*$")
+        rf"^\s*(?:(?P<a>[ivx]+|(?:[IVX]+|[A-K]|GL)\s*-\s*\d[\d ]*)\s+{re.escape(short)}"
+        rf"|{re.escape(short)}|(?P<b>[ivx]+|(?:[IVX]+|[A-K]|GL)\s*-\s*\d[\d ]*))\s*$")
     header = re.compile(r"^\s*(Chapter [IVX]+|Appendix [A-F]|Executive Summary|Glossary|Preface|"
                         r"Summary of Changes|Intentionally Blank|Overview|"
                         r"Component Targeting Processes|Legal Considerations in Targeting|"
@@ -177,7 +199,7 @@ def page_lines(page: str, short: str) -> tuple[list[str], str | None]:
             if m:
                 label = re.sub(r"\s+", "", m.group("a") or m.group("b") or "") or label
                 continue
-            if header.match(ln):
+            if header.match(ln) or ln.strip() in extra:
                 continue
         keep.append(ln)
     return keep, label
@@ -225,9 +247,9 @@ def slug(s: str) -> str:
 # --- segmenter ----------------------------------------------------------------------------------
 
 CHAPTER = re.compile(r"^\s*CHAPTER ([IVX]+)\s*$")
-APPENDIX = re.compile(r"^\s*APPENDIX ([A-F])\s*$")
+APPENDIX = re.compile(r"^\s*APPENDIX ([A-K])\s*$")
 SECTION = re.compile(r"^\s*SECTION ([A-Z])\.\s+(.+?)\s*$")
-CAPTION = re.compile(r"^\s*Figure ([IVX]+|[A-F])-(\d+)\.\s+(.+?)\s*$")
+CAPTION = re.compile(r"^\s*Figure ([IVX]+|[A-K])-(\d+)\.\s+(.+?)\s*$")
 GLOSS_ABBR = re.compile(r"^([A-Z0-9][A-Za-z0-9/&\-]*)\s{2,}(\S.*)$")
 GLOSS_TERM = re.compile(r"^([A-Za-z][^.]{0,90})\.\s+(\S.*)$")
 
@@ -293,8 +315,9 @@ def segment(pages: list[str], pub: Pub) -> tuple[list[Seg], dict]:
     title_pending = False
     prev_label: str | None = None
 
+    extra = frequent_edge_lines(pages) if pub.frequent_headers else set()
     for pno, page in enumerate(pages, start=1):
-        lines, label = page_lines(page, pub.short)
+        lines, label = page_lines(page, pub.short, extra)
         if label is None and prev_label and ROMAN_PAGE.match(prev_label):
             label = _roman(_unroman(prev_label) + 1)      # footer lost in the scan
         prev_label = label
