@@ -1,0 +1,119 @@
+# OCR corrections for JP 3-60 (28 Sep 2018), DoD FOIA release 21-F-0520.
+#
+# The PDF is a scan; its text layer is OCR (OmniPage). Each correction below was found by one of:
+#   [2-engine]  the PDF's OCR and a second OCR (Tesseract 5, 300 dpi) disagree
+#   [lexicon]   the word is not English and not used elsewhere in the publication
+#   [glossary]  an abbreviation does not match its expansion, or is missing from the glossary
+#   [pattern]   a systematic misreading (roman numeral II read as 11, letter O read as zero)
+# and then checked against the page image (2026-11-29) before it was added. `page` is the PDF
+# page. Each entry must match exactly `count` times (default 1) or the build fails.
+#
+# Not corrected: straight apostrophes (the print uses curly ones; meaning unchanged); text inside
+# figures (the figures are transcribed from the images instead, see figures/); OCR errors that
+# both engines share and that form real words — these were not searched for exhaustively, so
+# the text is checked, not proofread.
+
+rules:
+  - find: '\bFigure 11-1 0\b'
+    replace: 'Figure II-10'
+    why: "[pattern] roman II read as 11, with a stray space"
+  - find: '\bFigure 111-(?=\d)'
+    replace: 'Figure III-'
+    count: 2
+    why: "[pattern] roman III read as 111"
+  - find: '\bFigure 11-(?=\d)'
+    replace: 'Figure II-'
+    count: 28
+    why: "[pattern] roman II read as 11"
+  - find: '\bFigure III-\n1\b'
+    replace: "Figure III-1"
+    why: "[pattern] figure number split across a line"
+
+  - find: '(?m)^( {15,})(?:L|I\.)\s+(?=[A-Z])'
+    replace: '\g<1>1. '
+    count: 13
+    why: "[pattern] underlined level-5 paragraph number 1. read as L or I. (pp. 39-111); each is followed by a 2. in the same list"
+
+fixes:
+  # chapter I
+  - {page: 23, find: "CJTFs operational", replace: "CJTF's operational", why: "[2-engine] image: CJTF's"}
+  - {page: 23, find: "operations (10) teams", replace: "operations (IO) teams", why: "[glossary] IO read as 10"}
+  - {page: 23, find: "area. 10 teams", replace: "area. IO teams", why: "[glossary] IO read as 10"}
+  - {page: 23, find: "http://www.au.af.mil/auiawc/awcgate/army/ebo_afg ha n.pdf", replace: "http://www.au.af.mil/au/awc/awcgate/army/ebo_afghan.pdf", why: "[lexicon] image: /au/awc/ … ebo_afghan.pdf"}
+  - {page: 24, find: "chemicaUbiological/radiologicaUnuclear", replace: "chemical/biological/radiological/nuclear", why: "[2-engine] l/ read as U"}
+  - {page: 25, find: "A0s", replace: "AOs", count: 2, why: "[pattern] letter O read as zero"}
+  - {page: 26, find: "0As", replace: "OAs", why: "[pattern] letter O read as zero"}
+  - {page: 26, find: "(AF77'P)", replace: "(AFTTP)", why: "[lexicon] image: AFTTP"}
+  # chapter II
+  - {page: 30, find: "3-60.I/MCRP", replace: "3-60.1/MCRP", why: "[lexicon] digit 1 read as I"}
+  - {page: 30, find: "31.5/NT7'P", replace: "31.5/NTTP", why: "[lexicon] NTTP"}
+  - {page: 30, find: "3-60.1/AFT1'P", replace: "3-60.1/AFTTP", why: "[lexicon] AFTTP"}
+  - {page: 30, find: "TIT or\nRTL", replace: "JTL or\nRTL", why: "[glossary] image: JTL"}
+  - {page: 31, find: "[MON]", replace: "[MOPs]", why: "[glossary] image: MOPs"}
+  - {page: 44, find: "(1(1_,E)", replace: "(KLE)", why: "[lexicon] image: KLE"}
+  - {page: 45, find: "MST 3122.06", replace: "CJCSI 3122.06", why: "[glossary] image: CJCSI"}
+  # chapter III
+  - {page: 65, find: "JI0C", replace: "JIOC", why: "[pattern] letter O read as zero"}
+  - {page: 65, find: "(WE)", replace: "(JFE)", why: "[glossary] image: JFE"}
+  - {page: 66, find: "ofjoint", replace: "of joint", why: "[lexicon] missing space"}
+  - {page: 69, find: "operations (10) cell", replace: "operations (IO) cell", why: "[glossary] IO read as 10"}
+  - {page: 72, find: "in the HOC", replace: "in the JIOC", why: "[glossary] image: JIOC"}
+  - {page: 72, find: "Operations,for", replace: "Operations, for", why: "[lexicon] missing space"}
+  - {page: 73, find: "Manage the ITL", replace: "Manage the JTL", why: "[2-engine] image: JTL"}
+  - {page: 73, find: "Process,for", replace: "Process, for", why: "[lexicon] missing space"}
+  - {page: 74, find: "JFC's 1ST list", replace: "JFC's TST list", why: "[glossary] image: TST"}
+  - {page: 75, find: "JA0C", replace: "JAOC", count: 2, why: "[pattern] letter O read as zero"}
+  - {page: 76, find: "JI0Cs", replace: "JIOCs", why: "[pattern] letter O read as zero"}
+  - {page: 77, find: "(NR0)", replace: "(NRO)", why: "[pattern] letter O read as zero"}
+  - {page: 78, find: "JI0Cs", replace: "JIOCs", count: 3, why: "[pattern] letter O read as zero"}
+  - {page: 80, find: "JI0Cs", replace: "JIOCs", why: "[pattern] letter O read as zero"}
+  - {page: 81, find: "(D0.1)", replace: "(DOJ)", why: "[glossary] image: DOJ"}
+  - {page: 83, find: "Forces,for", replace: "Forces, for", why: "[lexicon] missing space"}
+  # appendices
+  - {page: 90, find: "enviromnent", replace: "environment", why: "[2-engine] image: environment"}
+  - {page: 98, find: "NT7'P", replace: "NTTP", count: 2, why: "[lexicon] NTTP"}
+  - {page: 101, find: "ofjoint", replace: "of joint", why: "[lexicon] missing space"}
+  - {page: 104, find: "process minors the", replace: "process mirrors the", why: "[2-engine] image: mirrors"}
+  - {page: 105, find: "I0 planners", replace: "IO planners", count: 2, why: "[pattern] IO read as I0"}
+  - {page: 106, find: "force 10 cell", replace: "force IO cell", why: "[2-engine] image: IO"}
+  - {page: 106, find: "I0 SMEs", replace: "IO SMEs", why: "[pattern] IO read as I0"}
+  - {page: 106, find: "10 planners", replace: "IO planners", why: "[glossary] IO read as 10"}
+  - {page: 106, find: "IRCs and 10,", replace: "IRCs and IO,", why: "[glossary] IO read as 10"}
+  - {page: 105, find: "a. 10 are", replace: "a. IO are", why: "[glossary] IO read as 10"}
+  - {page: 108, find: "reaftack", replace: "reattack", why: "[2-engine] tt read as ft"}
+  - {page: 112, find: "Reaftack", replace: "Reattack", why: "[2-engine] tt read as ft"}
+  - {page: 115, find: "AT0s", replace: "ATOs", why: "[pattern] letter O read as zero"}
+  - {page: 118, find: "3-3.A0C", replace: "3-3.AOC", why: "[pattern] letter O read as zero"}
+  # appendix F, administrative instructions
+  - {page: 120, find: "lead a ent, (b)(6)\nClements,", replace: "lead agent, (b)(6),", why: "[lexicon] image: 'lead agent'; a surname left partly visible beside the (b)(6) redaction is not reproduced"}
+  - {page: 120, find: "Analysis I ivision; an\nCOL (\" 6)", replace: "Analysis Division; and\nCOL (b)(6)", why: "[lexicon] image: 'Division; and COL (b)(6)'"}
+  - {page: 120, find: "jedd-support@mailmil.", replace: "jedd-support@mail.mil.", why: "[2-engine] image: mail.mil"}
+  - {page: 120, find: "js.pentagon.P.mbx.jedd-support@ma il.m", replace: "js.pentagon.j7.mbx.jedd-support@mail.mil", why: "[lexicon] image: j7 … mail.mil"}
+  - {page: 121, find: "wwvv.jcs.mil", replace: "www.jcs.mil", why: "[2-engine] vv read for w"}
+  - {page: 121, find: "j1lis", replace: "jllis", count: 2, why: "[2-engine] JLLIS"}
+  # glossary
+  - {page: 122, find: "AMP                    Air Force tactics", replace: "AFTTP                  Air Force tactics", why: "[glossary] image: AFTTP"}
+  - {page: 122, find: "CT'N", replace: "CTN", why: "[2-engine] CTN"}
+  - {page: 123, find: "1NR ", replace: "INR ", why: "[2-engine] image: INR"}
+  - {page: 123, find: "\n10    ", replace: "\nIO    ", why: "[glossary] image: IO"}
+  - {page: 123, find: "ROC          joint intelligence", replace: "JIOC         joint intelligence", why: "[glossary] JIOC"}
+  - {page: 129, find: "reattach recommendation", replace: "reattack recommendation", why: "[2-engine] image: reattack"}
+  # underlined paragraph numbers (level 5) that OCR misread
+  - {page: 58, find: "(t) Step 6—Assess", replace: "(f) Step 6—Assess", why: "[pattern] paragraph letter (f) read as (t); steps (a)–(e) precede it"}
+  - {page: 61, find: "S. The Relationship Between Targeting and Effects", replace: "5. The Relationship Between Targeting and Effects", why: "[pattern] paragraph number 5 read as S"}
+  - {page: 70, find: "(i) Conducts assessments", replace: "(j) Conducts assessments", why: "[pattern] image: (j)"}
+  - {page: 74, find: "(t) Nominate to the JFACC", replace: "(f) Nominate to the JFACC", why: "[pattern] (f) read as (t); (a)–(e) precede it"}
+  - {page: 81, find: "(I) CIA.", replace: "(1) CIA.", why: "[pattern] (1) read as (I); (2) DOS follows"}
+  - {page: 112, find: "(0 HUMINT", replace: "(f) HUMINT", why: "[pattern] (f) read as (0; (e) precedes it"}
+  - {page: 113, find: "(1) Counterintelligence.", replace: "(l) Counterintelligence.", why: "[pattern] letter (l) read as (1); (k) precedes it"}
+  - {page: 116, find: "    I. JP 2-01, Joint", replace: "    l. JP 2-01, Joint", why: "[pattern] letter l. read as I.; k. precedes it"}
+  - {page: 118, find: "    1. Air Force Doctrine Annex 3-01", replace: "    l. Air Force Doctrine Annex 3-01", why: "[pattern] letter l. read as 1.; k. precedes it"}
+  # back cover (joint doctrine hierarchy and development process charts)
+  - {page: 132, find: "CONIMUNCATKUS", replace: "COMMUNICATIONS", why: "[lexicon] image: JP 6-0 COMMUNICATIONS SYSTEM"}
+  - {page: 132, find: "4.1         vetp      ent", replace: "Development", why: "[2-engine] chart label 'Development'"}
+  - {page: 2, find: "--         ...A l•t›.-CmA0", replace: "", why: "[lexicon] OCR of the handwritten signature above the printed name; not text"}
+  - {page: 47, find: "0As,", replace: "OAs,", why: "[pattern] letter O read as zero"}
+  - {page: 64, find: "_friendly", replace: "friendly", why: "[lexicon] stray underscore"}
+  - {page: 57, find: "& Collateral effects estimates", replace: "g. Collateral effects estimates", why: "[pattern] underlined g. read as &; f. precedes it"}
+  - {page: 73, find: "(I) Provide target intelligence", replace: "(l) Provide target intelligence", why: "[pattern] letter (l) read as (I); (k) precedes it"}
+  - {page: 50, find: "(Figure II-1 1)", replace: "(Figure II-11)", why: "[pattern] stray space in a figure number"}

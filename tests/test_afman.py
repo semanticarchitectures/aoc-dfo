@@ -88,3 +88,34 @@ def test_segmenter_on_synthetic_pages():
 def test_rebuild_reproduces_committed_segments(tmp_path):
     afman.build(afman.fetch(), tmp_path)
     assert (tmp_path / "segments.jsonl").read_bytes() == SEGS.read_bytes()
+
+
+# --- figure transcriptions (2026-11-29) -----------------------------------------------------
+
+def test_every_figure_has_a_transcription_after_it():
+    segs = _segs()
+    figs = [i for i, s in enumerate(segs) if s["kind"] == "figure"]
+    assert len(figs) == 11
+    for i in figs:
+        t = segs[i + 1]
+        assert t["anchor"] == segs[i]["anchor"] + "-transcribed"
+        assert t["kind"] == "figure-transcription" and t["page"] == segs[i]["page"]
+        assert segs[i]["text"].startswith(t["text"].splitlines()[0])
+
+
+@pytest.mark.parametrize("anchor,needles", [
+    ("fig-2.1-transcribed", ["Target development → Weaponeering and allocation: JIPTL/JIPCL",
+                             "ATO; ACO; SPINS"]),
+    ("fig-2.4-transcribed", ["| MAAP | H-36 | H-12 |", "Joint processes or products: PURPLE"]),
+    ("fig-6.1-transcribed", ["Processing, Exploitation, & Dissemination Management Cell"]),
+])
+def test_transcriptions_resolve(anchor, needles):
+    seg = corpus.resolve(afman.SOURCE_ID, anchor)
+    assert all(n in seg.text for n in needles)
+
+
+def test_transcription_must_match_its_caption(tmp_path):
+    (tmp_path / "fig-1.1.md").write_text("# Figure 1.2. Wrong.\nbody\n", encoding="utf-8")
+    segs = [afman.Seg("fig-1.1", "figure", 3, "Figure 1.1. Thing.")]
+    with pytest.raises(ValueError, match="not the caption"):
+        afman.add_transcriptions(segs, tmp_path)

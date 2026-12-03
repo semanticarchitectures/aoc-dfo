@@ -290,10 +290,10 @@ src:JP-3-30-2019 {
         dcterms:issued "2019-07-25"^^xsd:date ;
         dcterms:publisher "Joint Staff J-7" ;
         dcterms:title "JP 3-30, Joint Air Operations (previous edition)" ;
-        prov:atLocation <https://irp.fas.org/doddir/dod/jp3_30.pdf> ;
-        prov:generatedAtTime "2026-11-11"^^xsd:date ;
+        prov:atLocation <https://aerospace.csis.org/wp-content/uploads/2019/09/JointAirOperations_jp3_30.pdf> ;
+        prov:generatedAtTime "2026-12-03"^^xsd:date ;
         dfo:availability "superseded" ;
-        dfo:contentSha256 "9ad5b951d55da1f8306e0b7f1203e070991a1c15010616133c5fdbd53e10eb6a" ;
+        dfo:contentSha256 "3e6c7becbcdb8e8bdb0ecdf5de2b6a78a21a53b92f25b8df2407ee17bc7bca2c" ;
         dfo:edition "25 Jul 2019" ;
         dfo:handlingCaveat "UNCLASSIFIED; archived copy of a publicly released edition; not an official host (Amendment 003)" ;
         dfo:sourceTier "1a" ;

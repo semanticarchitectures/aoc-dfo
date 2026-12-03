@@ -1,6 +1,6 @@
 # Public editions of CAC-gated joint publications (task 1.7)
 
-Status: **candidates found 2026-11-11; JP 3-30 decided (Amendment 003). JP 3-30 (2019) and JP 3-60 (2018) downloaded, title pages checked, SHA-256 in the registry (2026-11-11); not ingested yet.** The hosts below are blocked
+Status: **candidates found 2026-11-11; JP 3-30 decided (Amendment 003). JP 3-30 (2019) and JP 3-60 (2018) downloaded, title pages checked, SHA-256 in the registry (2026-11-11). JP 3-60 (2018) ingested 2026-11-29; JP 3-30 not yet.** The hosts below are blocked
 from the build session, so editions, dates and hashes are from search results, not from the files.
 Each becomes a registry entry (`superseded_by` the current edition) only after its file is
 downloaded, its title page checked, and its SHA-256 recorded.
@@ -33,7 +33,7 @@ Sources: search results 2026-11-11 for each title (links in the table's hosts):
 ## Decision (R1.6) — Amendment 003, 2026-11-11
 
 Kevin chose option 2 for **JP 3-30 only**: the 25 Jul 2019 edition is used from an archive
-(irp.fas.org; CSIS as a second host), with its host, retrieval date, SHA-256 and the caveat
+(since 2026-12-03 the CSIS copy, a corrected printing; irp.fas.org has an earlier printing), with its host, retrieval date, SHA-256 and the caveat
 "archived copy of a publicly released edition; not an official host" recorded on `JP-3-30-2019`
 in the registry and in `provenance/sources.trig`. The registry check rejects any other source on a
 non-official host. The 2010 DTIC edition was the strict alternative and is not used.
