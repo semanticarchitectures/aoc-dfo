@@ -61,11 +61,14 @@ src:AFDP-3-01 {
 src:AFDP-3-03 {
     src:AFDP-3-03 a prov:Entity ;
         dcterms:identifier "AFDP-3-03" ;
+        dcterms:issued "2024-10-31"^^xsd:date ;
         dcterms:publisher "LeMay Center" ;
         dcterms:title "AFDP 3-03, Counterland Operations" ;
         prov:atLocation <https://www.doctrine.af.mil/Portals/61/documents/AFDP_3-03/3-03-AFDP-COUNTERLAND.pdf> ;
-        dfo:availability "verify-date" ;
-        dfo:edition "check title page on download" ;
+        prov:generatedAtTime "2026-12-03"^^xsd:date ;
+        dfo:availability "verified" ;
+        dfo:contentSha256 "4d9b51920819f05159658cbdac140a5310defae4c9fae721fac5f6a03063b183" ;
+        dfo:edition "31 Oct 2024" ;
         dfo:handlingCaveat "UNCLASSIFIED" ;
         dfo:sourceTier "1a" .
 }
@@ -163,10 +166,13 @@ src:AFI-13-114V3 {
 src:AFMAN-13-1AOCV2 {
     src:AFMAN-13-1AOCV2 a prov:Entity ;
         dcterms:identifier "AFMAN-13-1AOCV2" ;
+        dcterms:issued "2020-02-18"^^xsd:date ;
         dcterms:publisher "ACC/A3TV (e-Publishing)" ;
         dcterms:title "AFMAN 13-1AOC Vol 2, Standardization/Evaluation Program—Air Operations Center (AOC)/Operations Center (OC)" ;
         prov:atLocation <https://static.e-publishing.af.mil/production/1/af_a3/publication/afman13-1aocv2/afman13-1aocv2.pdf> ;
+        prov:generatedAtTime "2026-12-03"^^xsd:date ;
         dfo:availability "verified" ;
+        dfo:contentSha256 "da9eeb34e6fccfcc6a585117ad61101a6f7972815a98242296feeafd912e8218" ;
         dfo:edition "18 Feb 2020" ;
         dfo:handlingCaveat "UNCLASSIFIED" ;
         dfo:sourceTier "1a" .
