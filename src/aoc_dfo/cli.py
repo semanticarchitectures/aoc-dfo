@@ -66,6 +66,31 @@ def cmd_prov(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_doctrine(args: argparse.Namespace) -> int:
+    """Regenerate ontology/aoc-doctrine.ttl from catalog/doctrine/*.csv."""
+    from .doctrine import doctrine_graph
+    from .modules import BY_NAME
+
+    m = BY_NAME["aoc-doctrine"]
+    body = doctrine_graph()
+    g = header_graph(m) + body
+    for prefix, ns in body.namespaces():
+        g.bind(prefix, ns)
+    m.path.write_text(canonical_turtle(g), encoding="utf-8")
+    print(f"wrote {m.path.relative_to(REPO_ROOT)}")
+    return 0
+
+
+def cmd_cq(args: argparse.Namespace) -> int:
+    from .cq import run
+
+    problems = run(update=args.update)
+    for p in problems:
+        print(p, file=sys.stderr)
+    print("CQ suite: " + ("ok" if not problems else f"{len(problems)} difference(s)"))
+    return 1 if problems else 0
+
+
 def cmd_validate(args: argparse.Namespace) -> int:
     from .validate import data_graph, run_shapes
 
@@ -125,6 +150,10 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("check", help="pins, registry and handling checks").set_defaults(func=cmd_check)
     sub.add_parser("prov", help="regenerate aoc-prov.ttl and provenance/sources.trig").set_defaults(func=cmd_prov)
     sub.add_parser("validate", help="run SHACL provenance shapes").set_defaults(func=cmd_validate)
+    sub.add_parser("doctrine", help="regenerate aoc-doctrine.ttl from catalog/doctrine").set_defaults(func=cmd_doctrine)
+    q = sub.add_parser("cq", help="run the competency questions against their golden answers")
+    q.add_argument("--update", action="store_true", help="rewrite the golden answers")
+    q.set_defaults(func=cmd_cq)
     sub.add_parser("citations", help="check every citation resolves to an ingested anchor").set_defaults(func=cmd_citations)
     i = sub.add_parser("ingest", help="ingest a registered source into anchored text or tables")
     i.add_argument("source", choices=["niem", "afman-v3", "jp-3-60"])

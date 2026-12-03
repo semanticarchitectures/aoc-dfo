@@ -23,5 +23,6 @@ Every `cco:` shorthand used in the spec resolves here to exactly one CCO 2.2 ter
 | `cco:TelecommunicationNetwork` | Telecommunication Network | `https://www.commoncoreontologies.org/ont00000998` | class |
 | `cco:has_agent` | has agent | `https://www.commoncoreontologies.org/ont00001833` | object property |
 | `cco:has_input` | has input | `https://www.commoncoreontologies.org/ont00001921` | object property |
+| `cco:has_organizational_context` | has organizational context | `https://www.commoncoreontologies.org/ont00001992` | object property |
 | `cco:has_recipient` | has recipient | `https://www.commoncoreontologies.org/ont00001922` | object property |
 | `cco:is_about` | is about | `https://www.commoncoreontologies.org/ont00001808` | object property |

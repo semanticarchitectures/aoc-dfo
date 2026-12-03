@@ -1,6 +1,6 @@
 # ENSIM alignment
 
-Status: draft (2026-10-22). Satisfies R14.1; becomes axioms in `ontology/aoc-align.ttl` as the
+Status: draft (2026-10-22; Role and C2Node rows updated 2026-11-30 for task 2.1 and Amendment 004). Satisfies R14.1; becomes axioms in `ontology/aoc-align.ttl` as the
 AOC-DFO classes are admitted (task 5.3).
 
 ENSIM source, pinned: [semanticarchitectures/ENSIM](https://github.com/semanticarchitectures/ENSIM)
@@ -11,8 +11,8 @@ ENSIM is not modified (umbrella portfolio: read as a pinned snapshot).
 | ENSIM type | ENSIM fields (key) | AOC-DFO | Correspondence | Notes |
 | --- | --- | --- | --- | --- |
 | `Organization` | id, name | `cco:Organization` | same kind | AOC-DFO uses CCO's class directly |
-| `Role` | id, name | BFO `role` subclasses | same kind | CCO 2.2 has no Organization Role |
-| `C2Node` | organizationId, `function` ∈ {Tasking, Coordination, Reporting, ExecutionMonitoring}, producesArtifacts | `dfo:C2Node` ⊑ `cco:Organization` | same name, same kind | ENSIM `function` maps to the `dfo:DoctrineProcess` the node is agent of, not to a node attribute |
+| `Role` | id, name | `dfo:Role` ⊑ CCO Organization Member Role; one subclass per position, with `has organizational context` some C2 node | same name, same kind (Kevin, 2026-11-30) | CCO 2.2 has no class named Organization Role, but Organization Member Role fits (Amendment 004 C1) |
+| `C2Node` | organizationId, `function` ∈ {Tasking, Coordination, Reporting, ExecutionMonitoring}, producesArtifacts | `dfo:C2Node` ⊑ `cco:Organization`; `dfo:AOCDivision`, `dfo:AOCTeam`, `dfo:AOCCell` | same name, same kind | ENSIM `function` maps to the `dfo:DoctrineProcess` the node is agent of, not to a node attribute. `organizationId` ≈ BFO `continuant part of`. AOC-DFO's doctrinal nodes are classes (kinds); an ENSIM record for, say, the AMD corresponds to `dfo:AirMobilityDivision`, or to an instance of it once ENSIM names a particular AOC (Amendment 004 C2) |
 | `DoctrineProcess` | ordered `steps` (actor role/node/organization, producesArtifact) | `dfo:DoctrineProcess` ⊑ `cco:PlannedAct` | same name, same kind | ENSIM steps ≈ occurrent parts; `producesArtifact` ≈ `cco:has_output` a doctrinal product |
 | `Decision` | roleId, informedBy (participants), criteria, possibleOutcomes | `dfo:Decision` ⊑ `cco:PlannedAct` | same name, same kind (chosen 2026-10-22: local, align later) | ENSIM `informedBy` lists participants; AOC-DFO `dfo:informedBy` lists artifact types. Reconcile at alignment |
 | `System` | type ∈ {Aircraft, Communications, …}, commsLink | `dfo:C2System`; `cco:Aircraft` for aircraft | partial | ENSIM mixes platforms and C2 systems in one type; AOC-DFO splits them |
@@ -21,3 +21,10 @@ ENSIM is not modified (umbrella portfolio: read as a pinned snapshot).
 | `Mission`, `MissionReport`, `TaskingRequest` | — | candidates: `dfo:MissionPackage`, MISREP product, AIRSUPREQ content | to review | Admit only under the CQ gate |
 
 Divergences that would need an umbrella ADR (R14.2): none so far.
+
+## Record level (not started)
+
+ENSIM's `c2nodes.json` and `roles.json` already cite AFMAN 13-1AOC Vol 3 for the AOC divisions and
+positions. Linking each ENSIM record id to its AOC-DFO class (in `aoc-align`) needs read access to
+ENSIM's data files, which the 2026-11-30 build session did not have. ENSIM's `doctrineSource.section`
+is free text ("25 Jun 2024 edition, §2.3.8"); most map directly to AFMAN `para-…` anchors.

@@ -1,0 +1,9 @@
+node,role,label
+dfo:CJETeam,dfo:ComponentJDNOEquivalentRole,Component JDNO Equivalent role
+dfo:CombatOperationsDivision,dfo:CombatOperationsDivisionChiefRole,COD Chief role
+dfo:CombatOperationsDivision,dfo:ChiefOfCombatOperationsRole,Chief of Combat Operations role
+dfo:DefensiveOperationsTeam,dfo:C2DutyOfficerRole,C2 Duty Officer role
+dfo:DefensiveOperationsTeam,dfo:SeniorAirDefenseOfficerRole,Senior Air Defense Officer role
+dfo:OffensiveOperationsTeam,dfo:OffensiveDutyOfficerRole,Offensive Duty Officer role
+dfo:OffensiveOperationsTeam,dfo:SeniorOffensiveDutyOfficerRole,Senior Offensive Duty Officer role
+dfo:SeniorIntelligenceDutyOfficerTeam,dfo:SeniorIntelligenceDutyOfficerRole,Senior Intelligence Duty Officer role
