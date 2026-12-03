@@ -169,8 +169,11 @@ sources:
     tier: 1a
     status: verified
     url: https://static.e-publishing.af.mil/production/1/af_a3/publication/afman13-1aocv2/afman13-1aocv2.pdf
+    issued: "2020-02-18"
+    retrieved: "2026-12-03"
+    sha256: da9eeb34e6fccfcc6a585117ad61101a6f7972815a98242296feeafd912e8218
     role: secondary — official core division names and abbreviations (para 1.1); no system or flow content
-    notes: "Para 1.1 names the core divisions: ISR Division (IRD), Strategy Division (SRD), Combat Plans Division (CPD), Combat Operations Division (COD), Air Mobility Division (AMD). Para 5.8.3.3.2 confirms AFTTP 3-3 lives on Intelink (CAC), supporting AFTTP-3-3.AOC tier 2."
+    notes: "Para 1.1 names the core divisions: ISR Division (IRD), Strategy Division (SRD), Combat Plans Division (CPD), Combat Operations Division (COD), Air Mobility Division (AMD). Para 5.8.3.3.2 confirms AFTTP 3-3 lives on Intelink (CAC), supporting AFTTP-3-3.AOC tier 2. Title page checked 2026-12-03: 18 February 2020, 'There are no releasability restrictions on this publication', 70 pp. Downloaded by browser."
 
   - id: AFI-13-114V3
     title: "AFI 13-114 Vol 3, Air Support Operations Center (ASOC) Operations Procedures"
@@ -188,12 +191,15 @@ sources:
   - id: AFDP-3-03
     title: "AFDP 3-03, Counterland Operations"
     issuer: LeMay Center
-    edition: "check title page on download"
+    edition: "31 Oct 2024"
     tier: 1a
-    status: verify-date
+    status: verified
     url: https://www.doctrine.af.mil/Portals/61/documents/AFDP_3-03/3-03-AFDP-COUNTERLAND.pdf
+    issued: "2024-10-31"
+    retrieved: "2026-12-03"
+    sha256: 4d9b51920819f05159658cbdac140a5310defae4c9fae721fac5f6a03063b183
     role: ASOC and TACP as TACS nodes; air interdiction and close air support requests (replaces AFI-13-114V3 for task 2.2)
-    notes: "URL from a web search 2026-12-03; edition and date to be read from the file."
+    notes: "Title page checked 2026-12-03: 'Air Force Doctrine Publication 3-03, Counterland Operations', 31 October 2024; 64 pp. Downloaded by browser."
 
   - id: AFTTP-3-3.AOC
     title: "AFTTP 3-3.AOC, Combat Fundamentals—Air Operations Center"
