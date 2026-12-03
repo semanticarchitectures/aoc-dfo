@@ -1,7 +1,7 @@
 # Amendment 004 — Doctrine nodes as kinds; `dfo:Role`; AOC cells
 
-- Status: Proposed (2026-11-30), in the task 2.1 pull request. C1 decided by Kevin 2026-11-30;
-  the rest takes effect when Kevin approves it.
+- Status: Accepted (2026-12-03, approved by Kevin). C1 decided 2026-11-30; C2–C5 approved
+  2026-12-03.
 - Amends: AOC-DFO-DES v1.1 (§3.1), design decision D-8
 - Found while starting task 2.1.
 

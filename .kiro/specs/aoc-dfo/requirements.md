@@ -6,7 +6,7 @@
 **Status:** Approved v1.1 (Kevin Kelly, 2026-10-24)
 **Owning repo:** [semanticarchitectures/aoc-dfo](https://github.com/semanticarchitectures/aoc-dfo)
 **Umbrella:** [Acquisition Knowledge System](https://github.com/semanticarchitectures/acquisition-knowledge-system) (ADR 0005, ADR 0006)
-**Amendments:** [001](amendments/001-aks-role-pins-od1-od4-mission-threads.md) — AKS role, shared pins, OD-1/OD-4, mission-thread layer; [002](amendments/002-citation-form-and-niem-usmtf.md) (accepted 2026-11-11) — citation form, provenance module, NIEM USMTF vocabulary; [003](amendments/003-archived-copy-jp-3-30.md) (accepted 2026-11-11) — archived JP 3-30 (2019); [004](amendments/004-doctrine-nodes-and-roles.md) (proposed) — doctrine nodes as kinds, `dfo:Role`, AOC cells
+**Amendments:** [001](amendments/001-aks-role-pins-od1-od4-mission-threads.md) — AKS role, shared pins, OD-1/OD-4, mission-thread layer; [002](amendments/002-citation-form-and-niem-usmtf.md) (accepted 2026-11-11) — citation form, provenance module, NIEM USMTF vocabulary; [003](amendments/003-archived-copy-jp-3-30.md) (accepted 2026-11-11) — archived JP 3-30 (2019); [004](amendments/004-doctrine-nodes-and-roles.md) (accepted 2026-12-03) — doctrine nodes as kinds, `dfo:Role`, AOC cells
 
 Criteria changed or added by Amendment 001 are marked *(A001)*. IDs are cited as `R<n>.<m>`
 (Requirement n, criterion m).
