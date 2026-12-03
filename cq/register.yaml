@@ -1,0 +1,42 @@
+# Competency-question register (R10). Each CQ has SPARQL over the AOC-DFO modules (told axioms,
+# no reasoner) and a golden answer in cq/answers/<id>.csv; `uv run aoc-dfo cq` diffs them in CI.
+# A new dfo: class names the CQ that needs it in rdfs:comment ("CQ: …"), R6.4 / MR-4.
+
+prefixes: |
+  PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+  PREFIX owl: <http://www.w3.org/2002/07/owl#>
+  PREFIX dfo: <https://w3id.org/aoc-dfo/ontology#>
+  PREFIX obo: <http://purl.obolibrary.org/obo/>
+  PREFIX cco: <https://www.commoncoreontologies.org/>
+
+questions:
+  - id: CQ-D1
+    question: What are the divisions of an Air Operations Center?
+    layer: doctrine
+    sparql: |
+      SELECT ?division ?label WHERE {
+        ?division rdfs:subClassOf dfo:AOCDivision ; rdfs:label ?label .
+      } ORDER BY ?label
+
+  - id: CQ-D2
+    question: Which teams and cells make up a given C2 node, transitively? (Here, the Combat Plans and ISR Divisions.)
+    layer: doctrine
+    sparql: |
+      SELECT ?node ?unit ?label WHERE {
+        VALUES ?node { dfo:CombatPlansDivision dfo:ISRDivision }
+        VALUES ?kind { dfo:AOCTeam dfo:AOCCell }
+        ?unit rdfs:subClassOf ?kind ;
+              (rdfs:subClassOf/owl:someValuesFrom)+ ?node ;
+              rdfs:label ?label .
+      } ORDER BY ?node ?label
+
+  - id: CQ-D3
+    question: Which positions belong to a given C2 node or the units within it? (Here, the Combat Operations Division.)
+    layer: doctrine
+    sparql: |
+      SELECT ?node ?role ?label WHERE {
+        ?role rdfs:subClassOf dfo:Role ;
+              rdfs:subClassOf [ owl:onProperty cco:ont00001992 ; owl:someValuesFrom ?node ] ;
+              rdfs:label ?label .
+        ?node (rdfs:subClassOf/owl:someValuesFrom)* dfo:CombatOperationsDivision .
+      } ORDER BY ?node ?label

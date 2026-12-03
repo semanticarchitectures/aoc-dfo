@@ -1,0 +1,16 @@
+node,unit,label
+dfo:CombatPlansDivision,dfo:ATOProductionTeam,ATO Production Team
+dfo:CombatPlansDivision,dfo:C2PlanningTeam,C2 Planning Team
+dfo:CombatPlansDivision,dfo:MasterAirAttackPlanTeam,Master Air Attack Plan Team
+dfo:CombatPlansDivision,dfo:TargetingEffectsTeam,Targeting Effects Team
+dfo:ISRDivision,dfo:AnalysisCell,Analysis Cell
+dfo:ISRDivision,dfo:AnalysisCorrelationFusionTeam,"Analysis, Correlation, and Fusion Team"
+dfo:ISRDivision,dfo:CollectionManagementCell,Collection Management Cell
+dfo:ISRDivision,dfo:ISROperationsTeam,ISR Operations Team
+dfo:ISRDivision,dfo:ImagerySupportElement,Imagery Support Element
+dfo:ISRDivision,dfo:NationalTacticalIntegrationElement,National Tactical Integration Element
+dfo:ISRDivision,dfo:PEDManagementCell,"Processing, Exploitation, and Dissemination Management Cell"
+dfo:ISRDivision,dfo:TacticalAssessmentCell,Tactical Assessment Cell
+dfo:ISRDivision,dfo:TargetDevelopmentCell,Target Development Cell
+dfo:ISRDivision,dfo:TargetsTacticalAssessmentTeam,Targets/Tactical Assessment Team
+dfo:ISRDivision,dfo:UnitSupportCell,Unit Support Cell

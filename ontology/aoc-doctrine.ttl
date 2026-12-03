@@ -1,9 +1,13 @@
 # AOC-DFO — public, unclassified content only (HANDLING.md).
 # Canonical Turtle: format with `uv run aoc-dfo fmt`; CI rejects other layouts.
 
+@prefix cco: <https://www.commoncoreontologies.org/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dfo: <https://w3id.org/aoc-dfo/ontology#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 <https://w3id.org/aoc-dfo/aoc-doctrine> a owl:Ontology ;
     rdfs:label "AOC-DFO doctrine layer"@en ;
@@ -15,3 +19,893 @@
     owl:imports <https://w3id.org/aoc-dfo/aoc-domain> ;
     owl:versionIRI <https://w3id.org/aoc-dfo/0.1.0/aoc-doctrine> ;
     owl:versionInfo "0.1.0" .
+
+dfo:ACFTeamChiefRole a owl:Class ;
+    rdfs:label "ACF Team Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:AnalysisCorrelationFusionTeam ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the ACF Team Chief position in an Analysis, Correlation, and Fusion Team."@en .
+
+dfo:AECTChiefRole a owl:Class ;
+    rdfs:label "AECT Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.7.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:AeromedicalEvacuationControlTeam ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the AECT Chief position in an Aeromedical Evacuation Control Team."@en .
+
+dfo:ALCTChiefRole a owl:Class ;
+    rdfs:label "ALCT Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.3.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:AirliftControlTeam ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the ALCT Chief position in an Airlift Control Team."@en .
+
+dfo:AMCTChiefRole a owl:Class ;
+    rdfs:label "AMCT Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.6.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:AirMobilityControlTeam ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the AMCT Chief position in an Air Mobility Control Team."@en .
+
+dfo:AMDStrategy a owl:Class ;
+    rdfs:label "AMD Strategy"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-7.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.2> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AirMobilityDivision ],
+        dfo:AOCCell ;
+    skos:altLabel "Air Mobility Division Strategy"@en ;
+    skos:definition "An AOC cell that is part of an Air Mobility Division."@en .
+
+dfo:AOCCommanderRole a owl:Class ;
+    rdfs:label "AOC Commander/Director role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.3> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:AirOperationsCenter ],
+        dfo:Role ;
+    skos:altLabel "AOC/CC"@en ;
+    skos:definition "A role borne by the person who fills the AOC Commander/Director position in an Air Operations Center."@en .
+
+dfo:AOCLegalAdvisorRole a owl:Class ;
+    rdfs:label "AOC Legal Advisor role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.7> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:AirOperationsCenter ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the AOC Legal Advisor position in an Air Operations Center."@en .
+
+dfo:ARCTChiefRole a owl:Class ;
+    rdfs:label "ARCT Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.4.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:AirRefuelingControlTeam ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the ARCT Chief position in an Air Refueling Control Team."@en .
+
+dfo:ATOCoordinationTeam a owl:Class ;
+    rdfs:label "ATO Coordination Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.14> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf dfo:AOCTeam ;
+    skos:definition "An AOC team that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
+    skos:editorialNote "Specialty/support function (8.1)."@en .
+
+dfo:ATOProductionTeamChiefRole a owl:Class ;
+    rdfs:label "ATO Production Team Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.5.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:ATOProductionTeam ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the ATO Production Team Chief position in an ATO Production Team."@en .
+
+dfo:AirMobilityDivisionChiefRole a owl:Class ;
+    rdfs:label "Air Mobility Division Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:AirMobilityDivision ],
+        dfo:Role ;
+    skos:altLabel "AMD Chief"@en ;
+    skos:definition "A role borne by the person who fills the Air Mobility Division Chief position in an Air Mobility Division."@en .
+
+dfo:AirspaceManagementTeam a owl:Class ;
+    rdfs:label "Airspace Management Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.5> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf dfo:AOCTeam ;
+    skos:definition "An AOC team that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
+    skos:editorialNote "Specialty/support function (8.1)."@en .
+
+dfo:AnalysisCell a owl:Class ;
+    rdfs:label "Analysis Cell"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.7> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AnalysisCorrelationFusionTeam ],
+        dfo:AOCCell ;
+    skos:definition "An AOC cell that is part of an Analysis, Correlation, and Fusion Team."@en .
+
+dfo:C2DutyOfficerRole a owl:Class ;
+    rdfs:label "C2 Duty Officer role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.5> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:DefensiveOperationsTeam ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the C2 Duty Officer position in a Defensive Operations Team."@en .
+
+dfo:C2PlansChiefRole a owl:Class ;
+    rdfs:label "C2 Plans Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.4.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:C2PlanningTeam ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the C2 Plans Chief position in a C2 Planning Team."@en .
+
+dfo:CTPManagerRole a owl:Class ;
+    rdfs:label "Common Tactical Picture Manager role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:CTPManagementCell ],
+        dfo:Role ;
+    skos:altLabel "CTP Manager"@en ;
+    skos:definition "A role borne by the person who fills the Common Tactical Picture Manager position in a Common Tactical Picture Management Cell."@en .
+
+dfo:ChiefOfCombatOperationsRole a owl:Class ;
+    rdfs:label "Chief of Combat Operations role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:CombatOperationsDivision ],
+        dfo:Role ;
+    skos:altLabel "CCO"@en ;
+    skos:definition "A role borne by the person who fills the Chief of Combat Operations position in a Combat Operations Division."@en ;
+    skos:editorialNote "2.3.6: there may be more than one CCO."@en .
+
+dfo:ChiefOfISRDivisionRole a owl:Class ;
+    rdfs:label "Chief of Intelligence, Surveillance, and Reconnaissance Division role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:ISRDivision ],
+        dfo:Role ;
+    skos:altLabel "CISR"@en ;
+    skos:definition "A role borne by the person who fills the Chief of Intelligence, Surveillance, and Reconnaissance Division position in an Intelligence, Surveillance, and Reconnaissance Division."@en .
+
+dfo:CollectionManagementCell a owl:Class ;
+    rdfs:label "Collection Management Cell"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.4.5> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:ISROperationsTeam ],
+        dfo:AOCCell ;
+    skos:definition "An AOC cell that is part of an ISR Operations Team."@en .
+
+dfo:CombatOperationsDivisionChiefRole a owl:Class ;
+    rdfs:label "COD Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:CombatOperationsDivision ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the COD Chief position in a Combat Operations Division."@en ;
+    skos:editorialNote "5.5.1 names the COD Chief and the CCO together."@en .
+
+dfo:CombatPlansDivisionChiefRole a owl:Class ;
+    rdfs:label "Combat Plans Division Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:CombatPlansDivision ],
+        dfo:Role ;
+    skos:altLabel "CPD Chief"@en ;
+    skos:definition "A role borne by the person who fills the Combat Plans Division Chief position in a Combat Plans Division."@en .
+
+dfo:CombatReportsCell a owl:Class ;
+    rdfs:label "Combat Reports Cell"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.4> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf dfo:AOCCell ;
+    skos:altLabel "CRC"@en ;
+    skos:definition "An AOC cell that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
+    skos:editorialNote "Specialty/support function (8.1); reports directly to the CCO."@en .
+
+dfo:ComponentJDNOEquivalentRole a owl:Class ;
+    rdfs:label "Component JDNO Equivalent role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:CJETeam ],
+        dfo:Role ;
+    skos:altLabel "CJE"@en ;
+    skos:definition "A role borne by the person who fills the Component JDNO Equivalent position in a Component JDNO Equivalent Team."@en .
+
+dfo:ConfigurationManagerRole a owl:Class ;
+    rdfs:label "Configuration Manager role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.10.2> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:AirOperationsCenter ],
+        dfo:Role ;
+    skos:altLabel "CM"@en ;
+    skos:definition "A role borne by the person who fills the Configuration Manager position in an Air Operations Center."@en ;
+    skos:editorialNote "AOC/CC's staff."@en .
+
+dfo:DynamicTargetingCell a owl:Class ;
+    rdfs:label "Dynamic Targeting Cell"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.5> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:OffensiveOperationsTeam ],
+        dfo:AOCCell ;
+    skos:altLabel "DT Cell"@en ;
+    skos:definition "An AOC cell that is part of an Offensive Operations Team."@en .
+
+dfo:ISROperationsTeamChiefRole a owl:Class ;
+    rdfs:label "ISR Operations Team Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.4.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:ISROperationsTeam ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the ISR Operations Team Chief position in an ISR Operations Team."@en .
+
+dfo:ImagerySupportElement a owl:Class ;
+    rdfs:label "Imagery Support Element"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.5> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:ISRDivision ],
+        dfo:AOCCell ;
+    skos:definition "An AOC cell that is part of an Intelligence, Surveillance, and Reconnaissance Division."@en ;
+    skos:editorialNote "Figure 6.1: task organized/located as required by the CISR."@en .
+
+dfo:InformationSecuritySystemOfficerRole a owl:Class ;
+    rdfs:label "Information Security System Officer role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.10.3> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:AirOperationsCenter ],
+        dfo:Role ;
+    skos:altLabel "ISSO"@en ;
+    skos:definition "A role borne by the person who fills the Information Security System Officer position in an Air Operations Center."@en ;
+    skos:editorialNote "Title as printed in 2.3.10.3."@en .
+
+dfo:KnowledgeManagementTeam a owl:Class ;
+    rdfs:label "Knowledge Management Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.10> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf dfo:AOCTeam ;
+    skos:altLabel "KM Team"@en ;
+    skos:definition "An AOC team that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
+    skos:editorialNote "Specialty/support function (8.1)."@en .
+
+dfo:LogisticsCombatSupportTeam a owl:Class ;
+    rdfs:label "Logistics Combat Support Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.9> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf dfo:AOCTeam ;
+    skos:definition "An AOC team that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
+    skos:editorialNote "Specialty/support function (8.1)."@en .
+
+dfo:MAAPChiefRole a owl:Class ;
+    rdfs:label "MAAP Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.3.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:MasterAirAttackPlanTeam ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the MAAP Chief position in a Master Air Attack Plan Team."@en .
+
+dfo:NationalTacticalIntegrationElement a owl:Class ;
+    rdfs:label "National Tactical Integration Element"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.6> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:ISRDivision ],
+        dfo:AOCCell ;
+    skos:definition "An AOC cell that is part of an Intelligence, Surveillance, and Reconnaissance Division."@en ;
+    skos:editorialNote "Figure 6.1: task organized/located as required by the CISR."@en .
+
+dfo:NonKineticTeam a owl:Class ;
+    rdfs:label "Non-Kinetic Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.6.1> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf dfo:AOCTeam ;
+    skos:altLabel "NKT"@en ;
+    skos:definition "An AOC team that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
+    skos:editorialNote "Specialty/support function (8.1)."@en .
+
+dfo:OffensiveDutyOfficerRole a owl:Class ;
+    rdfs:label "Offensive Duty Officer role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.3> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:OffensiveOperationsTeam ],
+        dfo:Role ;
+    skos:altLabel "ODO"@en ;
+    skos:definition "A role borne by the person who fills the Offensive Duty Officer position in an Offensive Operations Team."@en .
+
+dfo:OperationalAssessmentTeamChiefRole a owl:Class ;
+    rdfs:label "Operational Assessment Team Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.4.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:OperationalAssessmentTeam ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the Operational Assessment Team Chief position in an Operational Assessment Team."@en .
+
+dfo:PEDManagementCell a owl:Class ;
+    rdfs:label "Processing, Exploitation, and Dissemination Management Cell"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.4.6> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:ISROperationsTeam ],
+        dfo:AOCCell ;
+    skos:altLabel "PED Management Cell"@en ;
+    skos:definition "An AOC cell that is part of an ISR Operations Team."@en .
+
+dfo:PersonnelRecoveryCoordinationCell a owl:Class ;
+    rdfs:label "Personnel Recovery Coordination Cell"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.11> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf dfo:AOCCell ;
+    skos:altLabel "PRCC"@en ;
+    skos:definition "An AOC cell that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
+    skos:editorialNote "Specialty/support function (8.1)."@en .
+
+dfo:SeniorAirDefenseOfficerRole a owl:Class ;
+    rdfs:label "Senior Air Defense Officer role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:DefensiveOperationsTeam ],
+        dfo:Role ;
+    skos:altLabel "SADO"@en ;
+    skos:definition "A role borne by the person who fills the Senior Air Defense Officer position in a Defensive Operations Team."@en .
+
+dfo:SeniorIntelligenceDutyOfficerRole a owl:Class ;
+    rdfs:label "Senior Intelligence Duty Officer role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.4.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:SeniorIntelligenceDutyOfficerTeam ],
+        dfo:Role ;
+    skos:altLabel "SIDO"@en ;
+    skos:definition "A role borne by the person who fills the Senior Intelligence Duty Officer position in a Senior Intelligence Duty Officer Team."@en .
+
+dfo:SeniorOffensiveDutyOfficerRole a owl:Class ;
+    rdfs:label "Senior Offensive Duty Officer role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:OffensiveOperationsTeam ],
+        dfo:Role ;
+    skos:altLabel "SODO"@en ;
+    skos:definition "A role borne by the person who fills the Senior Offensive Duty Officer position in an Offensive Operations Team."@en .
+
+dfo:SpecialTechnicalOperationsTeam a owl:Class ;
+    rdfs:label "Special Technical Operations Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.12> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf dfo:AOCTeam ;
+    skos:altLabel "STO Team"@en ;
+    skos:definition "An AOC team that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
+    skos:editorialNote "Specialty/support function (8.1)."@en .
+
+dfo:StrategyDivisionChiefRole a owl:Class ;
+    rdfs:label "Strategy Division Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:StrategyDivision ],
+        dfo:Role ;
+    skos:altLabel "SRD Chief"@en ;
+    skos:definition "A role borne by the person who fills the Strategy Division Chief position in a Strategy Division."@en .
+
+dfo:StrategyGuidanceTeamChiefRole a owl:Class ;
+    rdfs:label "Strategy Guidance Team Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.3.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:StrategyGuidanceTeam ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the Strategy Guidance Team Chief position in a Strategy Guidance Team."@en .
+
+dfo:StrategyPlansTeamChiefRole a owl:Class ;
+    rdfs:label "Strategy Plans Team Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.2.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:StrategyPlansTeam ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the Strategy Plans Team Chief position in a Strategy Plans Team."@en .
+
+dfo:TETChiefRole a owl:Class ;
+    rdfs:label "TET Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.2.2> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:TargetingEffectsTeam ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the TET Chief position in a Targeting Effects Team."@en .
+
+dfo:TGTTATeamChiefRole a owl:Class ;
+    rdfs:label "TGT/TA Team Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.3.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:TargetsTacticalAssessmentTeam ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the TGT/TA Team Chief position in a Targets/Tactical Assessment Team."@en .
+
+dfo:TacticalAssessmentCell a owl:Class ;
+    rdfs:label "Tactical Assessment Cell"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.3.6> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:TargetsTacticalAssessmentTeam ],
+        dfo:AOCCell ;
+    skos:altLabel "TA Cell"@en ;
+    skos:definition "An AOC cell that is part of a Targets/Tactical Assessment Team."@en .
+
+dfo:TargetDevelopmentCell a owl:Class ;
+    rdfs:label "Target Development Cell"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.3.5> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:TargetsTacticalAssessmentTeam ],
+        dfo:AOCCell ;
+    skos:definition "An AOC cell that is part of a Targets/Tactical Assessment Team."@en .
+
+dfo:UnitSupportCell a owl:Class ;
+    rdfs:label "Unit Support Cell"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AnalysisCorrelationFusionTeam ],
+        dfo:AOCCell ;
+    skos:definition "An AOC cell that is part of an Analysis, Correlation, and Fusion Team."@en .
+
+dfo:WeaponSystemManagerRole a owl:Class ;
+    rdfs:label "Weapon System Manager role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.10.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:AirOperationsCenter ],
+        dfo:Role ;
+    skos:altLabel "WSM"@en ;
+    skos:definition "A role borne by the person who fills the Weapon System Manager position in an Air Operations Center."@en ;
+    skos:editorialNote "AOC/CC's staff."@en .
+
+dfo:WeatherSpecialtyTeamChiefRole a owl:Class ;
+    rdfs:label "Weather Specialty Team Chief role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.8.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:WeatherSpecialtyTeam ],
+        dfo:Role ;
+    skos:altLabel "WST Chief"@en ;
+    skos:definition "A role borne by the person who fills the Weather Specialty Team Chief position in a Weather Specialty Team."@en .
+
+dfo:ATOProductionTeam a owl:Class ;
+    rdfs:label "ATO Production Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-4.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.5> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:CombatPlansDivision ],
+        dfo:AOCTeam ;
+    skos:definition "An AOC team that is part of a Combat Plans Division."@en .
+
+dfo:AeromedicalEvacuationControlTeam a owl:Class ;
+    rdfs:label "Aeromedical Evacuation Control Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-7.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.7> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AirMobilityDivision ],
+        dfo:AOCTeam ;
+    skos:altLabel "AECT"@en ;
+    skos:definition "An AOC team that is part of an Air Mobility Division."@en .
+
+dfo:AirMobilityControlTeam a owl:Class ;
+    rdfs:label "Air Mobility Control Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-7.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.6> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AirMobilityDivision ],
+        dfo:AOCTeam ;
+    skos:altLabel "AMCT"@en ;
+    skos:definition "An AOC team that is part of an Air Mobility Division."@en .
+
+dfo:AirRefuelingControlTeam a owl:Class ;
+    rdfs:label "Air Refueling Control Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-7.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.4> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AirMobilityDivision ],
+        dfo:AOCTeam ;
+    skos:altLabel "ARCT"@en ;
+    skos:definition "An AOC team that is part of an Air Mobility Division."@en .
+
+dfo:AirliftControlTeam a owl:Class ;
+    rdfs:label "Airlift Control Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-7.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.3> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AirMobilityDivision ],
+        dfo:AOCTeam ;
+    skos:altLabel "ALCT"@en ;
+    skos:definition "An AOC team that is part of an Air Mobility Division."@en .
+
+dfo:C2PlanningTeam a owl:Class ;
+    rdfs:label "C2 Planning Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-4.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.4> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:CombatPlansDivision ],
+        dfo:AOCTeam ;
+    skos:altLabel "C2 Plans Team"@en ;
+    skos:definition "An AOC team that is part of a Combat Plans Division."@en ;
+    skos:editorialNote "Figure 4.1 labels it C2 Plans Team."@en .
+
+dfo:CJETeam a owl:Class ;
+    rdfs:label "Component JDNO Equivalent Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-5.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:CombatOperationsDivision ],
+        dfo:AOCTeam ;
+    skos:altLabel "CJE Team"@en ;
+    skos:definition "An AOC team that is part of a Combat Operations Division."@en ;
+    skos:editorialNote "Figure 5.1: CJE Team (Interface Control Cell & CTP)."@en .
+
+dfo:CTPManagementCell a owl:Class ;
+    rdfs:label "Common Tactical Picture Management Cell"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf dfo:AOCCell ;
+    skos:altLabel "CTP Management Cell"@en ;
+    skos:definition "An AOC cell that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
+    skos:editorialNote "Specialty/support function (8.1)."@en .
+
+dfo:MasterAirAttackPlanTeam a owl:Class ;
+    rdfs:label "Master Air Attack Plan Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-4.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.3> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:CombatPlansDivision ],
+        dfo:AOCTeam ;
+    skos:altLabel "MAAP Team"@en ;
+    skos:definition "An AOC team that is part of a Combat Plans Division."@en ;
+    skos:editorialNote "Figure 4.1 labels it Master Air Attack Planning Team."@en .
+
+dfo:OperationalAssessmentTeam a owl:Class ;
+    rdfs:label "Operational Assessment Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-3.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.4> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:StrategyDivision ],
+        dfo:AOCTeam ;
+    skos:altLabel "OAT"@en ;
+    skos:definition "An AOC team that is part of a Strategy Division."@en .
+
+dfo:SeniorIntelligenceDutyOfficerTeam a owl:Class ;
+    rdfs:label "Senior Intelligence Duty Officer Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-5.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.4> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:CombatOperationsDivision ],
+        dfo:AOCTeam ;
+    skos:altLabel "SIDO Team"@en ;
+    skos:definition "An AOC team that is part of a Combat Operations Division."@en .
+
+dfo:StrategyGuidanceTeam a owl:Class ;
+    rdfs:label "Strategy Guidance Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-3.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.3> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:StrategyDivision ],
+        dfo:AOCTeam ;
+    skos:altLabel "SGT"@en ;
+    skos:definition "An AOC team that is part of a Strategy Division."@en .
+
+dfo:StrategyPlansTeam a owl:Class ;
+    rdfs:label "Strategy Plans Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-3.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.2> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:StrategyDivision ],
+        dfo:AOCTeam ;
+    skos:altLabel "SPT"@en ;
+    skos:definition "An AOC team that is part of a Strategy Division."@en .
+
+dfo:TargetingEffectsTeam a owl:Class ;
+    rdfs:label "Targeting Effects Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-4.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.2> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:CombatPlansDivision ],
+        dfo:AOCTeam ;
+    skos:altLabel "TET"@en ;
+    skos:definition "An AOC team that is part of a Combat Plans Division."@en .
+
+dfo:WeatherSpecialtyTeam a owl:Class ;
+    rdfs:label "Weather Specialty Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.8> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf dfo:AOCTeam ;
+    skos:altLabel "WST"@en ;
+    skos:definition "An AOC team that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
+    skos:editorialNote "Specialty/support function (8.1); administratively assigned to the COD."@en .
+
+dfo:DefensiveOperationsTeam a owl:Class ;
+    rdfs:label "Defensive Operations Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-5.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:CombatOperationsDivision ],
+        dfo:AOCTeam ;
+    skos:definition "An AOC team that is part of a Combat Operations Division."@en .
+
+dfo:AnalysisCorrelationFusionTeam a owl:Class ;
+    rdfs:label "Analysis, Correlation, and Fusion Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:ISRDivision ],
+        dfo:AOCTeam ;
+    skos:altLabel "ACF Team"@en ;
+    skos:definition "An AOC team that is part of an Intelligence, Surveillance, and Reconnaissance Division."@en .
+
+dfo:ISROperationsTeam a owl:Class ;
+    rdfs:label "ISR Operations Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.4> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:ISRDivision ],
+        dfo:AOCTeam ;
+    skos:definition "An AOC team that is part of an Intelligence, Surveillance, and Reconnaissance Division."@en .
+
+dfo:OffensiveOperationsTeam a owl:Class ;
+    rdfs:label "Offensive Operations Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-5.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:CombatOperationsDivision ],
+        dfo:AOCTeam ;
+    skos:definition "An AOC team that is part of a Combat Operations Division."@en .
+
+dfo:TargetsTacticalAssessmentTeam a owl:Class ;
+    rdfs:label "Targets/Tactical Assessment Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.3> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:ISRDivision ],
+        dfo:AOCTeam ;
+    skos:altLabel "TGT/TA Team"@en ;
+    skos:definition "An AOC team that is part of an Intelligence, Surveillance, and Reconnaissance Division."@en .
+
+dfo:C2Node a owl:Class ;
+    rdfs:label "C2 node"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1> ;
+    rdfs:comment "CQ: CQ-D1 CQ-D2 CQ-D3"@en ;
+    rdfs:subClassOf cco:ont00001180 ;
+    skos:definition "An Organization that plans, directs, coordinates or executes operations as part of a command and control structure. ENSIM name (C2Node)."@en .
+
+dfo:StrategyDivision a owl:Class ;
+    rdfs:label "Strategy Division"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-3.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5> ;
+    rdfs:comment "CQ: CQ-D1 CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AirOperationsCenter ],
+        dfo:AOCDivision ;
+    skos:altLabel "SRD"@en ;
+    skos:definition "An AOC division that is part of an Air Operations Center."@en .
+
+dfo:AOCDivision a owl:Class ;
+    rdfs:label "AOC division"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.3-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1> ;
+    rdfs:comment "CQ: CQ-D1"@en ;
+    rdfs:subClassOf dfo:C2Node ;
+    skos:definition "A C2 node that is one of the divisions of an Air Operations Center."@en .
+
+dfo:CombatPlansDivision a owl:Class ;
+    rdfs:label "Combat Plans Division"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-4.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5> ;
+    rdfs:comment "CQ: CQ-D1 CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AirOperationsCenter ],
+        dfo:AOCDivision ;
+    skos:altLabel "CPD"@en ;
+    skos:definition "An AOC division that is part of an Air Operations Center."@en .
+
+dfo:AirMobilityDivision a owl:Class ;
+    rdfs:label "Air Mobility Division"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-7.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.8>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.5> ;
+    rdfs:comment "CQ: CQ-D1 CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AirOperationsCenter ],
+        dfo:AOCDivision ;
+    skos:altLabel "AMD"@en ;
+    skos:definition "An AOC division that is part of an Air Operations Center."@en .
+
+dfo:CombatOperationsDivision a owl:Class ;
+    rdfs:label "Combat Operations Division"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-5.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5> ;
+    rdfs:comment "CQ: CQ-D1 CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AirOperationsCenter ],
+        dfo:AOCDivision ;
+    skos:altLabel "COD"@en ;
+    skos:definition "An AOC division that is part of an Air Operations Center."@en .
+
+dfo:ISRDivision a owl:Class ;
+    rdfs:label "Intelligence, Surveillance, and Reconnaissance Division"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.7>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5> ;
+    rdfs:comment "CQ: CQ-D1 CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AirOperationsCenter ],
+        dfo:AOCDivision ;
+    skos:altLabel "ISRD"@en ;
+    skos:definition "An AOC division that is part of an Air Operations Center."@en ;
+    skos:editorialNote "AFMAN 13-1AOC Vol 3 (2024) abbreviates it ISRD; the design's 'IRD' follows Vol 2."@en .
+
+dfo:AirOperationsCenter a owl:Class ;
+    rdfs:label "Air Operations Center"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.3-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf dfo:C2Node ;
+    skos:altLabel "AOC"@en ;
+    skos:definition "A C2 node that is the COMAFFOR's C2 center, providing the C/JFACC the capability to plan, direct, and assess the activities of assigned and attached forces."@en .
+
+dfo:AOCCell a owl:Class ;
+    rdfs:label "AOC cell"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.5>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf dfo:C2Node ;
+    skos:definition "A C2 node that is a cell or element of an Air Operations Center, within or beside a team."@en .
+
+dfo:AOCTeam a owl:Class ;
+    rdfs:label "AOC team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.3-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf dfo:C2Node ;
+    skos:definition "A C2 node that is a functional team of an Air Operations Center, within a division or as a specialty or support team."@en .
+
+dfo:Role a owl:Class ;
+    rdfs:label "role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.3>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf cco:ont00000175 ;
+    skos:definition "An Organization Member Role that a person bears by filling a position in a C2 node. ENSIM name (Role)."@en .
