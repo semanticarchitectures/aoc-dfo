@@ -544,6 +544,17 @@ dfo:DCGSUnit a owl:Class ;
     skos:definition "A PED unit that operates the Air Force Distributed Common Ground System, into whose architecture the AOC has round-the-clock access."@en ;
     skos:editorialNote "The node is the unit that operates the Distributed Common Ground System; the weapon system itself belongs to the systems layer."@en .
 
+dfo:DirectAirSupportCenter a owl:Class ;
+    rdfs:label "Direct Air Support Center"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch4-considerations-for-transition-to-armed-conflict-p9>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.e.2.a>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#abbr-DASC> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:ComponentAirC2Node ;
+    skos:altLabel "DASC"@en ;
+    skos:definition "A component air C2 node that is the Marine air command and control system's principal air control agency for air operations directly supporting ground forces; it processes immediate air support requests."@en ;
+    skos:editorialNote "The Marine counterpart of the ASOC."@en .
+
 dfo:DynamicTargetingCell a owl:Class ;
     rdfs:label "Dynamic Targeting Cell"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.5> ;
@@ -707,6 +718,27 @@ dfo:MarineLiaisonElement a owl:Class ;
     skos:altLabel "MARLE"@en ;
     skos:definition "A liaison element that represents the Commander, Marine Corps Forces, and the aviation combat element commander in the AOC on matters of Marine Corps operations."@en .
 
+dfo:MarineTacticalAirCommandCenter a owl:Class ;
+    rdfs:label "Marine Tactical Air Command Center"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-marine-air-command-and-control-system-maccs-p2>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.e.2>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#abbr-Marine-TACC> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:ComponentAirC2Node ;
+    skos:altLabel "Marine TACC"@en ;
+    skos:definition "A component air C2 node that is the senior agency of the Marine air command and control system: the operational wing command post from which the aviation combat element commander plans, supervises, coordinates, and executes MAGTF air operations, including all ATOs."@en ;
+    skos:editorialNote "JP 3-30 calls it similar to the Air Force AOC."@en .
+
+dfo:MaritimeOperationsCenter a owl:Class ;
+    rdfs:label "Maritime Operations Center"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-4>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.d.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#abbr-MOC> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:ComponentAirC2Node ;
+    skos:altLabel "MOC"@en ;
+    skos:definition "A component air C2 node that is the Navy commander's (numbered fleet commander, NCC or JFMCC) functionally organized staff and C2 center, where operational-level maritime air planning occurs in collaboration with the JAOC."@en .
+
 dfo:NationalTacticalIntegrationElement a owl:Class ;
     rdfs:label "National Tactical Integration Element"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
@@ -729,6 +761,16 @@ dfo:NavalAmphibiousLiaisonElement a owl:Class ;
     rdfs:subClassOf dfo:LiaisonElement ;
     skos:altLabel "NALE"@en ;
     skos:definition "A liaison element that the JFMCC or NCC establishes with the JFACC and AOC to represent maritime interests and coordinate naval and amphibious operations with joint air operations; the maritime operations center's primary point of contact in the AOC."@en .
+
+dfo:NavyTacticalAirControlCenter a owl:Class ;
+    rdfs:label "Navy Tactical Air Control Center"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-theater-air-ground-system-tags-p2>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.d.3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#abbr-Navy-TACC> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:ComponentAirC2Node ;
+    skos:altLabel "Navy TACC"@en ;
+    skos:definition "A component air C2 node that is the primary air control agency of the Navy tactical air control system within an amphibious operations area, from which all air operations supporting the amphibious task force are controlled."@en .
 
 dfo:NonKineticTeam a owl:Class ;
     rdfs:label "Non-Kinetic Team"@en ;
@@ -915,6 +957,25 @@ dfo:TGTTATeamChiefRole a owl:Class ;
             owl:someValuesFrom dfo:TargetsTacticalAssessmentTeam ],
         dfo:Role ;
     skos:definition "A role borne by the person who fills the TGT/TA Team Chief position in a Targets/Tactical Assessment Team."@en .
+
+dfo:TacticalAirDirectionCenter a owl:Class ;
+    rdfs:label "Tactical Air Direction Center"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.d.3> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:ComponentAirC2Node ;
+    skos:altLabel "TADC"@en ;
+    skos:definition "A component air C2 node that is one of the tactical air direction centers that, with the Navy TACC, make up the Navy tactical air control system in amphibious operations."@en .
+
+dfo:TacticalAirOperationsCenter a owl:Class ;
+    rdfs:label "Tactical Air Operations Center"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch5-integration-with-land-and-maritime-component-operations-p9>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.e.2.b>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#abbr-TAOC> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:ComponentAirC2Node ;
+    skos:altLabel "TAOC"@en ;
+    skos:definition "A component air C2 node that is the Marine air command and control system's air surveillance, air direction, and air control agency, which builds the MAGTF's recognized air picture."@en ;
+    skos:editorialNote "Not to be confused with the Air Force AOC; AFDP 3-52 calls it the Marine tactical AOC."@en .
 
 dfo:TacticalAssessmentCell a owl:Class ;
     rdfs:label "Tactical Assessment Cell"@en ;
@@ -1384,6 +1445,17 @@ dfo:CombatOperationsDivision a owl:Class ;
     skos:definition "An AOC division that is part of an Air Operations Center."@en ;
     skos:editorialNote "A33: its designation in AFDP 3-0.1's AOC organization."@en .
 
+dfo:ComponentAirC2Node a owl:Class ;
+    rdfs:label "component air C2 node"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-theater-air-ground-system-tags-p1>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-theater-air-ground-system-tags-p2>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.a.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.a.2> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:C2Node ;
+    skos:definition "A C2 node of another Service's or functional component's air C2 system (the Army air-ground system, the Navy's composite warfare commander structure and tactical air control system, the Marine air command and control system, or the special operations air-ground system), which together with the TACS make up the theater air-ground system."@en .
+
 dfo:ISRDivision a owl:Class ;
     rdfs:label "Intelligence, Surveillance, and Reconnaissance Division"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p4>,
@@ -1464,15 +1536,6 @@ dfo:AirOperationsCenter a owl:Class ;
     skos:altLabel "AOC"@en ;
     skos:definition "A TACS element that is the COMAFFOR's C2 center and the senior element of the theater air control system, providing the C/JFACC the capability to plan, direct, and assess the activities of assigned and attached forces."@en .
 
-dfo:C2Node a owl:Class ;
-    rdfs:label "C2 node"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch2-executing-p10>,
-        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3>,
-        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1> ;
-    rdfs:comment "CQ: CQ-D1 CQ-D2 CQ-D3 CQ-D4"@en ;
-    rdfs:subClassOf cco:ont00001180 ;
-    skos:definition "An Organization that plans, directs, coordinates or executes operations as part of a command and control structure. ENSIM name (C2Node)."@en .
-
 dfo:AOCCell a owl:Class ;
     rdfs:label "AOC cell"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.5>,
@@ -1481,6 +1544,15 @@ dfo:AOCCell a owl:Class ;
     rdfs:comment "CQ: CQ-D2"@en ;
     rdfs:subClassOf dfo:C2Node ;
     skos:definition "A C2 node that is a cell or element of an Air Operations Center, within or beside a team."@en .
+
+dfo:C2Node a owl:Class ;
+    rdfs:label "C2 node"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch2-executing-p10>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1> ;
+    rdfs:comment "CQ: CQ-D1 CQ-D2 CQ-D3 CQ-D4"@en ;
+    rdfs:subClassOf cco:ont00001180 ;
+    skos:definition "An Organization that plans, directs, coordinates or executes operations as part of a command and control structure. ENSIM name (C2Node)."@en .
 
 dfo:AOCTeam a owl:Class ;
     rdfs:label "AOC team"@en ;

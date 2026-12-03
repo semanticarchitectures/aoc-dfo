@@ -10,6 +10,12 @@ dfo:AirComponentStaffElement,dfo:AFFORA10Directorate,AFFOR Strategic Deterrence 
 dfo:AirComponentStaffElement,dfo:AFFORA8Directorate,AFFOR Strategic Plans and Programs Directorate
 dfo:AirComponentStaffElement,dfo:AFFORA9Directorate,"AFFOR Studies, Analyses, Assessments, and Lessons Learned Directorate"
 dfo:AirComponentStaffElement,dfo:JointAirComponentCoordinationElement,Joint Air Component Coordination Element
+dfo:ComponentAirC2Node,dfo:DirectAirSupportCenter,Direct Air Support Center
+dfo:ComponentAirC2Node,dfo:MarineTacticalAirCommandCenter,Marine Tactical Air Command Center
+dfo:ComponentAirC2Node,dfo:MaritimeOperationsCenter,Maritime Operations Center
+dfo:ComponentAirC2Node,dfo:NavyTacticalAirControlCenter,Navy Tactical Air Control Center
+dfo:ComponentAirC2Node,dfo:TacticalAirDirectionCenter,Tactical Air Direction Center
+dfo:ComponentAirC2Node,dfo:TacticalAirOperationsCenter,Tactical Air Operations Center
 dfo:ISRNode,dfo:DCGSUnit,Distributed Common Ground System Unit
 dfo:ISRNode,dfo:JointIntelligenceOperationsCenter,Joint Intelligence Operations Center
 dfo:ISRNode,dfo:PEDUnit,"Processing, Exploitation, and Dissemination Unit"

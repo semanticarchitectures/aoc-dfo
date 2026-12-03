@@ -40,7 +40,7 @@ def test_committed_module_is_generated_from_the_catalog():
 def test_every_class_is_labelled_defined_cited_and_cq_gated():
     g = _module()
     classes = [c for c in g.subjects(RDF.type, OWL.Class) if str(c).startswith(str(DFO))]
-    assert len(classes) == 10 + (44 + 33) + (35 + 8)  # upper + task 2.1 + task 2.2
+    assert len(classes) == 11 + (44 + 33) + (41 + 8)  # upper + task 2.1 + task 2.2
     for c in classes:
         assert g.value(c, RDFS.label) and g.value(c, SKOS.definition), c
         assert any(str(o).startswith("https://w3id.org/aoc-dfo/source/") and "#" in str(o)
@@ -87,6 +87,7 @@ def test_external_node_axioms():
     # JAOC and CAOC are not modeled as kinds of the Air Force AOC
     for c in (DFO.JointAirOperationsCenter, DFO.CombinedAirOperationsCenter):
         assert _supers(g, c) == {DFO.C2Node}
+    assert _supers(g, DFO.DirectAirSupportCenter) == {DFO.ComponentAirC2Node}
     assert _somes(g, DFO.AirLiaisonOfficerRole, HAS_ORG_CONTEXT) == {DFO.TacticalAirControlParty}
 
 

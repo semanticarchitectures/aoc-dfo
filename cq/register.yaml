@@ -42,11 +42,11 @@ questions:
       } ORDER BY ?node ?label
 
   - id: CQ-D4
-    question: Which C2 nodes outside the AOC's divisions does the AOC work with, by category (joint force, air component staff, liaison, TACS, ISR)?
+    question: Which C2 nodes outside the AOC's divisions does the AOC work with, by category (joint force, air component staff, liaison, TACS, ISR, other components' air C2)?
     layer: doctrine
     sparql: |
       SELECT ?category ?node ?label WHERE {
         VALUES ?category { dfo:JointForceC2Node dfo:AirComponentStaffElement dfo:LiaisonElement
-                           dfo:TACSElement dfo:ISRNode }
+                           dfo:TACSElement dfo:ISRNode dfo:ComponentAirC2Node }
         ?node rdfs:subClassOf+ ?category ; rdfs:label ?label .
       } ORDER BY ?category ?label

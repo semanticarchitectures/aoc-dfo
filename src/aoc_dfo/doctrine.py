@@ -37,10 +37,10 @@ DESIGN = SOURCE_BASE + "AOC-DFO-DES-1.1#sec-3.1"
 KIND_CLASS = {"node": DFO.C2Node, "division": DFO.AOCDivision, "team": DFO.AOCTeam,
               "cell": DFO.AOCCell, "joint": DFO.JointForceC2Node,
               "staff": DFO.AirComponentStaffElement, "liaison": DFO.LiaisonElement,
-              "tacs": DFO.TACSElement, "isr": DFO.ISRNode}
+              "tacs": DFO.TACSElement, "isr": DFO.ISRNode, "component": DFO.ComponentAirC2Node}
 KIND_WORD = {"division": "AOC division", "team": "AOC team", "cell": "AOC cell"}
 # Categories of node outside the AOC (task 2.2); their members answer CQ-D4.
-EXTERNAL = ("joint", "staff", "liaison", "tacs", "isr")
+EXTERNAL = ("joint", "staff", "liaison", "tacs", "isr", "component")
 
 # The upper classes this layer adds: (local name, parent, label, definition, CQs, anchors).
 # Anchors are "<source id>#<anchor>".
@@ -84,6 +84,13 @@ UPPER = [
      "A C2 node outside the AOC that processes, exploits, analyzes or disseminates intelligence "
      "for air operations, or to which the AOC's ISR Division reaches back.", "CQ-D4",
      ("AFMAN-13-1AOCV3#para-6.5", "AFMAN-13-1AOCV3#para-6.5.5.5", "AFMAN-13-1AOCV3#para-6.5.2.1.7")),
+    ("ComponentAirC2Node", DFO.C2Node, "component air C2 node",
+     "A C2 node of another Service's or functional component's air C2 system (the Army air-ground "
+     "system, the Navy's composite warfare commander structure and tactical air control system, the "
+     "Marine air command and control system, or the special operations air-ground system), which "
+     "together with the TACS make up the theater air-ground system.", "CQ-D4",
+     ("JP-3-30-2019#II-5.a.1", "JP-3-30-2019#II-5.a.2", "AFDP-3-52#ch3-theater-air-ground-system-tags-p1",
+      "AFDP-3-52#ch3-theater-air-ground-system-tags-p2")),
 ]
 
 
