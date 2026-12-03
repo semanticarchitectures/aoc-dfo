@@ -43,8 +43,14 @@ sources:
     tier: 1a
     status: verified
     url: https://www.doctrine.af.mil/Portals/61/documents/AFDP_3-0_1/AFDP3-0.1CommandandControl.pdf
+    issued: "2025-01-22"
+    retrieved: "2026-12-03"
+    sha256: 82c18a5816c4a343f238076bc7de7fd808ab4e069a3d4ff5003b3877663e496f
     role: primary — C2 function, AOC as C2 system element, CC-DC-DE, C2 process
-    notes: "Supersedes AFDP 3-30 (7 Jan 2020). Spec references to 'AFDP 3-30' must be read as 3-0.1."
+    notes: >-
+      Supersedes AFDP 3-30 (7 Jan 2020). Spec references to 'AFDP 3-30' must be read as 3-0.1.
+      Title page checked 2026-12-03: "Air Force Doctrine Publication 3-0.1, Command and Control,
+      22 January 2025"; 64 pp. Downloaded by browser.
 
   - id: AFDP-3-30-LEGACY
     title: "AFDP 3-30, Command and Control (Appendix B: The Air Operations Center)"
@@ -71,9 +77,12 @@ sources:
     edition: "1 May 2026"
     tier: 1a
     status: verified
-    url: https://www.doctrine.af.mil/
+    url: https://www.doctrine.af.mil/Portals/61/documents/AFDP_3-60/3-60-AFDP-TARGETING.pdf
+    issued: "2026-05-01"
+    retrieved: "2026-12-03"
+    sha256: 115657093e6822440dec65212bbdffff8cc0c7cc22b6872aa11184110d0822d4
     role: primary — six-stage air tasking cycle, deliberate/dynamic targeting, JIPTL/JTL products
-    notes: "Air tasking cycle stages per this edition: (1) objectives/effects/guidance, (2) target development, (3) weaponeering & allocation, (4) ATO production & dissemination, (5) execution planning & force execution, (6) assessment. Locate PDF under /Portals/61/documents/AFDP_3-60/."
+    notes: "Air tasking cycle stages per this edition: (1) objectives/effects/guidance, (2) target development, (3) weaponeering & allocation, (4) ATO production & dissemination, (5) execution planning & force execution, (6) assessment. Title page checked 2026-12-03: 'Air Force Doctrine Publication 3-60, Targeting, 01 May 2026'; 45 pp. Downloaded by browser."
 
   - id: AFDP-3-01
     title: "AFDP 3-01, Counterair Operations"
@@ -91,8 +100,15 @@ sources:
     edition: "26 Sep 2025"
     tier: 1a
     status: verified
-    url: https://www.doctrine.af.mil/Doctrine-Publications/AFDP-3-52-Airspace-Control/
+    url: https://www.doctrine.af.mil/Portals/61/documents/AFDP_3-52/3-52-AFDP-AIRSPACE-CONTROL.pdf
+    issued: "2025-09-26"
+    retrieved: "2026-12-03"
+    sha256: 5560c44df8c3cbd8d16123f25e0b2d34fc140c77834de4689efaea33fefc3eea
     role: ACP/ACO products, ACM types (domain layer), TACS airspace flows
+    notes: >-
+      Cover checked 2026-12-03: "Air Force Doctrine Publication 3-52, Airspace Control, 26 September
+      2025"; 63 pp. (A search snippet showing "31 December 2021" for this URL was a stale index.)
+      Downloaded by browser.
 
   - id: AFDP-2-0
     title: "AFDP 2-0, Intelligence"

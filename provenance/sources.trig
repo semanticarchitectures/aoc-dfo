@@ -34,10 +34,13 @@ src:AFDP-3-0 {
 src:AFDP-3-0.1 {
     src:AFDP-3-0.1 a prov:Entity ;
         dcterms:identifier "AFDP-3-0.1" ;
+        dcterms:issued "2025-01-22"^^xsd:date ;
         dcterms:publisher "LeMay Center" ;
         dcterms:title "AFDP 3-0.1, Command and Control" ;
         prov:atLocation <https://www.doctrine.af.mil/Portals/61/documents/AFDP_3-0_1/AFDP3-0.1CommandandControl.pdf> ;
+        prov:generatedAtTime "2026-12-03"^^xsd:date ;
         dfo:availability "verified" ;
+        dfo:contentSha256 "82c18a5816c4a343f238076bc7de7fd808ab4e069a3d4ff5003b3877663e496f" ;
         dfo:edition "22 Jan 2025" ;
         dfo:handlingCaveat "UNCLASSIFIED" ;
         dfo:sourceTier "1a" .
@@ -94,10 +97,13 @@ src:AFDP-3-36 {
 src:AFDP-3-52 {
     src:AFDP-3-52 a prov:Entity ;
         dcterms:identifier "AFDP-3-52" ;
+        dcterms:issued "2025-09-26"^^xsd:date ;
         dcterms:publisher "LeMay Center" ;
         dcterms:title "AFDP 3-52, Airspace Control" ;
-        prov:atLocation <https://www.doctrine.af.mil/Doctrine-Publications/AFDP-3-52-Airspace-Control/> ;
+        prov:atLocation <https://www.doctrine.af.mil/Portals/61/documents/AFDP_3-52/3-52-AFDP-AIRSPACE-CONTROL.pdf> ;
+        prov:generatedAtTime "2026-12-03"^^xsd:date ;
         dfo:availability "verified" ;
+        dfo:contentSha256 "5560c44df8c3cbd8d16123f25e0b2d34fc140c77834de4689efaea33fefc3eea" ;
         dfo:edition "26 Sep 2025" ;
         dfo:handlingCaveat "UNCLASSIFIED" ;
         dfo:sourceTier "1a" .
@@ -106,10 +112,13 @@ src:AFDP-3-52 {
 src:AFDP-3-60 {
     src:AFDP-3-60 a prov:Entity ;
         dcterms:identifier "AFDP-3-60" ;
+        dcterms:issued "2026-05-01"^^xsd:date ;
         dcterms:publisher "LeMay Center" ;
         dcterms:title "AFDP 3-60, Targeting" ;
-        prov:atLocation <https://www.doctrine.af.mil/> ;
+        prov:atLocation <https://www.doctrine.af.mil/Portals/61/documents/AFDP_3-60/3-60-AFDP-TARGETING.pdf> ;
+        prov:generatedAtTime "2026-12-03"^^xsd:date ;
         dfo:availability "verified" ;
+        dfo:contentSha256 "115657093e6822440dec65212bbdffff8cc0c7cc22b6872aa11184110d0822d4" ;
         dfo:edition "1 May 2026" ;
         dfo:handlingCaveat "UNCLASSIFIED" ;
         dfo:sourceTier "1a" .
