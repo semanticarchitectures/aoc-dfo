@@ -2,10 +2,10 @@ source_id: JP-3-60-2018
 url: https://www.esd.whs.mil/Portals/54/Documents/FOID/Reading%20Room/Joint_Staff/21-F-0520_JP_3-60_9-28-2018.pdf
 sha256: 2a2fa51f1376d55d46c2f6767f40b48bfe24f3057bfe8ad038f3bf6dd81ee20e
 extractor: pdftotext version 24.02.0 -layout (the PDF's own OCR text layer)
-built: '2026-11-29'
+built: '2026-12-03'
 corrections_applied: 79
 counts:
-  abbreviation: 131
+  abbreviation: 132
   back-matter: 1
   exec-summary: 8
   figure: 23

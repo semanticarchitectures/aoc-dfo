@@ -746,13 +746,15 @@
 {"anchor": "abbr-LOO", "kind": "abbreviation", "page": 127, "text": "LOO — line of operation"}
 {"anchor": "abbr-MAAP", "kind": "abbreviation", "page": 127, "text": "MAAP — master air attack plan"}
 {"anchor": "abbr-MACCS", "kind": "abbreviation", "page": 127, "text": "MACCS — Marine air command and control system"}
-{"anchor": "abbr-MAGTF", "kind": "abbreviation", "page": 127, "text": "MAGTF — Marine air-ground task force Marine TACC Marine tactical air command center"}
+{"anchor": "abbr-MAGTF", "kind": "abbreviation", "page": 127, "text": "MAGTF — Marine air-ground task force"}
+{"anchor": "abbr-Marine-TACC", "kind": "abbreviation", "page": 127, "text": "Marine TACC — Marine tactical air command center"}
 {"anchor": "abbr-MARLE", "kind": "abbreviation", "page": 127, "text": "MARLE — Marine liaison element"}
 {"anchor": "abbr-MCRP", "kind": "abbreviation", "page": 127, "text": "MCRP — Marine Corps reference publication"}
 {"anchor": "abbr-MOC", "kind": "abbreviation", "page": 127, "text": "MOC — maritime operations center"}
 {"anchor": "abbr-MOE", "kind": "abbreviation", "page": 127, "text": "MOE — measure of effectiveness"}
 {"anchor": "abbr-MOP", "kind": "abbreviation", "page": 127, "text": "MOP — measure of performance"}
-{"anchor": "abbr-NALE", "kind": "abbreviation", "page": 127, "text": "NALE — naval and amphibious liaison element Navy TACC Navy tactical air control center"}
+{"anchor": "abbr-NALE", "kind": "abbreviation", "page": 127, "text": "NALE — naval and amphibious liaison element"}
+{"anchor": "abbr-Navy-TACC", "kind": "abbreviation", "page": 127, "text": "Navy TACC — Navy tactical air control center"}
 {"anchor": "abbr-NCC", "kind": "abbreviation", "page": 127, "text": "NCC — Navy component commander"}
 {"anchor": "abbr-NGO", "kind": "abbreviation", "page": 127, "text": "NGO — nongovernmental organization"}
 {"anchor": "abbr-NORAD", "kind": "abbreviation", "page": 127, "text": "NORAD — North American Aerospace Defense Command"}
@@ -769,7 +771,8 @@
 {"anchor": "abbr-PRCC", "kind": "abbreviation", "page": 128, "text": "PRCC — personnel recovery coordination cell"}
 {"anchor": "abbr-RCT", "kind": "abbreviation", "page": 128, "text": "RCT — rescue coordination team (USN)"}
 {"anchor": "abbr-ROE", "kind": "abbreviation", "page": 128, "text": "ROE — rules of engagement"}
-{"anchor": "abbr-RSO", "kind": "abbreviation", "page": 128, "text": "RSO — remote split operations 618 AOC (TACC) 618th Air Operations Center (Tanker Airlift Control Center)"}
+{"anchor": "abbr-RSO", "kind": "abbreviation", "page": 128, "text": "RSO — remote split operations"}
+{"anchor": "abbr-618-AOC-TACC", "kind": "abbreviation", "page": 128, "text": "618 AOC (TACC) — 618th Air Operations Center (Tanker Airlift Control Center)"}
 {"anchor": "abbr-SCA", "kind": "abbreviation", "page": 128, "text": "SCA — space coordinating authority"}
 {"anchor": "abbr-SD", "kind": "abbreviation", "page": 128, "text": "SD — strategy division"}
 {"anchor": "abbr-SIDO", "kind": "abbreviation", "page": 128, "text": "SIDO — senior intelligence duty officer"}

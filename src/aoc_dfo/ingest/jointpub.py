@@ -250,7 +250,8 @@ CHAPTER = re.compile(r"^\s*CHAPTER ([IVX]+)\s*$")
 APPENDIX = re.compile(r"^\s*APPENDIX ([A-K])\s*$")
 SECTION = re.compile(r"^\s*SECTION ([A-Z])\.\s+(.+?)\s*$")
 CAPTION = re.compile(r"^\s*Figure ([IVX]+|[A-K])-(\d+)\.\s+(.+?)\s*$")
-GLOSS_ABBR = re.compile(r"^([A-Z0-9][A-Za-z0-9/&\-]*)\s{2,}(\S.*)$")
+# An abbreviation may hold single spaces ("Navy TACC", "618 AOC (TACC)"); two or more end it.
+GLOSS_ABBR = re.compile(r"^([A-Z0-9][A-Za-z0-9/&\-]*(?: [A-Za-z0-9/&\-()]+)*?)\s{2,}(\S.*)$")
 GLOSS_TERM = re.compile(r"^([A-Za-z][^.]{0,90})\.\s+(\S.*)$")
 
 

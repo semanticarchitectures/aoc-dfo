@@ -60,3 +60,10 @@ def test_rejected_marker_text_stays_in_its_paragraph():
     seg = {s["anchor"]: s for s in _segs()}
     hits = [a for a, s in seg.items() if "Assessment is a continuous process that measures" in s["text"]]
     assert len(hits) == 1 and "J-\n2." not in seg[hits[0]]["text"]
+
+
+def test_multiword_abbreviations_are_their_own_entries():
+    seg = {s["anchor"]: s for s in _segs()}
+    assert seg["abbr-NALE"]["text"] == "NALE — naval and amphibious liaison element"
+    assert seg["abbr-Navy-TACC"]["text"] == "Navy TACC — Navy tactical air control center"
+    assert seg["abbr-618-AOC-TACC"]["text"].startswith("618 AOC (TACC) — 618th Air Operations Center")

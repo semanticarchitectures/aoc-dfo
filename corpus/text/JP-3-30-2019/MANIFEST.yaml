@@ -5,7 +5,7 @@ extractor: pdftotext version 24.02.0 -layout
 built: '2026-12-03'
 corrections_applied: 0
 counts:
-  abbreviation: 166
+  abbreviation: 169
   back-matter: 1
   exec-summary: 10
   figure: 20
