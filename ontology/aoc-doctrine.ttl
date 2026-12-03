@@ -20,6 +20,17 @@
     owl:versionIRI <https://w3id.org/aoc-dfo/0.1.0/aoc-doctrine> ;
     owl:versionInfo "0.1.0" .
 
+dfo:AAMDCLiaisonTeam a owl:Class ;
+    rdfs:label "Army Air and Missile Defense Command Liaison Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-7>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#abbr-AAMDC> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:LiaisonElement ;
+    skos:altLabel "AAMDC liaison team"@en ;
+    skos:definition "A liaison element that is the senior Army air and missile defense element at the area air defense commander's location and the primary interface at the AOC for land-based air and missile defense."@en ;
+    skos:editorialNote "AFMAN 13-1AOC Vol 3 para 8.3 names the AAMDC as the interface at the AOC; JP 3-30 F-7 names its liaison team. The node is the team at the AOC, not the whole command."@en .
+
 dfo:ACFTeamChiefRole a owl:Class ;
     rdfs:label "ACF Team Chief role"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.1> ;
@@ -39,6 +50,124 @@ dfo:AECTChiefRole a owl:Class ;
             owl:someValuesFrom dfo:AeromedicalEvacuationControlTeam ],
         dfo:Role ;
     skos:definition "A role borne by the person who fills the AECT Chief position in an Aeromedical Evacuation Control Team."@en .
+
+dfo:AFFORA10Directorate a owl:Class ;
+    rdfs:label "AFFOR Strategic Deterrence and Nuclear Integration Directorate"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-affor-staff-organization-p14> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AFFORStaff ],
+        dfo:AirComponentStaffElement ;
+    skos:altLabel "A10"@en ;
+    skos:definition "An air component staff element that is the AFFOR staff's directorate for strategic deterrence, conventional and nuclear integration, and Air Force nuclear enterprise matters."@en ;
+    skos:editorialNote "AFDP 3-0.1 says current AFFOR staffs no longer include an A7; none is modeled."@en .
+
+dfo:AFFORA1Directorate a owl:Class ;
+    rdfs:label "AFFOR Manpower, Personnel, and Services Directorate"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-affor-staff-organization-p5> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AFFORStaff ],
+        dfo:AirComponentStaffElement ;
+    skos:altLabel "A1"@en ;
+    skos:definition "An air component staff element that is the AFFOR staff's directorate for total force accountability, personnel policy, manpower requirements, and services."@en .
+
+dfo:AFFORA2Directorate a owl:Class ;
+    rdfs:label "AFFOR Intelligence, Surveillance, and Reconnaissance Directorate"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-affor-staff-organization-p6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.1.3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8.8> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AFFORStaff ],
+        dfo:AirComponentStaffElement ;
+    skos:altLabel "A2"@en ;
+    skos:definition "An air component staff element that is the AFFOR staff's directorate for policy and guidance on Air Force ISR architectures, personnel, systems, training, and intelligence preparation of the operational environment."@en ;
+    skos:editorialNote "Not the AOC's ISR Division: the A2 sets ISR policy and guidance and does not normally direct ISR operations (AFDP 3-0.1)."@en .
+
+dfo:AFFORA3Directorate a owl:Class ;
+    rdfs:label "AFFOR Operations Directorate"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-affor-staff-organization-p7>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.2-transcribed> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AFFORStaff ],
+        dfo:AirComponentStaffElement ;
+    skos:altLabel "A3"@en ;
+    skos:definition "An air component staff element that is the AFFOR staff's directorate for the direction and C2 of assigned and attached Air Force forces, including their readiness, deployment, and beddown."@en ;
+    skos:editorialNote "AFMAN 13-1AOC Vol 3 figure 2.2 draws the AOC commander under the A3 in a component major command (for ADCON)."@en .
+
+dfo:AFFORA4Directorate a owl:Class ;
+    rdfs:label "AFFOR Logistics Directorate"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-affor-staff-organization-p8>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.6.1.14> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AFFORStaff ],
+        dfo:AirComponentStaffElement ;
+    skos:altLabel "A4"@en ;
+    skos:definition "An air component staff element that is the AFFOR staff's directorate for logistics and sustainment support."@en .
+
+dfo:AFFORA5Directorate a owl:Class ;
+    rdfs:label "AFFOR Plans and Requirements Directorate"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-affor-staff-organization-p9> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AFFORStaff ],
+        dfo:AirComponentStaffElement ;
+    skos:altLabel "A5"@en ;
+    skos:definition "An air component staff element that is the AFFOR staff's directorate for consolidated planning, including force-level movement, force flow, and beddown planning."@en .
+
+dfo:AFFORA6Directorate a owl:Class ;
+    rdfs:label "AFFOR Communications Directorate"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-affor-staff-organization-p10>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.10.3.3.3> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AFFORStaff ],
+        dfo:AirComponentStaffElement ;
+    skos:altLabel "A6"@en ;
+    skos:definition "An air component staff element that is the AFFOR staff's directorate for communications-electronics and the theater communications and automated systems architecture."@en .
+
+dfo:AFFORA8Directorate a owl:Class ;
+    rdfs:label "AFFOR Strategic Plans and Programs Directorate"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-affor-staff-organization-p12> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AFFORStaff ],
+        dfo:AirComponentStaffElement ;
+    skos:altLabel "A8"@en ;
+    skos:definition "An air component staff element that is the AFFOR staff's directorate for strategic planning, programming, and program assessment."@en .
+
+dfo:AFFORA9Directorate a owl:Class ;
+    rdfs:label "AFFOR Studies, Analyses, Assessments, and Lessons Learned Directorate"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-affor-staff-organization-p13> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:AFFORStaff ],
+        dfo:AirComponentStaffElement ;
+    skos:altLabel "A9"@en ;
+    skos:definition "An air component staff element that is the AFFOR staff's directorate for collecting, analyzing, and reporting data to improve the effectiveness of Air Force operations and contingency planning."@en .
+
+dfo:AFFORChiefOfStaffRole a owl:Class ;
+    rdfs:label "AFFOR Chief of Staff role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-affor-staff-organization-p2> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:AFFORStaff ],
+        dfo:Role ;
+    skos:altLabel "COS"@en ;
+    skos:definition "A role borne by the person who fills the AFFOR Chief of Staff position in an AFFOR Staff."@en .
 
 dfo:ALCTChiefRole a owl:Class ;
     rdfs:label "ALCT Chief role"@en ;
@@ -122,6 +251,39 @@ dfo:ATOProductionTeamChiefRole a owl:Class ;
         dfo:Role ;
     skos:definition "A role borne by the person who fills the ATO Production Team Chief position in an ATO Production Team."@en .
 
+dfo:AgileControlIntegrationTeam a owl:Class ;
+    rdfs:label "Agile Control and Integration Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-ground-elements-p20>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-ground-elements-p21>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch2-theater-air-control-system-p20> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:TACSElement ;
+    skos:altLabel "ACIT"@en ;
+    skos:definition "A TACS element that is a ground-based C2 element of TACP personnel acting for the JFACC, deployed rapidly to create dispersed nodes that command pockets of airspace and control joint fires."@en ;
+    skos:editorialNote "Emerging doctrine in AFDP 3-0.1."@en .
+
+dfo:AirForceLiaisonElement a owl:Class ;
+    rdfs:label "Air Force Liaison Element"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-6>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#abbr-AFLE> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:LiaisonElement ;
+    skos:altLabel "AFLE"@en ;
+    skos:definition "A liaison element that interfaces between the COMAFFOR and the JFACC, to coordinate and synchronize Air Force units in support of joint air operations, when the JFACC is not also the COMAFFOR."@en .
+
+dfo:AirLiaisonOfficerRole a owl:Class ;
+    rdfs:label "Air Liaison Officer role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-ground-elements-p23>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch2-theater-air-control-system-p17>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p20> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:TacticalAirControlParty ],
+        dfo:Role ;
+    skos:altLabel "ALO"@en ;
+    skos:definition "A role borne by the person who fills the Air Liaison Officer position in a Tactical Air Control Party."@en .
+
 dfo:AirMobilityDivisionChiefRole a owl:Class ;
     rdfs:label "Air Mobility Division Chief role"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.1> ;
@@ -132,6 +294,34 @@ dfo:AirMobilityDivisionChiefRole a owl:Class ;
         dfo:Role ;
     skos:altLabel "AMD Chief"@en ;
     skos:definition "A role borne by the person who fills the Air Mobility Division Chief position in an Air Mobility Division."@en .
+
+dfo:AirSupportOperationsCenter a owl:Class ;
+    rdfs:label "Air Support Operations Center"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-ground-elements-p18>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch2-theater-air-control-system-p6>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p17>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.4.3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.b.3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#abbr-ASOC> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:TACSElement ;
+    skos:altLabel "ASOC"@en ;
+    skos:definition "A TACS element that is the primary control agency for air operations in direct support of land forces; it is directly subordinate to the AOC and normally collocated with the senior Army fires element."@en .
+
+dfo:AirborneWarningAndControlSystem a owl:Class ;
+    rdfs:label "Airborne Warning and Control System"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-airborne-elements-p1>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-airborne-elements-p2>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch2-theater-air-control-system-p5>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-airborne-elements-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.4.3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.b.4>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#abbr-AWACS> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:TACSElement ;
+    skos:altLabel "AWACS"@en ;
+    skos:definition "A TACS element that is the airborne battle management element: the crew of an airborne radar platform who issue threat warnings and direct aircraft, and who may include an airborne command element acting under the authority of the JFACC and area air defense commander."@en ;
+    skos:editorialNote "The C2 node is the airborne crew and battle staff; the E-3 aircraft and its radar belong to the systems layer."@en .
 
 dfo:AirspaceManagementTeam a owl:Class ;
     rdfs:label "Airspace Management Team"@en ;
@@ -151,6 +341,29 @@ dfo:AnalysisCell a owl:Class ;
             owl:someValuesFrom dfo:AnalysisCorrelationFusionTeam ],
         dfo:AOCCell ;
     skos:definition "An AOC cell that is part of an Analysis, Correlation, and Fusion Team."@en .
+
+dfo:BattleControlCenter a owl:Class ;
+    rdfs:label "Battle Control Center"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-ground-elements-p16>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-ground-elements-p17>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p15>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p16> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:TACSElement ;
+    skos:altLabel "BCC"@en ;
+    skos:definition "A TACS element that is a ground-based fixed C2 facility fusing all-source sensor and intelligence data into a common tactical picture; the primary tactical C2 node for homeland defense."@en .
+
+dfo:BattlefieldCoordinationDetachment a owl:Class ;
+    rdfs:label "Battlefield Coordination Detachment"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p12>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.2.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-2>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#abbr-BCD> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:LiaisonElement ;
+    skos:altLabel "BCD"@en ;
+    skos:definition "A liaison element that the Army Service component commander provides to the JFACC, or to the Air Force Service component if no JFACC is designated, to integrate Army air and ground maneuver operations with air component operations."@en .
 
 dfo:C2DutyOfficerRole a owl:Class ;
     rdfs:label "C2 Duty Officer role"@en ;
@@ -207,6 +420,17 @@ dfo:ChiefOfISRDivisionRole a owl:Class ;
     skos:altLabel "CISR"@en ;
     skos:definition "A role borne by the person who fills the Chief of Intelligence, Surveillance, and Reconnaissance Division position in an Intelligence, Surveillance, and Reconnaissance Division."@en .
 
+dfo:CoalitionLiaisonOfficerRole a owl:Class ;
+    rdfs:label "Coalition/Allied Liaison Officer role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.2.6>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-10> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:AirOperationsCenter ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the Coalition/Allied Liaison Officer position in an Air Operations Center."@en .
+
 dfo:CollectionManagementCell a owl:Class ;
     rdfs:label "Collection Management Cell"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
@@ -249,6 +473,19 @@ dfo:CombatReportsCell a owl:Class ;
     skos:definition "An AOC cell that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
     skos:editorialNote "Specialty/support function (8.1); reports directly to the CCO."@en .
 
+dfo:CombinedAirOperationsCenter a owl:Class ;
+    rdfs:label "Combined Air Operations Center"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#abbr-CAOC>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.2-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-1.1.3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-10> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:C2Node ;
+    skos:altLabel "CAOC"@en ;
+    skos:definition "A C2 node that is an air operations center commanding the air forces of a coalition or alliance."@en ;
+    skos:editorialNote "AFMAN 13-1AOC Vol 3 calls CAOC a designation of an AOC that commands coalition forces and uses 'AOC' for all three; a coalition partner's CAOC is also an external node. Not a subclass of AirOperationsCenter, for the reason given on JointAirOperationsCenter."@en .
+
 dfo:ComponentJDNOEquivalentRole a owl:Class ;
     rdfs:label "Component JDNO Equivalent role"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1> ;
@@ -271,6 +508,41 @@ dfo:ConfigurationManagerRole a owl:Class ;
     skos:altLabel "CM"@en ;
     skos:definition "A role borne by the person who fills the Configuration Manager position in an Air Operations Center."@en ;
     skos:editorialNote "AOC/CC's staff."@en .
+
+dfo:ControlAndReportingCenter a owl:Class ;
+    rdfs:label "Control and Reporting Center"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-ground-elements-p13>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-ground-elements-p14>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch2-theater-air-control-system-p3>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p14>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.4.3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.b.4>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#abbr-CRC> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:TACSElement ;
+    skos:altLabel "CRC"@en ;
+    skos:definition "A TACS element that is the ground-based airspace control and surveillance radar facility directly subordinate to the AOC; it provides airspace management and control, battle management, and surveillance in an assigned sector."@en ;
+    skos:editorialNote "Not the AOC's Combat Reports Cell, which AFMAN 13-1AOC Vol 3 also abbreviates CRC."@en .
+
+dfo:CyberspaceOperationsIntegratedPlanningElement a owl:Class ;
+    rdfs:label "Cyberspace Operations-Integrated Planning Element"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-9>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#abbr-CO-IPE> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:LiaisonElement ;
+    skos:altLabel "CO-IPE"@en ;
+    skos:definition "A liaison element from US Cyber Command that integrates with a combatant commander's cyberspace operations support staff to provide cyberspace operations planners, expertise, and reachback to US Cyber Command."@en ;
+    skos:editorialNote "JP 3-30 lists it among the JAOC's liaisons (Appendix F), but it sits with the combatant command's staff, not in the JAOC."@en .
+
+dfo:DCGSUnit a owl:Class ;
+    rdfs:label "Distributed Common Ground System Unit"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.5.5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.5.7> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:PEDUnit ;
+    skos:altLabel "DCGS"@en ;
+    skos:definition "A PED unit that operates the Air Force Distributed Common Ground System, into whose architecture the AOC has round-the-clock access."@en ;
+    skos:editorialNote "The node is the unit that operates the Distributed Common Ground System; the weapon system itself belongs to the systems layer."@en .
 
 dfo:DynamicTargetingCell a owl:Class ;
     rdfs:label "Dynamic Targeting Cell"@en ;
@@ -317,6 +589,87 @@ dfo:InformationSecuritySystemOfficerRole a owl:Class ;
     skos:definition "A role borne by the person who fills the Information Security System Officer position in an Air Operations Center."@en ;
     skos:editorialNote "Title as printed in 2.3.10.3."@en .
 
+dfo:IntegratedSensingEffectsTeam a owl:Class ;
+    rdfs:label "Integrated Sensing and Effects Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-ground-elements-p20>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-ground-elements-p22>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch2-theater-air-control-system-p25> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:TacticalAirControlParty ],
+        dfo:TACSElement ;
+    skos:altLabel "ISET"@en ;
+    skos:definition "A TACS element that is a TACP team employed at the forward edge of the battle area with joint or partner forces, providing sensing, ground-based C2 networks, and procedural control of weapons, aircraft, and long-range fires."@en ;
+    skos:editorialNote "Emerging doctrine in AFDP 3-0.1."@en .
+
+dfo:JACCEDirectorRole a owl:Class ;
+    rdfs:label "JACCE Director role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-1.3.8.4>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#G-1.a>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-6.c> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:JointAirComponentCoordinationElement ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the JACCE Director position in a Joint Air Component Coordination Element."@en .
+
+dfo:JAOCDirectorRole a owl:Class ;
+    rdfs:label "JAOC Director role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#E-1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:JointAirOperationsCenter ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the JAOC Director position in a Joint Air Operations Center."@en .
+
+dfo:JointForceStaff a owl:Class ;
+    rdfs:label "Joint Force Staff"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-7.a>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-7.b>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-7.c> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:JointForceC2Node ;
+    skos:definition "A joint force C2 node that is the staff through which a joint force commander plans, directs, and controls operations; when no JFACC is designated it carries out the JFACC's responsibilities for joint air operations."@en .
+
+dfo:JointIntelligenceOperationsCenter a owl:Class ;
+    rdfs:label "Joint Intelligence Operations Center"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#appB-combatant-command-organizations-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.1.7>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-60-2018#III-1.f>,
+        <https://w3id.org/aoc-dfo/source/JP-3-60-2018#abbr-JIOC> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:ISRNode,
+        dfo:JointForceC2Node ;
+    skos:altLabel "JIOC"@en ;
+    skos:definition "An ISR node, located within a combatant command, that centralizes theater intelligence tasking, collection, analysis, and production and maintains the theater's target lists."@en .
+
+dfo:JointOperationsCenter a owl:Class ;
+    rdfs:label "Joint Operations Center"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-7.b>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#abbr-JOC>,
+        <https://w3id.org/aoc-dfo/source/JP-3-60-2018#III-1.f> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:JointForceC2Node ;
+    skos:altLabel "JOC"@en ;
+    skos:definition "A joint force C2 node from which the joint force staff operates; under the joint force staff option it also functions as the C2 node for joint air operations."@en .
+
+dfo:JointTerminalAttackControllerRole a owl:Class ;
+    rdfs:label "Joint Terminal Attack Controller role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p19>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.b.3.a> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:TacticalAirControlParty ],
+        dfo:Role ;
+    skos:altLabel "JTAC"@en ;
+    skos:definition "A role borne by the person who fills the Joint Terminal Attack Controller position in a Tactical Air Control Party."@en .
+
 dfo:KnowledgeManagementTeam a owl:Class ;
     rdfs:label "Knowledge Management Team"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.10> ;
@@ -344,6 +697,16 @@ dfo:MAAPChiefRole a owl:Class ;
         dfo:Role ;
     skos:definition "A role borne by the person who fills the MAAP Chief position in a Master Air Attack Plan Team."@en .
 
+dfo:MarineLiaisonElement a owl:Class ;
+    rdfs:label "Marine Liaison Element"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p12>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.2.3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-5> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:LiaisonElement ;
+    skos:altLabel "MARLE"@en ;
+    skos:definition "A liaison element that represents the Commander, Marine Corps Forces, and the aviation combat element commander in the AOC on matters of Marine Corps operations."@en .
+
 dfo:NationalTacticalIntegrationElement a owl:Class ;
     rdfs:label "National Tactical Integration Element"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
@@ -355,6 +718,17 @@ dfo:NationalTacticalIntegrationElement a owl:Class ;
         dfo:AOCCell ;
     skos:definition "An AOC cell that is part of an Intelligence, Surveillance, and Reconnaissance Division."@en ;
     skos:editorialNote "Figure 6.1: task organized/located as required by the CISR."@en .
+
+dfo:NavalAmphibiousLiaisonElement a owl:Class ;
+    rdfs:label "Naval and Amphibious Liaison Element"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p12>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.2.2>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-4>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#abbr-NALE> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:LiaisonElement ;
+    skos:altLabel "NALE"@en ;
+    skos:definition "A liaison element that the JFMCC or NCC establishes with the JFACC and AOC to represent maritime interests and coordinate naval and amphibious operations with joint air operations; the maritime operations center's primary point of contact in the AOC."@en .
 
 dfo:NonKineticTeam a owl:Class ;
     rdfs:label "Non-Kinetic Team"@en ;
@@ -408,6 +782,26 @@ dfo:PersonnelRecoveryCoordinationCell a owl:Class ;
     skos:definition "An AOC cell that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
     skos:editorialNote "Specialty/support function (8.1)."@en .
 
+dfo:RegionalAirMovementControlCenter a owl:Class ;
+    rdfs:label "Regional Air Movement Control Center"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#appC-p3>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#appC-p5>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#appC-p6> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:C2Node ;
+    skos:altLabel "RAMCC"@en ;
+    skos:definition "A C2 node established where air traffic control infrastructure is inadequate, which schedules airfield and airspace use and deconflicts aircraft not directed by the AOC, and gives the area air defense commander the identity of civil and other military aircraft in the control area."@en .
+
+dfo:SOLEDirectorRole a owl:Class ;
+    rdfs:label "SOLE Director role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-3> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:SpecialOperationsLiaisonElement ],
+        dfo:Role ;
+    skos:definition "A role borne by the person who fills the SOLE Director position in a Special Operations Liaison Element."@en .
+
 dfo:SeniorAirDefenseOfficerRole a owl:Class ;
     rdfs:label "Senior Air Defense Officer role"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.1> ;
@@ -418,6 +812,17 @@ dfo:SeniorAirDefenseOfficerRole a owl:Class ;
         dfo:Role ;
     skos:altLabel "SADO"@en ;
     skos:definition "A role borne by the person who fills the Senior Air Defense Officer position in a Defensive Operations Team."@en .
+
+dfo:SeniorComponentLiaisonOfficerRole a owl:Class ;
+    rdfs:label "Senior Component Liaison Officer role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-affor-staff-organization-p4> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:AFFORStaff ],
+        dfo:Role ;
+    skos:altLabel "senior LNO"@en ;
+    skos:definition "A role borne by the person who fills the Senior Component Liaison Officer position in an AFFOR Staff."@en .
 
 dfo:SeniorIntelligenceDutyOfficerRole a owl:Class ;
     rdfs:label "Senior Intelligence Duty Officer role"@en ;
@@ -440,6 +845,16 @@ dfo:SeniorOffensiveDutyOfficerRole a owl:Class ;
         dfo:Role ;
     skos:altLabel "SODO"@en ;
     skos:definition "A role borne by the person who fills the Senior Offensive Duty Officer position in an Offensive Operations Team."@en .
+
+dfo:SpaceLiaisonElement a owl:Class ;
+    rdfs:label "Space Liaison Element"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.2.4>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-8> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:LiaisonElement ;
+    skos:altLabel "SPLE"@en ;
+    skos:definition "A liaison element that represents the combined force space component commander to the JFACC as senior space advisor and coordinates space operations support for the JFACC."@en .
 
 dfo:SpecialTechnicalOperationsTeam a owl:Class ;
     rdfs:label "Special Technical Operations Team"@en ;
@@ -558,6 +973,18 @@ dfo:WeatherSpecialtyTeamChiefRole a owl:Class ;
     skos:altLabel "WST Chief"@en ;
     skos:definition "A role borne by the person who fills the Weather Specialty Team Chief position in a Weather Specialty Team."@en .
 
+dfo:WingOperationsCenter a owl:Class ;
+    rdfs:label "Wing Operations Center"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-ground-elements-p15>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-wing-operations-center-woc-p1>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-wing-operations-center-woc-p2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#abbr-WOC> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:C2Node ;
+    skos:altLabel "WOC"@en ;
+    skos:definition "A C2 node that is an installation's consolidated C2 center for all wing-assigned units, which receives, schedules, plans, and directs execution of the ATO and interfaces with the AOC and AFFOR staff."@en ;
+    skos:editorialNote "AFDP 3-0.1 (Jan 2025) expects the WOC to evolve into a TACS element for ground-based air defense; AFDP 3-52 (Sep 2025) describes it as an installation C2 center that can connect with TACS elements. Not a TACSElement for now."@en .
+
 dfo:ATOProductionTeam a owl:Class ;
     rdfs:label "ATO Production Team"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-4.1-transcribed>,
@@ -652,6 +1079,40 @@ dfo:CTPManagementCell a owl:Class ;
     skos:definition "An AOC cell that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
     skos:editorialNote "Specialty/support function (8.1)."@en .
 
+dfo:JointAirComponentCoordinationElement a owl:Class ;
+    rdfs:label "Joint Air Component Coordination Element"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-ground-elements-p12>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p13>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-1.3.8.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-1.3.8.3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-1.3.8.4>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#G-1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#G-3.c>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-6.c>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#term-joint-air-component-coordination-element> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:AirComponentStaffElement,
+        dfo:LiaisonElement,
+        dfo:TACSElement ;
+    skos:altLabel "JACCE"@en ;
+    skos:definition "A liaison element that the JFACC establishes with another commander's headquarters as the JFACC's direct representative, to integrate joint air operations with that commander's operations; it performs no C2 functions and has no command authority."@en ;
+    skos:editorialNote "Three categories by source: JP 3-30 calls it a liaison element; AFDP 3-0.1 lists it among TACS ground elements; AFMAN 13-1AOC Vol 3 sources it from the AOC or AFFOR staff."@en .
+
+dfo:JointAirOperationsCenter a owl:Class ;
+    rdfs:label "Joint Air Operations Center"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.2-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-1.1.3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.a.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.b.2>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-6.b>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#term-joint-air-operations-center> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:C2Node ;
+    skos:altLabel "JAOC"@en ;
+    skos:definition "A C2 node that is a jointly staffed facility established for planning, directing, and executing joint air operations in support of the joint force commander's operation or campaign objectives."@en ;
+    skos:editorialNote "An Air Force AOC expands with joint augmentation to form the JAOC when the COMAFFOR is the JFACC (JP 3-30 II-5.b.2), but a JAOC may be built around another Service's C2 system (II-5.a.1), so it is not a subclass of AirOperationsCenter."@en .
+
 dfo:MasterAirAttackPlanTeam a owl:Class ;
     rdfs:label "Master Air Attack Plan Team"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-4.1-transcribed>,
@@ -677,6 +1138,16 @@ dfo:OperationalAssessmentTeam a owl:Class ;
     skos:altLabel "OAT"@en ;
     skos:definition "An AOC team that is part of a Strategy Division."@en .
 
+dfo:PEDUnit a owl:Class ;
+    rdfs:label "Processing, Exploitation, and Dissemination Unit"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.4.6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.5.5>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#abbr-PED> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:ISRNode ;
+    skos:altLabel "PED unit"@en ;
+    skos:definition "An ISR node that processes, exploits, and disseminates data from ISR missions for the air component, deployed or by reachback."@en .
+
 dfo:SeniorIntelligenceDutyOfficerTeam a owl:Class ;
     rdfs:label "Senior Intelligence Duty Officer Team"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-5.1-transcribed>,
@@ -688,6 +1159,19 @@ dfo:SeniorIntelligenceDutyOfficerTeam a owl:Class ;
         dfo:AOCTeam ;
     skos:altLabel "SIDO Team"@en ;
     skos:definition "An AOC team that is part of a Combat Operations Division."@en .
+
+dfo:SpecialOperationsLiaisonElement a owl:Class ;
+    rdfs:label "Special Operations Liaison Element"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-special-operations-air-ground-system-soags-p2>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p12>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.2.5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.2.5.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.f.2> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:LiaisonElement ;
+    skos:altLabel "SOLE"@en ;
+    skos:definition "A liaison element that the JFSOCC or a joint special operations task force commander provides to the JFACC to coordinate and synchronize special operations forces' air and surface operations with joint air operations."@en .
 
 dfo:StrategyGuidanceTeam a owl:Class ;
     rdfs:label "Strategy Guidance Team"@en ;
@@ -745,6 +1229,16 @@ dfo:DefensiveOperationsTeam a owl:Class ;
         dfo:AOCTeam ;
     skos:definition "An AOC team that is part of a Combat Operations Division."@en .
 
+dfo:ISRNode a owl:Class ;
+    rdfs:label "ISR node"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.1.7>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.5.5>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:C2Node ;
+    skos:definition "A C2 node outside the AOC that processes, exploits, analyzes or disseminates intelligence for air operations, or to which the AOC's ISR Division reaches back."@en .
+
 dfo:AnalysisCorrelationFusionTeam a owl:Class ;
     rdfs:label "Analysis, Correlation, and Fusion Team"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
@@ -768,6 +1262,15 @@ dfo:ISROperationsTeam a owl:Class ;
         dfo:AOCTeam ;
     skos:definition "An AOC team that is part of an Intelligence, Surveillance, and Reconnaissance Division."@en .
 
+dfo:JointForceC2Node a owl:Class ;
+    rdfs:label "joint force C2 node"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-7.a>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-7.b> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:C2Node ;
+    skos:definition "A C2 node of a joint force commander's headquarters, such as the joint force staff and the joint operations center from which it works."@en .
+
 dfo:OffensiveOperationsTeam a owl:Class ;
     rdfs:label "Offensive Operations Team"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-5.1-transcribed>,
@@ -778,6 +1281,19 @@ dfo:OffensiveOperationsTeam a owl:Class ;
             owl:someValuesFrom dfo:CombatOperationsDivision ],
         dfo:AOCTeam ;
     skos:definition "An AOC team that is part of a Combat Operations Division."@en .
+
+dfo:TacticalAirControlParty a owl:Class ;
+    rdfs:label "Tactical Air Control Party"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-ground-elements-p19>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch2-theater-air-control-system-p16>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p18>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.4.3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.b.3.a>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#abbr-TACP> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:TACSElement ;
+    skos:altLabel "TACP"@en ;
+    skos:definition "A TACS element collocated with ground maneuver units that advises ground commanders on air operations and provides joint terminal attack controllers for close air support; it is subordinate to the ASOC."@en .
 
 dfo:TargetsTacticalAssessmentTeam a owl:Class ;
     rdfs:label "Targets/Tactical Assessment Team"@en ;
@@ -790,14 +1306,6 @@ dfo:TargetsTacticalAssessmentTeam a owl:Class ;
         dfo:AOCTeam ;
     skos:altLabel "TGT/TA Team"@en ;
     skos:definition "An AOC team that is part of an Intelligence, Surveillance, and Reconnaissance Division."@en .
-
-dfo:C2Node a owl:Class ;
-    rdfs:label "C2 node"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3>,
-        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1> ;
-    rdfs:comment "CQ: CQ-D1 CQ-D2 CQ-D3"@en ;
-    rdfs:subClassOf cco:ont00001180 ;
-    skos:definition "An Organization that plans, directs, coordinates or executes operations as part of a command and control structure. ENSIM name (C2Node)."@en .
 
 dfo:StrategyDivision a owl:Class ;
     rdfs:label "Strategy Division"@en ;
@@ -894,16 +1402,76 @@ dfo:ISRDivision a owl:Class ;
     skos:definition "An AOC division that is part of an Air Operations Center."@en ;
     skos:editorialNote "Abbreviated ISRD in AFMAN 13-1AOC Vol 3 (2024) and AFDP 3-0.1 (2025), IRD in AFMAN 13-1AOC Vol 2 (2020); both kept as labels. A32: its designation in AFDP 3-0.1's AOC organization."@en .
 
+dfo:LiaisonElement a owl:Class ;
+    rdfs:label "liaison element"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p12>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.2>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-8.b> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:C2Node ;
+    skos:definition "A C2 node that one commander provides to another commander's headquarters or C2 center to represent the providing commander and coordinate operations between them."@en .
+
+dfo:TACSElement a owl:Class ;
+    rdfs:label "TACS element"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-p2>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-p6>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-p8>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-theater-air-control-system-p1>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-theater-air-control-system-p3>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.b.1> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:C2Node ;
+    skos:definition "A C2 node that is an element of the theater air control system (TACS), the component of the C2 system through which the air component commander executes operational employment of assigned and attached air forces."@en .
+
+dfo:AFFORStaff a owl:Class ;
+    rdfs:label "AFFOR Staff"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-affor-and-aoc-staff-p2>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-affor-and-aoc-staff-p3>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-affor-staff-organization-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.2-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.2.1> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:AirComponentStaffElement ;
+    skos:altLabel "air component Service staff"@en ;
+    skos:definition "An air component staff element that is the COMAFFOR's Service staff, responsible for administrative and long-range strategic matters and for organizing, training, and equipping the Air Force forces that the AOC employs."@en .
+
+dfo:AirComponentStaffElement a owl:Class ;
+    rdfs:label "air component staff element"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-affor-and-aoc-staff-p2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.2.1>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-6.c> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:C2Node ;
+    skos:definition "A C2 node that serves an air component commander (COMAFFOR or JFACC) as staff outside the AOC's divisions and teams."@en .
+
 dfo:AirOperationsCenter a owl:Class ;
     rdfs:label "Air Operations Center"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p1>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-ground-elements-p1>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#fn-13>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p1>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.3-transcribed>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.1>,
-        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3> ;
-    rdfs:comment "CQ: CQ-D2"@en ;
-    rdfs:subClassOf dfo:C2Node ;
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.4.2>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.b.2> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:TACSElement ;
     skos:altLabel "AOC"@en ;
-    skos:definition "A C2 node that is the COMAFFOR's C2 center, providing the C/JFACC the capability to plan, direct, and assess the activities of assigned and attached forces."@en .
+    skos:definition "A TACS element that is the COMAFFOR's C2 center and the senior element of the theater air control system, providing the C/JFACC the capability to plan, direct, and assess the activities of assigned and attached forces."@en .
+
+dfo:C2Node a owl:Class ;
+    rdfs:label "C2 node"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch2-executing-p10>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1> ;
+    rdfs:comment "CQ: CQ-D1 CQ-D2 CQ-D3 CQ-D4"@en ;
+    rdfs:subClassOf cco:ont00001180 ;
+    skos:definition "An Organization that plans, directs, coordinates or executes operations as part of a command and control structure. ENSIM name (C2Node)."@en .
 
 dfo:AOCCell a owl:Class ;
     rdfs:label "AOC cell"@en ;
