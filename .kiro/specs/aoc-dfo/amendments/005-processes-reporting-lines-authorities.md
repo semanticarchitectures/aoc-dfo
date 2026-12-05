@@ -1,7 +1,7 @@
 # Amendment 005 — Doctrine processes, reporting lines, authority roles; decisions move to 2.5
 
-- Status: C1–C4 decided by Kevin on 2026-12-04, while starting task 2.3. C5 (the list of process
-  kinds) is proposed, for review in the task 2.3 PR.
+- Status: Accepted (2026-12-04, approved by Kevin). C1–C4 decided while starting task 2.3; C5
+  approved with the task 2.3 PR (#11).
 - Amends: AOC-DFO-DES v1.1 (§3.1); tasks.md 2.3 and 2.5
 - Builds on Amendment 004 (nodes and positions are classes).
 
@@ -52,7 +52,7 @@ Design §3.1 gives `dfo:Decision` a `dfo:informedBy` link to the artifact types 
 types are the doctrinal products, which task 2.5 creates. So decisions are modeled with the
 products in 2.5, not in 2.3. Task 2.3 covers processes, reporting lines and authority roles.
 
-## C5. Process kinds (proposed)
+## C5. Process kinds (approved)
 
 Eight kinds ⊑ `dfo:DoctrineProcess` group the processes. A process may have several kinds.
 
