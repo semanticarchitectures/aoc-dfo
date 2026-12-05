@@ -1,0 +1,7 @@
+role,label,note
+dfo:AirspaceControlAuthorityRole,Airspace Control Authority role,Normally held by the JFACC (JP 3-30 II-2.d.7).
+dfo:AreaAirDefenseCommanderRole,Area Air Defense Commander role,Normally held by the JFACC (JP 3-30 II-2.d.8). The Defensive Operations Team acts on authority delegated from the AADC (AFMAN 13-1AOC Vol 3 para 5.5.3).
+dfo:COMAFFORRole,"Commander, Air Force Forces role",Usually held by the same commander as the JFACC role (AFDP 3-0.1).
+dfo:JFACCRole,Joint Force Air Component Commander role,The JFC normally designates the Service component commander with the preponderance of air forces; the JFACC then normally also holds the ACA and AADC roles and may hold the SCA role (JP 3-30 II-2.d.7-9).
+dfo:JointForceCommanderRole,Joint Force Commander role,None
+dfo:SpaceCoordinatingAuthorityRole,Space Coordinating Authority role,May be held by the JFACC if designated (JP 3-30 II-2.d.9).
