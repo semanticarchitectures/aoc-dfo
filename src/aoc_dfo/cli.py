@@ -97,6 +97,15 @@ def cmd_messages(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_elements(args: argparse.Namespace) -> int:
+    """Check catalog/elements/extracted.csv against the corpus and regenerate elements.csv and gaps.csv."""
+    from .elements import write
+
+    for path in write():
+        print(f"wrote {path.relative_to(REPO_ROOT)}")
+    return 0
+
+
 def cmd_cq(args: argparse.Namespace) -> int:
     from .cq import run
 
@@ -184,6 +193,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("validate", help="run SHACL provenance shapes").set_defaults(func=cmd_validate)
     sub.add_parser("doctrine", help="regenerate aoc-doctrine.ttl from catalog/doctrine").set_defaults(func=cmd_doctrine)
     sub.add_parser("messages", help="regenerate aoc-msgstruct.ttl and aoc-messages.ttl from catalog/messages").set_defaults(func=cmd_messages)
+    sub.add_parser("elements", help="check extracted elements and regenerate catalog/elements").set_defaults(func=cmd_elements)
     q = sub.add_parser("cq", help="run the competency questions against their golden answers")
     q.add_argument("--update", action="store_true", help="rewrite the golden answers")
     q.set_defaults(func=cmd_cq)

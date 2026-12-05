@@ -1,0 +1,24 @@
+element_id,message_type,gap,detail
+AirTaskingOrderMessage/ato-day,AirTaskingOrderMessage,no-canonical-equivalent,The period an ATO covers; NIEM has no element for it.
+AirspaceControlOrderMessage/effective-period,AirspaceControlOrderMessage,no-canonical-equivalent,NIEM's only effective-period element is for OPTASK CHAT.
+OperationalTaskingDataLinkMessage/crypto-setting,OperationalTaskingDataLinkMessage,no-canonical-equivalent,NIEM's crypto elements are JTIDS labels and equipment names.
+OperationalTaskingDataLinkMessage/voice-frequency,OperationalTaskingDataLinkMessage,no-canonical-equivalent,NIEM has no voice-specific frequency element.
+JointTacticalAirStrikeRequest/desired-effects,JointTacticalAirStrikeRequest,no-canonical-equivalent,NIEM has no desired-effect element.
+AirTaskingOrderMessage/message-set-structure,AirTaskingOrderMessage,structure-unavailable,"Message set structure defined in the USMTF standard, which is not public."
+AirspaceControlOrderMessage/message-set-structure,AirspaceControlOrderMessage,structure-unavailable,"Message set structure defined in the USMTF standard, which is not public."
+ATONEWSMessage/message-set-structure,ATONEWSMessage,structure-unavailable,Message set structure defined in a standard that no ingested public source names.
+OperationalTaskingDataLinkMessage/message-set-structure,OperationalTaskingDataLinkMessage,structure-unavailable,"Message set structure defined in the USMTF standard, which is not public."
+OperationalTaskingDataLinkNEWSMessage/message-set-structure,OperationalTaskingDataLinkNEWSMessage,structure-unavailable,"Message set structure defined in the USMTF standard, which is not public."
+TacticalOperationsDataMessage/message-set-structure,TacticalOperationsDataMessage,structure-unavailable,Message set structure defined in a standard that no ingested public source names.
+SortieAllotmentMessage/message-set-structure,SortieAllotmentMessage,structure-unavailable,Message set structure defined in a standard that no ingested public source names.
+AllocationRequestMessage/message-set-structure,AllocationRequestMessage,structure-unavailable,Message set structure defined in a standard that no ingested public source names.
+AirSupportRequestMessage/message-set-structure,AirSupportRequestMessage,structure-unavailable,Message set structure defined in a standard that no ingested public source names.
+JointTacticalAirStrikeRequest/message-set-structure,JointTacticalAirStrikeRequest,structure-unavailable,Message set structure defined in a standard that no ingested public source names.
+AirspaceCoordinatingMeasureRequest/message-set-structure,AirspaceCoordinatingMeasureRequest,structure-unavailable,Message set structure defined in a standard that no ingested public source names.
+MissionReportMessage/message-set-structure,MissionReportMessage,structure-unavailable,Message set structure defined in a standard that no ingested public source names.
+IntelligenceReportMessage/message-set-structure,IntelligenceReportMessage,structure-unavailable,Message set structure defined in a standard that no ingested public source names.
+IntelligenceSummaryMessage/message-set-structure,IntelligenceSummaryMessage,structure-unavailable,Message set structure defined in a standard that no ingested public source names.
+InflightReportMessage/message-set-structure,InflightReportMessage,structure-unavailable,Message set structure defined in a standard that no ingested public source names.
+SituationReportMessage/message-set-structure,SituationReportMessage,structure-unavailable,Message set structure defined in a standard that no ingested public source names.
+Link16JSeriesMessage/message-set-structure,Link16JSeriesMessage,structure-unavailable,"Message set structure defined in the Link16 standard, which is not public."
+VMFKSeriesMessage/message-set-structure,VMFKSeriesMessage,structure-unavailable,"Message set structure defined in the VMF standard, which is not public."
