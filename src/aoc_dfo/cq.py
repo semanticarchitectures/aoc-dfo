@@ -32,6 +32,8 @@ def module_graph() -> Graph:
 
 
 def _cell(v) -> str:
+    if v is None:                     # an unbound OPTIONAL variable
+        return ""
     s = str(v)
     if isinstance(v, URIRef):
         for long, short in SHORT.items():
