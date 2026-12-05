@@ -238,3 +238,24 @@ def test_check_reports_bad_rows():
 
 def test_competency_questions_match_golden_answers():
     assert run() == []
+
+
+def test_every_cq_named_by_the_doctrine_layer_is_registered():
+    """Task 2.6 / R6.4: each dfo: class and property names CQs that exist in cq/register.yaml, and the
+    doctrine layer has at least eight CQs (R10.1)."""
+    import re
+
+    import yaml
+
+    from aoc_dfo import REPO_ROOT
+
+    register = yaml.safe_load((REPO_ROOT / "cq" / "register.yaml").read_text(encoding="utf-8"))
+    doctrine_cqs = {q["id"] for q in register["questions"] if q["layer"] == "doctrine"}
+    assert len(doctrine_cqs) >= 8
+    g = _module()
+    named = set()
+    for s, o in g.subject_objects(RDFS.comment):
+        if str(s).startswith(str(DFO)) and str(o).startswith("CQ:"):
+            named |= set(re.findall(r"CQ-[A-Z]+\d+", str(o)))
+    assert named - doctrine_cqs == set()      # no class names an unregistered CQ
+    assert doctrine_cqs - named == set()      # every doctrine CQ is needed by some class or property
