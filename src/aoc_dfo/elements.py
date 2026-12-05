@@ -15,6 +15,10 @@ segment, the canonical qualified name must exist in NIEM) and generates:
   ``structure-unavailable`` (R5.5).
 
 Cardinality within a message is not public for any catalogued message type, so it is ``unknown``.
+
+Each element also has its MR-2 category (designative, descriptive or prescriptive, by the field's
+function) and what it is about (MR-3): a domain class, or for a reference field (a designative field
+that identifies a product, such as the ATO number) the doctrinal product it refers to (Amendment 010).
 """
 
 from __future__ import annotations
@@ -31,8 +35,10 @@ from .provenance import SOURCE_BASE
 CATALOG = REPO_ROOT / "catalog" / "elements"
 NIEM_PROPERTIES = REPO_ROOT / "catalog" / "canonical" / "niem" / "properties.csv"
 MATCHES = ("exact", "close", "partial", "none")
-ELEMENT_COLUMNS = ["element_id", "message_type", "segment", "name", "datatype", "cardinality",
-                   "definition_ref", "canonical", "match", "tier", "gap_status", "citation", "notes"]
+CATEGORIES = ("designative", "descriptive", "prescriptive")
+ELEMENT_COLUMNS = ["element_id", "message_type", "segment", "name", "category", "about", "datatype",
+                   "cardinality", "definition_ref", "canonical", "match", "tier", "gap_status",
+                   "citation", "notes"]
 GAP_COLUMNS = ["element_id", "message_type", "gap", "detail"]
 
 
@@ -45,6 +51,8 @@ class Extracted:
     citation: str
     canonical: str
     match: str
+    category: str
+    about: str
     notes: str
 
 
@@ -62,9 +70,13 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
-def check(rows: list[Extracted], message_ids: set[str], niem: dict[str, dict]) -> list[str]:
+def check(rows: list[Extracted], message_ids: set[str], niem: dict[str, dict],
+          product_ids: set[str] = frozenset()) -> list[str]:
     """Every row names a catalogued message type, cites one resolvable anchor whose text contains the
-    quote, and maps to an existing NIEM element (or ``none`` with no canonical)."""
+    quote, maps to an existing NIEM element (or ``none`` with no canonical), has an MR-2 category, and
+    is about a domain class or, if a designative reference field, a doctrinal product (MR-3)."""
+    from .domain import ABOUT
+
     problems = []
     seen = set()
     for n, r in enumerate(rows, start=2):
@@ -81,6 +93,13 @@ def check(rows: list[Extracted], message_ids: set[str], niem: dict[str, dict]) -
             problems.append(f"{where}: match 'none' if and only if no canonical element")
         if r.canonical and r.canonical not in niem:
             problems.append(f"{where}: {r.canonical} is not a NIEM element")
+        if r.category not in CATEGORIES:
+            problems.append(f"{where}: unknown MR-2 category {r.category!r}")
+        product = r.about.removeprefix("dfo:") if r.about.startswith("dfo:") else None
+        if r.about not in ABOUT and product not in product_ids:
+            problems.append(f"{where}: about {r.about!r} is neither a domain class nor a product")
+        elif product in product_ids and r.category != "designative":
+            problems.append(f"{where}: only a designative reference field may be about a product (MR-3)")
         if not r.citation.startswith(SOURCE_BASE) or "#" not in r.citation:
             problems.append(f"{where}: citation is not <{SOURCE_BASE}<id>#<anchor>>")
             continue
@@ -96,8 +115,10 @@ def check(rows: list[Extracted], message_ids: set[str], niem: dict[str, dict]) -
 
 
 def build(catalog: Path = CATALOG) -> tuple[list[dict], list[dict]]:
+    from .doctrine import load_products
+
     rows, messages, niem = load_extracted(catalog), load_messages(), niem_properties()
-    problems = check(rows, {m.id for m in messages}, niem)
+    problems = check(rows, {m.id for m in messages}, niem, {p.id for p in load_products()})
     if problems:
         raise ValueError("element extraction:\n  " + "\n  ".join(problems))
     elements, gaps = [], []
@@ -106,6 +127,7 @@ def build(catalog: Path = CATALOG) -> tuple[list[dict], list[dict]]:
         prop = niem.get(r.canonical)
         elements.append({
             "element_id": eid, "message_type": r.message_type, "segment": r.segment, "name": r.name,
+            "category": r.category, "about": r.about,
             "datatype": prop["type"] if prop else "", "cardinality": "unknown",
             "definition_ref": SOURCE_BASE + "NIEM-6.0#" + r.canonical if prop else "",
             "canonical": r.canonical, "match": r.match, "tier": "1a",
@@ -122,7 +144,7 @@ def build(catalog: Path = CATALOG) -> tuple[list[dict], list[dict]]:
                  else "defined in a standard that no ingested public source names")
         elements.append({
             "element_id": eid, "message_type": m.id, "segment": "", "name": "message set structure",
-            "datatype": "", "cardinality": "unknown", "definition_ref": "", "canonical": "", "match": "",
+            "category": "", "about": "", "datatype": "", "cardinality": "unknown", "definition_ref": "", "canonical": "", "match": "",
             "tier": "2-unavailable", "gap_status": "placeholder", "citation": m.citation.split()[0],
             "notes": f"Fields, their order and cardinality are {basis}. No definition is invented (R5.5)."})
         gaps.append({"element_id": eid, "message_type": m.id, "gap": "structure-unavailable",

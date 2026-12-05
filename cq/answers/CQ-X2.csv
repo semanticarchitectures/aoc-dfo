@@ -1,0 +1,23 @@
+fieldLabel,about
+ACO message: ACO serial number,airspace control order
+ACO message: approved coordination measures,geospatial region
+ACO message: area of validity,geospatial region
+ACO message: effective period,temporal interval
+ATO message: ATO day,temporal interval
+ATO message: ATO number,air tasking order
+ATO message: scheduled and prospective aircraft,aircraft
+ATO message: target or area,target
+ATO message: time on target,sortie
+ATO message: weapons load,weapon
+in-flight report: executed ATO,sortie
+in-flight report: pilot BDA,effect
+joint tactical air strike request: desired effects,effect
+mission report message: executed ATO,sortie
+mission report message: pilot BDA,effect
+operational tasking data link message: CNR modem IP address,communication instrument
+operational tasking data link message: call sign,agent
+operational tasking data link message: crypto setting,communication instrument
+operational tasking data link message: primary control frequency,radio frequency
+operational tasking data link message: secondary control frequency,radio frequency
+operational tasking data link message: unit reference number,organization
+operational tasking data link message: voice frequency,radio frequency

@@ -14,6 +14,12 @@ conveys the doctrinal products it carries, and is flagged as an information arti
 
 Every doctrinal product is either conveyed by a catalogued message or listed with a reason in
 ``catalog/messages/unmapped-products.csv`` (task 3.5).
+
+Message elements (task 5.4) come from ``catalog/elements/elements.csv``. Each is a class under
+``dfo:MessageField`` and its MR-2 CCO category, ``is about`` its domain class or referenced product
+(MR-3), matched to its NIEM element with ``skos:exactMatch``, ``closeMatch`` or ``relatedMatch``
+(exact, close, partial), and a field of its message content, directly or through a named segment.
+Placeholders (structure not public) stay in the catalog and gap register (Amendment 010 C4).
 """
 
 from __future__ import annotations
@@ -41,6 +47,13 @@ IBE = CCO.ont00000253                          # Information Bearing Entity
 ICE = CCO.ont00000958
 CARRIER_OF = OBO.BFO_0000101                   # is carrier of
 HAS_CONTINUANT_PART = OBO.BFO_0000178          # has continuant part
+IS_ABOUT = CCO.ont00001808                     # is about
+CATEGORY = {"designative": CCO.ont00000686, "descriptive": CCO.ont00000853,
+            "prescriptive": CCO.ont00000965}
+CATEGORY_VERB = {"designative": "designates", "descriptive": "describes", "prescriptive": "prescribes"}
+NIEM_MATCH = {"exact": SKOS.exactMatch, "close": SKOS.closeMatch, "partial": SKOS.relatedMatch}
+ELEMENTS = REPO_ROOT / "catalog" / "elements" / "elements.csv"
+NIEM_MANIFEST = REPO_ROOT / "catalog" / "canonical" / "niem" / "MANIFEST.yaml"
 CONFORMS_TO = DFO.conformsToStandard
 CONVEYS = DFO.conveysProduct
 
@@ -236,6 +249,58 @@ def _some(g: Graph, cls: URIRef, prop: URIRef, filler: URIRef) -> None:
     g.add((cls, RDFS.subClassOf, b))
 
 
+def camel(text: str) -> str:
+    import re
+
+    return "".join(w[:1].upper() + w[1:] for w in re.findall(r"[A-Za-z0-9]+", text))
+
+
+def niem_iri(qname: str) -> URIRef:
+    import yaml
+
+    namespaces = yaml.safe_load(NIEM_MANIFEST.read_text(encoding="utf-8"))["namespaces"]
+    prefix, name = qname.split(":", 1)
+    return URIRef(namespaces[prefix]["uri"] + name)
+
+
+def load_elements(path: Path = ELEMENTS) -> list[dict]:
+    with path.open(encoding="utf-8", newline="") as f:
+        return [r for r in csv.DictReader(f) if r["gap_status"] != "placeholder"]
+
+
+def _element_classes(g: Graph, messages: list[MessageType]) -> None:
+    from .domain import ABOUT
+
+    labels = {m.id: m.label for m in messages}
+    segments: dict[tuple[str, str], URIRef] = {}
+    for e in load_elements():
+        msg, content = e["message_type"], DFO[e["message_type"]]
+        cls = DFO[msg + camel(e["name"])]
+        _term(g, cls, OWL.Class, f"{labels[msg]}: {e['name']}",
+              f"A message field of the {labels[msg]} that {CATEGORY_VERB[e['category']]} the {e['name']}.",
+              e["citation"].split(), "CQ-X1 CQ-X2")
+        g.add((cls, RDFS.subClassOf, DFO.MessageField))
+        g.add((cls, RDFS.subClassOf, CATEGORY[e["category"]]))
+        about = ABOUT.get(e["about"]) or DFO[e["about"].removeprefix("dfo:")]
+        _some(g, cls, IS_ABOUT, about)
+        if e["canonical"]:
+            g.add((cls, NIEM_MATCH[e["match"]], niem_iri(e["canonical"])))
+        if e["notes"]:
+            g.add((cls, SKOS.editorialNote, Literal(e["notes"], lang="en")))
+        if e["segment"]:
+            key = (msg, e["segment"])
+            if key not in segments:
+                seg = segments[key] = DFO[msg + camel(e["segment"])]
+                _term(g, seg, OWL.Class, f"{labels[msg]}: {e['segment']}",
+                      f"A message segment of the {labels[msg]} named {e['segment']}.",
+                      e["citation"].split(), "CQ-X10")
+                g.add((seg, RDFS.subClassOf, DFO.MessageSegment))
+                _some(g, content, DFO.hasSegment, seg)
+            _some(g, segments[key], DFO.hasField, cls)
+        else:
+            _some(g, content, DFO.hasField, cls)
+
+
 def messages_graph(catalog: Path = CATALOG) -> Graph:
     messages, unmapped = load(catalog), load_unmapped(catalog)
     product_ids = {p.id for p in load_products()}
@@ -265,4 +330,5 @@ def messages_graph(catalog: Path = CATALOG) -> Graph:
               f"An Information Bearing Entity that carries {m.label} content.", cites, "CQ-M1")
         g.add((carrier, RDFS.subClassOf, IBE))
         _some(g, carrier, CARRIER_OF, content)
+    _element_classes(g, messages)
     return g

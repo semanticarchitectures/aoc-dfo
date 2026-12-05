@@ -64,13 +64,13 @@ Tasks changed or added by Amendment 001 are marked *(A001)*.
 
 ## Phase 5 — BFO/CCO mapping and domain layer
 
-- [ ] **5.1** Author `docs/mapping-rules.md` (MR-1 to MR-9) including the MR-2 decision table for CCO 2.2 ICE categories. _Requirements: R6.2, R6.3_ *(A001)*
-- [ ] **5.2** Author `aoc-domain.ttl`: reuse CCO 2.2 classes; add only CQ-gated classes (ACM types, mission package, sortie, target nomination) with provenance. _Requirements: R7.1, R7.2, R6.4_ *(A001)*
-- [ ] **5.3** Author `docs/ensim-alignment.md` and `aoc-align.ttl` (ENSIM names, `Interaction`/`CommsLink` mapping); add KB and GMNS alignment when their ontologies exist at the shared pin. _Requirements: R7.3, R14.1, R14.3_ *(A001)*
-- [ ] **5.4** Extend `build-messages` to emit element ICE subclasses with `cco:is_about` restrictions to domain classes per MR-2/MR-3. _Requirements: R6.3_
-- [ ] **5.5** Run the conformance checklist; record any delta for later reconciliation with GMNS's conformance spec. _Requirements: R6.6_ *(A001)*
-- [ ] **5.6** Write mapping/domain CQs (minimum 10). _Requirements: R10.1, R10.2_
-- [ ] **5.7** Review gate: reasoner consistent over full import closure; no ungated new classes. _Requirements: NFR-1_
+- [x] **5.1** Author `docs/mapping-rules.md` (MR-1 to MR-9) including the MR-2 decision table for CCO 2.2 ICE categories. _Requirements: R6.2, R6.3_ *(A001, A010)* — done 2026-12-05: `docs/mapping-rules.md`, with the MR-2 decision table (A010).
+- [x] **5.2** Author `aoc-domain.ttl`: reuse CCO 2.2 classes; add only CQ-gated classes (ACM types, mission package, sortie, target nomination) with provenance. _Requirements: R7.1, R7.2, R6.4_ *(A001, A010)* — done 2026-12-05: `dfo:Sortie` only; CCO 2.2 and BFO cover the rest; ACM types, mission package and target nomination not needed by any CQ yet (A010 C1).
+- [ ] **5.3** Author `docs/ensim-alignment.md` and `aoc-align.ttl` (ENSIM names, `Interaction`/`CommsLink` mapping); add KB and GMNS alignment when their ontologies exist at the shared pin. _Requirements: R7.3, R14.1, R14.3_ *(A001, A010)* — document current 2026-12-05; `aoc-align.ttl` axioms wait on the ENSIM IRI question (A010 C5, open for Kevin).
+- [x] **5.4** Extend `build-messages` to emit element ICE subclasses with `cco:is_about` restrictions to domain classes per MR-2/MR-3. _Requirements: R6.3_ — done 2026-12-05: 22 element classes under `dfo:MessageField` and their MR-2 category, `is about` per MR-3, SKOS-matched to NIEM; one named segment (A010 C2–C4).
+- [x] **5.5** Run the conformance checklist; record any delta for later reconciliation with GMNS's conformance spec. _Requirements: R6.6_ *(A001, A010)* — done 2026-12-05: `docs/conformance.md` v0.2; C15 referential check added (`tests/test_referential.py`); delta against GMNS's spec recorded.
+- [x] **5.6** Write mapping/domain CQs (minimum 10). _Requirements: R10.1, R10.2_ — done 2026-12-05: CQ-X1 to CQ-X10.
+- [ ] **5.7** Review gate: reasoner consistent over full import closure; no ungated new classes. _Requirements: NFR-1_ — review packet: `docs/reviews/5.7-mapping-domain-review.md` (2026-12-05).
 
 ## Phase 6 — SHACL shapes
 

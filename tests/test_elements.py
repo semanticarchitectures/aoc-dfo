@@ -39,12 +39,18 @@ def test_elements_and_placeholders():
 def test_check_catches_bad_rows():
     niem = niem_properties()
     cite = SOURCE_BASE + "AFDP-3-03#ch4-close-air-support-requests-p1"
-    rows = [Extracted("Nope", "", "a", "nowhere in the text", cite, "usmtf:Fictional", "close", ""),
-            Extracted("MissionReportMessage", "", "b", "weapons load", cite, "", "close", ""),
-            Extracted("MissionReportMessage", "", "b", "weapons load", cite, "", "none", "")]
-    problems = check(rows, {m.id for m in load_messages()}, niem)
+    rows = [Extracted("Nope", "", "a", "nowhere in the text", cite, "usmtf:Fictional", "close", "musing",
+                      "cco:Unicorn", ""),
+            Extracted("MissionReportMessage", "", "b", "weapons load", cite, "", "close", "descriptive",
+                      "cco:Weapon", ""),
+            Extracted("MissionReportMessage", "", "b", "weapons load", cite, "", "none", "prescriptive",
+                      "dfo:AirTaskingOrder", "")]
+    problems = check(rows, {m.id for m in load_messages()}, niem, {"AirTaskingOrder"})
     assert any("Nope is not a catalogued message type" in p for p in problems)
     assert any("not found in AFDP-3-03" in p for p in problems)          # quote must be in the source
     assert any("usmtf:Fictional is not a NIEM element" in p for p in problems)
     assert any("match 'none' if and only if" in p for p in problems)
     assert any("duplicate element MissionReportMessage/b" in p for p in problems)
+    assert any("unknown MR-2 category 'musing'" in p for p in problems)
+    assert any("'cco:Unicorn' is neither a domain class nor a product" in p for p in problems)
+    assert any("only a designative reference field may be about a product" in p for p in problems)

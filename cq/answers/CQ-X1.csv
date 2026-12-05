@@ -1,0 +1,23 @@
+messageLabel,fieldLabel,category
+ACO message,ACO message: ACO serial number,designative
+ACO message,ACO message: approved coordination measures,prescriptive
+ACO message,ACO message: area of validity,designative
+ACO message,ACO message: effective period,prescriptive
+ATO message,ATO message: ATO day,prescriptive
+ATO message,ATO message: ATO number,designative
+ATO message,ATO message: scheduled and prospective aircraft,descriptive
+ATO message,ATO message: target or area,designative
+ATO message,ATO message: time on target,prescriptive
+ATO message,ATO message: weapons load,prescriptive
+in-flight report,in-flight report: executed ATO,descriptive
+in-flight report,in-flight report: pilot BDA,descriptive
+joint tactical air strike request,joint tactical air strike request: desired effects,prescriptive
+mission report message,mission report message: executed ATO,descriptive
+mission report message,mission report message: pilot BDA,descriptive
+operational tasking data link message,operational tasking data link message: CNR modem IP address,designative
+operational tasking data link message,operational tasking data link message: call sign,designative
+operational tasking data link message,operational tasking data link message: crypto setting,prescriptive
+operational tasking data link message,operational tasking data link message: primary control frequency,prescriptive
+operational tasking data link message,operational tasking data link message: secondary control frequency,prescriptive
+operational tasking data link message,operational tasking data link message: unit reference number,designative
+operational tasking data link message,operational tasking data link message: voice frequency,prescriptive

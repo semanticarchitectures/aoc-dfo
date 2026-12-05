@@ -1,7 +1,8 @@
 # ENSIM alignment
 
-Status: draft (2026-10-22; Role and C2Node rows updated 2026-11-30 for task 2.1 and Amendment 004). Satisfies R14.1; becomes axioms in `ontology/aoc-align.ttl` as the
-AOC-DFO classes are admitted (task 5.3).
+Status: draft (2026-10-22; Role and C2Node rows updated 2026-11-30; DoctrineProcess and Decision rows 2026-12-04). Satisfies R14.1.
+
+**`aoc-align.ttl` is waiting on an umbrella decision (Amendment 010 C5).** ENSIM is JSON Schema, so its types have no IRIs; axioms need IRIs for them, and minting those is a shared-model choice (AGENTS.md). Until the umbrella settles it, this table is the alignment. `Interaction` and `CommsLink` map once `dfo:DataFlow` (Phase 7) and `dfo:CommunicationChannel` (Phase 9) exist.
 
 ENSIM source, pinned: [semanticarchitectures/ENSIM](https://github.com/semanticarchitectures/ENSIM)
 commit `aa7b714` (2026-09-15), `packages/org-doctrine-model/schema/*.schema.json` and generated

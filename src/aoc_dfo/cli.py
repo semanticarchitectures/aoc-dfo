@@ -82,11 +82,15 @@ def cmd_doctrine(args: argparse.Namespace) -> int:
 
 
 def cmd_messages(args: argparse.Namespace) -> int:
-    """Regenerate ontology/aoc-msgstruct.ttl and aoc-messages.ttl from catalog/messages/*.csv."""
+    """Regenerate ontology/aoc-domain.ttl, aoc-msgstruct.ttl and aoc-messages.ttl (catalog/messages,
+    catalog/elements)."""
     from .messages import messages_graph, msgstruct_graph
     from .modules import BY_NAME
 
-    for name, build in (("aoc-msgstruct", msgstruct_graph), ("aoc-messages", messages_graph)):
+    from .domain import domain_graph
+
+    for name, build in (("aoc-domain", domain_graph), ("aoc-msgstruct", msgstruct_graph),
+                        ("aoc-messages", messages_graph)):
         m = BY_NAME[name]
         body = build()
         g = header_graph(m) + body
@@ -192,7 +196,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("prov", help="regenerate aoc-prov.ttl and provenance/sources.trig").set_defaults(func=cmd_prov)
     sub.add_parser("validate", help="run SHACL provenance shapes").set_defaults(func=cmd_validate)
     sub.add_parser("doctrine", help="regenerate aoc-doctrine.ttl from catalog/doctrine").set_defaults(func=cmd_doctrine)
-    sub.add_parser("messages", help="regenerate aoc-msgstruct.ttl and aoc-messages.ttl from catalog/messages").set_defaults(func=cmd_messages)
+    sub.add_parser("messages", help="regenerate aoc-domain, aoc-msgstruct and aoc-messages from catalog/messages and catalog/elements").set_defaults(func=cmd_messages)
     sub.add_parser("elements", help="check extracted elements and regenerate catalog/elements").set_defaults(func=cmd_elements)
     q = sub.add_parser("cq", help="run the competency questions against their golden answers")
     q.add_argument("--update", action="store_true", help="rewrite the golden answers")

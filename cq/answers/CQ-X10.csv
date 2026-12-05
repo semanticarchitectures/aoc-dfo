@@ -1,0 +1,8 @@
+messageLabel,segmentLabel,fieldLabel
+operational tasking data link message,operational tasking data link message: CNR segment,operational tasking data link message: CNR modem IP address
+operational tasking data link message,operational tasking data link message: CNR segment,operational tasking data link message: call sign
+operational tasking data link message,operational tasking data link message: CNR segment,operational tasking data link message: crypto setting
+operational tasking data link message,operational tasking data link message: CNR segment,operational tasking data link message: primary control frequency
+operational tasking data link message,operational tasking data link message: CNR segment,operational tasking data link message: secondary control frequency
+operational tasking data link message,operational tasking data link message: CNR segment,operational tasking data link message: unit reference number
+operational tasking data link message,operational tasking data link message: CNR segment,operational tasking data link message: voice frequency
