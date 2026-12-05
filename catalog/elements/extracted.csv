@@ -1,0 +1,23 @@
+message_type,segment,name,quote,citation,canonical,match,notes
+AirTaskingOrderMessage,,target or area,target or area,https://w3id.org/aoc-dfo/source/AFDP-3-03#ch4-close-air-support-requests-p1,usmtf:TargetID,close,NIEM identifies a target; doctrine also allows an area.
+AirTaskingOrderMessage,,time on target,time on target,https://w3id.org/aoc-dfo/source/AFDP-3-03#ch4-close-air-support-requests-p1,usmtf:TimeOnTargetAlphabeticsCode,close,NIEM's element is the non-discrete (coded) time on target.
+AirTaskingOrderMessage,,weapons load,weapons load,https://w3id.org/aoc-dfo/source/AFDP-3-03#ch4-close-air-support-requests-p1,usmtf:AircraftWeaponLoadText,exact,
+AirTaskingOrderMessage,,scheduled and prospective aircraft,scheduled and prospective aircraft,https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-6.d.1.b,usmtf:AircraftCode,partial,NIEM's element is the aircraft type and model only.
+AirTaskingOrderMessage,,ATO day,ATO day,https://w3id.org/aoc-dfo/source/AFDP-3-52#ch2-airspace-control-mechanisms-p4,,none,The period an ATO covers; NIEM has no element for it.
+AirTaskingOrderMessage,,ATO number,number of the Air Tasking Order,https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AirTaskingOrderNumberText,usmtf:AirTaskingOrderNumberText,partial,NIEM's definition is the number of the ATO that a space mission supports.
+AirspaceControlOrderMessage,,approved coordination measures,approved CMs,https://w3id.org/aoc-dfo/source/AFDP-3-52#ch2-airspace-control-mechanisms-p4,usmtf:CoordinationMeasureCode,partial,"NIEM's element is the type of a coordination measure, not the measure itself."
+AirspaceControlOrderMessage,,effective period,twenty-four-hour period,https://w3id.org/aoc-dfo/source/AFDP-3-52#ch2-airspace-control-mechanisms-p4,,none,NIEM's only effective-period element is for OPTASK CHAT.
+AirspaceControlOrderMessage,,ACO serial number,identifier used to define an ACO,https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:ACOSerialNumberID,usmtf:ACOSerialNumberID,exact,
+AirspaceControlOrderMessage,,area of validity,for which the Airspace Control Order (ACO) is valid,https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AreaOfValidityName,usmtf:AreaOfValidityName,exact,
+OperationalTaskingDataLinkMessage,CNR segment,unit reference number,unit reference number,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16,usmtf:UnitReferenceNumberID,exact,
+OperationalTaskingDataLinkMessage,CNR segment,CNR modem IP address,CNR modem IP address,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16,usmtf:InternetProtocolAddressIPV4ID,close,NIEM has IPv4 and IPv6 address elements; doctrine does not say which.
+OperationalTaskingDataLinkMessage,CNR segment,crypto setting,crypto setting,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16,,none,NIEM's crypto elements are JTIDS labels and equipment names.
+OperationalTaskingDataLinkMessage,CNR segment,call sign,call signs,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16,usmtf:CallSignID,close,NIEM has many call-sign elements; this is the general one.
+OperationalTaskingDataLinkMessage,CNR segment,primary control frequency,primary/secondary control,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16,usmtf:PrimaryFrequencyMegahertzMeasure,close,
+OperationalTaskingDataLinkMessage,CNR segment,secondary control frequency,primary/secondary control,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16,usmtf:SecondaryFrequencyMegahertzMeasure,close,
+OperationalTaskingDataLinkMessage,CNR segment,voice frequency,voice frequencies,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16,,none,NIEM has no voice-specific frequency element.
+MissionReportMessage,,executed ATO,executed ATO,https://w3id.org/aoc-dfo/source/JP-3-60-2018#D-2.a.4.b,usmtf:AirTaskingOrderNumberText,partial,Only a reference to the ATO maps; the account of execution does not.
+MissionReportMessage,,pilot BDA,pilot BDA,https://w3id.org/aoc-dfo/source/JP-3-60-2018#D-2.a.4.b,usmtf:BDAResultsText,close,
+InflightReportMessage,,executed ATO,executed ATO,https://w3id.org/aoc-dfo/source/JP-3-60-2018#D-2.a.4.b,usmtf:AirTaskingOrderNumberText,partial,As for the MISREP.
+InflightReportMessage,,pilot BDA,pilot BDA,https://w3id.org/aoc-dfo/source/JP-3-60-2018#D-2.a.4.b,usmtf:BDAResultsText,close,
+JointTacticalAirStrikeRequest,,desired effects,desired effects specified in the request,https://w3id.org/aoc-dfo/source/AFDP-3-03#ch4-close-air-support-requests-p1,,none,NIEM has no desired-effect element.

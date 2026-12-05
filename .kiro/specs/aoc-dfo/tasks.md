@@ -55,12 +55,12 @@ Tasks changed or added by Amendment 001 are marked *(A001)*.
 
 ## Phase 4 — Element extraction and canonical vocabulary
 
-- [ ] **4.1** Build the canonical element vocabulary from NIEM 6.0 MilOps, then MIM; assign each canonical element a stable ID and provenance. _Requirements: R5.1, R5.2_ *(A001)*
-- [ ] **4.2** Define `catalog/elements.csv` schema (element id, message type, name, datatype, cardinality, definition ref, canonical mapping, tier, gap status). _Requirements: R5.2_
-- [ ] **4.3** Build the element extraction agent (Claude Code + corpus MCP) for public schema-defined message types; emit rows with provenance. _Requirements: R5.4_
+- [x] **4.1** Build the canonical element vocabulary from NIEM 6.0 MilOps, then MIM; assign each canonical element a stable ID and provenance. _Requirements: R5.1, R5.2_ *(A001, A009)* — done 2026-12-05 by task 1.4's NIEM 6.0 ingest: stable ID = NIEM qname, provenance `NIEM-6.0#<qname>`; MIM not reachable (A009 C1).
+- [x] **4.2** Define `catalog/elements.csv` schema (element id, message type, name, datatype, cardinality, definition ref, canonical mapping, tier, gap status). _Requirements: R5.2_ — done 2026-12-05: `catalog/elements/elements.csv` (generated) with element id, message type, segment, name, datatype, cardinality, definition ref, canonical, match, tier, gap status, citation.
+- [x] **4.3** Build the element extraction agent (Claude Code + corpus MCP) for public schema-defined message types; emit rows with provenance. _Requirements: R5.4_ — done 2026-12-05: `uv run aoc-dfo elements` verifies agent-extracted rows (quote in cited segment, qname in NIEM) and generates the catalog; no message type has a public schema, so elements come from doctrine (A009 C2, C3). 22 elements.
 - ~~**4.4** Tier 2 ingest and mapping~~ — removed by Amendment 001 (OD-1: public sources only).
-- [ ] **4.5** Generate placeholder elements per message type with `dfo:sourceTier "2-unavailable"` and no invented definitions; map name-only elements or log `no-canonical-equivalent`. _Requirements: R5.3, R5.5_ *(A001)*
-- [ ] **4.6** Review gate: element rows spot-checked against source anchors (sample ≥10%).
+- [x] **4.5** Generate placeholder elements per message type with `dfo:sourceTier "2-unavailable"` and no invented definitions; map name-only elements or log `no-canonical-equivalent`. _Requirements: R5.3, R5.5_ *(A001, A009)* — done 2026-12-05: 18 placeholders (`2-unavailable`, no definition); 5 `no-canonical-equivalent` entries in `catalog/elements/gaps.csv` (A009 C4).
+- [ ] **4.6** Review gate: element rows spot-checked against source anchors (sample ≥10%). — review packet: `docs/reviews/4.6-element-review.md` (2026-12-05).
 
 ## Phase 5 — BFO/CCO mapping and domain layer
 
