@@ -1,9 +1,10 @@
-"""Doctrine layer: C2 nodes, positions, reporting lines, authority roles, doctrine processes and the
-air tasking cycle in and around the AOC (tasks 2.1 to 2.4; design §3.1 as amended by Amendments 004
-to 006).
+"""Doctrine layer: C2 nodes, positions, reporting lines, authority roles, doctrine processes, the air
+tasking cycle, doctrinal products and decisions (tasks 2.1 to 2.5; design §3.1 as amended by
+Amendments 004 to 007).
 
 Generated from ``catalog/doctrine/c2nodes.csv``, ``roles.csv``, ``authorities.csv``,
-``processes.csv`` and ``air_tasking_cycle.csv`` into ``ontology/aoc-doctrine.ttl``.
+``processes.csv``, ``air_tasking_cycle.csv``, ``products.csv`` and ``decisions.csv`` into
+``ontology/aoc-doctrine.ttl``.
 Doctrinal nodes and positions are classes (Amendment 004 C2): AFMAN 13-1AOC describes every AOC,
 so "Combat Plans Division" is a kind of organization; a particular AOC's division is an instance.
 
@@ -20,6 +21,12 @@ The six air tasking cycle stages (AFDP 3-60) are ordered by ``bfo:precedes``, st
 and each has the processes that happen in it as occurrent parts. The one duration doctrine states
 for a part of the cycle (force execution, typically 24 hours) is a ``dfo:typicalDuration``
 annotation, not an axiom (Amendment 006).
+
+Each doctrinal product sits under one CCO 2.2 information category by what it does (R3.2; the
+rationale is a ``skos:scopeNote``), optionally a more specific CCO class (Plan, Process Regulation,
+Process Prohibition), and, where doctrine makes the form plain, a CCO form class (Report, List). The
+processes that produce it have it as ``cco:has_output`` (R3.3). Decisions have as agent a C2 node or
+a bearer of a role, and ``dfo:informedBy`` the products that feed them (Amendment 007).
 """
 
 from __future__ import annotations
@@ -50,6 +57,16 @@ SUBORDINATE_TO = DFO.subordinateTo
 HAS_OCCURRENT_PART = OBO.BFO_0000117           # has occurrent part
 PRECEDES = OBO.BFO_0000063                     # precedes
 TYPICAL_DURATION = DFO.typicalDuration
+ICE = CCO.ont00000958                          # Information Content Entity
+HAS_OUTPUT = CCO.ont00001986                   # has output
+BEARER_OF = OBO.BFO_0000196                    # bearer of
+INFORMED_BY = DFO.informedBy
+IS_ARTIFACT_TYPE = DFO.isInformationArtifactType
+PRODUCT_CATEGORY = {"prescriptive": CCO.ont00000965, "descriptive": CCO.ont00000853,
+                    "designative": CCO.ont00000686, "representational": CCO.ont00001069}
+PRODUCT_CCO_CLASS = {"plan": CCO.ont00000974, "regulation": CCO.ont00001324,
+                     "prohibition": CCO.ont00000553}
+PRODUCT_FORM = {"report": CCO.ont00002043, "list": CCO.ont00002007}
 
 CATALOG = REPO_ROOT / "catalog" / "doctrine"
 DESIGN = SOURCE_BASE + "AOC-DFO-DES-1.1#sec-3.1"
@@ -161,6 +178,15 @@ UPPER = [
      "A doctrine process in which combat units execute an ATO during its execution period, engaging "
      "targets and creating effects; the second part of stage 5 of the air tasking cycle.", "CQ-D8",
      ("AFDP-3-60#ch3-stage-5-execution-planning-and-force-execution-p1", "JP-3-30-2019#III-6.b")),
+    ("DoctrinalProduct", ICE, "doctrinal product",
+     "An Information Content Entity that doctrine names as a product of air operations planning, "
+     "execution or assessment, such as an order, plan, target list or report.", "CQ-D9 CQ-D10",
+     ("AFMAN-13-1AOCV3#para-2.3.5", "AFDP-3-0.1#ch3-aoc-organization-p6", "AFMAN-13-1AOCV3#fig-2.1-transcribed")),
+    ("Decision", PLANNED_ACT, "decision",
+     "A Planned Act in which an agent with the authority to do so chooses or approves a course of "
+     "action or a product, informed by the products that feed it. ENSIM name (Decision).", "CQ-D11",
+     ("AFDP-3-60#ch3-stage-2-target-development-p2", "AFMAN-13-1AOCV3#para-3.4.2",
+      "AFMAN-13-1AOCV3#para-4.5.1.11")),
 ]
 
 # Notes on upper classes: what doctrine says about timing that is not an axiom (Amendment 006 C2).
@@ -178,6 +204,13 @@ TYPICAL_DURATIONS = {
     "ForceExecution": ("PT24H", ("AFDP-3-60#ch3-stage-5-execution-planning-and-force-execution-p1",
                                  "JP-3-30-2019#III-6.b")),
 }
+INFORMED_BY_DEF = (
+    "x informed by y: x is a decision and y is an information content entity that the decision's "
+    "agent takes into account in making it. Mirrors ENSIM's informedBy, which lists participants.")
+INFORMED_BY_SOURCES = ("AFDP-3-60#ch3-stage-2-target-development-p2", "AFMAN-13-1AOCV3#para-5.5.1")
+IS_ARTIFACT_TYPE_DEF = (
+    "True of a class of information content entity whose instances can be carried in a mission-thread "
+    "transmission step (design §3.6). A flag, not a metaclass (R13.2).")
 TYPICAL_DURATION_DEF = (
     "The length of time that doctrine says a process of this kind typically or normally takes. A "
     "doctrinal norm, not a constraint on every instance; actual time frames are set in plans and "
@@ -228,6 +261,33 @@ class Stage:
 
 
 @dataclass(frozen=True)
+class Product:
+    id: str
+    category: str
+    cco_class: str
+    form: str
+    label: str
+    alt_label: str
+    produced_by: str
+    citation: str
+    rationale: str
+    note: str
+    definition: str
+
+
+@dataclass(frozen=True)
+class Decision:
+    id: str
+    label: str
+    agent_role: str
+    agent_node: str
+    informed_by: str
+    citation: str
+    note: str
+    definition: str
+
+
+@dataclass(frozen=True)
 class Authority:
     id: str
     label: str
@@ -261,6 +321,57 @@ def load_authorities(catalog: Path = CATALOG) -> list[Authority]:
 def load_stages(catalog: Path = CATALOG) -> list[Stage]:
     with (catalog / "air_tasking_cycle.csv").open(encoding="utf-8", newline="") as f:
         return sorted((Stage(**r) for r in csv.DictReader(f)), key=lambda s: int(s.stage))
+
+
+def load_products(catalog: Path = CATALOG) -> list[Product]:
+    with (catalog / "products.csv").open(encoding="utf-8", newline="") as f:
+        return [Product(**r) for r in csv.DictReader(f)]
+
+
+def load_decisions(catalog: Path = CATALOG) -> list[Decision]:
+    with (catalog / "decisions.csv").open(encoding="utf-8", newline="") as f:
+        return [Decision(**r) for r in csv.DictReader(f)]
+
+
+def check_products(products: list[Product], decisions: list[Decision], processes: list[Process],
+                   nodes: list[Row], roles: list[Row], authorities: list[Authority]) -> list[str]:
+    """Each product has a known category, specific class and form, a rationale, a definition and
+    citations, and known producing processes; each decision has one or more known agents and the
+    products that inform it."""
+    problems = []
+    process_ids, product_ids = {p.id for p in processes}, {p.id for p in products}
+    node_ids = {n.id for n in nodes}
+    role_ids = {r.id for r in roles} | {a.id for a in authorities}
+    for p in products:
+        if p.category not in PRODUCT_CATEGORY:
+            problems.append(f"{p.id}: unknown category {p.category!r}")
+        if p.cco_class and p.cco_class not in PRODUCT_CCO_CLASS:
+            problems.append(f"{p.id}: unknown CCO class {p.cco_class!r}")
+        if p.cco_class and p.category != "prescriptive":
+            problems.append(f"{p.id}: {p.cco_class} is prescriptive, not {p.category}")
+        if p.form and p.form not in PRODUCT_FORM:
+            problems.append(f"{p.id}: unknown form {p.form!r}")
+        problems += [f"{p.id}: produced_by {x} is not a process" for x in ids_of(p.produced_by)
+                     if x not in process_ids]
+        for field in ("rationale", "definition", "citation"):
+            if not getattr(p, field).split():
+                problems.append(f"{p.id}: no {field}")
+    for d in decisions:
+        agents = ids_of(d.agent_role) + ids_of(d.agent_node)
+        if not agents:
+            problems.append(f"{d.id}: no agent")
+        problems += [f"{d.id}: agent_role {x} is not a role" for x in ids_of(d.agent_role)
+                     if x not in role_ids]
+        problems += [f"{d.id}: agent_node {x} is not a node" for x in ids_of(d.agent_node)
+                     if x not in node_ids]
+        if not ids_of(d.informed_by):
+            problems.append(f"{d.id}: informed by nothing")
+        problems += [f"{d.id}: informed_by {x} is not a product" for x in ids_of(d.informed_by)
+                     if x not in product_ids]
+        for field in ("definition", "citation"):
+            if not getattr(d, field).split():
+                problems.append(f"{d.id}: no {field}")
+    return problems
 
 
 def check_stages(stages: list[Stage], processes: list[Process]) -> list[str]:
@@ -379,7 +490,9 @@ def doctrine_graph(catalog: Path = CATALOG) -> Graph:
     nodes, roles = load(catalog)
     processes, authorities = load_processes(catalog), load_authorities(catalog)
     stages = load_stages(catalog)
-    problems = check(nodes, roles, processes, authorities) + check_stages(stages, processes)
+    products, decisions = load_products(catalog), load_decisions(catalog)
+    problems = (check(nodes, roles, processes, authorities) + check_stages(stages, processes)
+                + check_products(products, decisions, processes, nodes, roles, authorities))
     if problems:
         raise ValueError("doctrine catalog:\n  " + "\n  ".join(problems))
     g = Graph()
@@ -401,6 +514,20 @@ def doctrine_graph(catalog: Path = CATALOG) -> Graph:
         for a in anchors:
             g.add((TYPICAL_DURATION, DCTERMS.source, URIRef(SOURCE_BASE + a)))
     g.add((TYPICAL_DURATION, DCTERMS.source, URIRef(DESIGN)))
+    g.add((INFORMED_BY, RDF.type, OWL.ObjectProperty))
+    g.add((INFORMED_BY, RDFS.label, Literal("informed by", lang="en")))
+    g.add((INFORMED_BY, SKOS.definition, Literal(INFORMED_BY_DEF, lang="en")))
+    g.add((INFORMED_BY, RDFS.comment, Literal("CQ: CQ-D11", lang="en")))
+    g.add((INFORMED_BY, RDFS.domain, DFO.Decision))
+    g.add((INFORMED_BY, RDFS.range, ICE))
+    for c in [DESIGN] + [SOURCE_BASE + a for a in INFORMED_BY_SOURCES]:
+        g.add((INFORMED_BY, DCTERMS.source, URIRef(c)))
+    g.add((IS_ARTIFACT_TYPE, RDF.type, OWL.AnnotationProperty))
+    g.add((IS_ARTIFACT_TYPE, RDFS.label, Literal("is information artifact type", lang="en")))
+    g.add((IS_ARTIFACT_TYPE, SKOS.definition, Literal(IS_ARTIFACT_TYPE_DEF, lang="en")))
+    g.add((IS_ARTIFACT_TYPE, RDFS.comment, Literal("CQ: CQ-D9", lang="en")))
+    g.add((IS_ARTIFACT_TYPE, RDFS.range, XSD.boolean))
+    g.add((IS_ARTIFACT_TYPE, DCTERMS.source, URIRef(SOURCE_BASE + "AOC-DFO-DES-1.1#sec-3.6")))
     g.add((SUBORDINATE_TO, RDF.type, OWL.ObjectProperty))
     g.add((SUBORDINATE_TO, RDFS.label, Literal("subordinate to", lang="en")))
     g.add((SUBORDINATE_TO, SKOS.definition, Literal(SUBORDINATE_TO_DEF, lang="en")))
@@ -461,4 +588,30 @@ def doctrine_graph(catalog: Path = CATALOG) -> Graph:
             _some(g, cls, HAS_OCCURRENT_PART, DFO[part])
         if i + 1 < len(stages):
             _some(g, cls, PRECEDES, DFO[stages[i + 1].id])
+    for p in products:
+        cls = DFO[p.id]
+        _annotate(g, cls, p.label, p.alt_label, p.definition, p.citation.split(), "CQ-D9 CQ-D10",
+                  p.note)
+        g.add((cls, SKOS.scopeNote, Literal("CCO category: " + p.rationale, lang="en")))
+        g.add((cls, IS_ARTIFACT_TYPE, Literal(True)))
+        g.add((cls, RDFS.subClassOf, DFO.DoctrinalProduct))
+        g.add((cls, RDFS.subClassOf, PRODUCT_CCO_CLASS.get(p.cco_class, PRODUCT_CATEGORY[p.category])))
+        if p.form:
+            g.add((cls, RDFS.subClassOf, PRODUCT_FORM[p.form]))
+        for producer in ids_of(p.produced_by):
+            _some(g, DFO[producer], HAS_OUTPUT, cls)
+    for d in decisions:
+        cls = DFO[d.id]
+        _annotate(g, cls, d.label, "", d.definition, d.citation.split(), "CQ-D11", d.note)
+        g.add((cls, RDFS.subClassOf, DFO.Decision))
+        agents = [DFO[n] for n in ids_of(d.agent_node)]
+        for role in ids_of(d.agent_role):
+            bearer = BNode()
+            g.add((bearer, RDF.type, OWL.Restriction))
+            g.add((bearer, OWL.onProperty, BEARER_OF))
+            g.add((bearer, OWL.someValuesFrom, DFO[role]))
+            agents.append(bearer)
+        _some(g, cls, HAS_AGENT, _union(g, agents))
+        for product in ids_of(d.informed_by):
+            _some(g, cls, INFORMED_BY, DFO[product])
     return g

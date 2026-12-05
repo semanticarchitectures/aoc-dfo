@@ -1,0 +1,28 @@
+deciderLabel,decisionLabel,productLabel
+C2 Planning Team,approve the airspace control order,airspace control order
+C2 Planning Team,approve the airspace control order,airspace control plan
+Chief of Combat Operations role,approve ATO and ACO changes,air operations directive
+Chief of Combat Operations role,approve ATO and ACO changes,air tasking order
+Chief of Combat Operations role,approve ATO and ACO changes,airspace control order
+Chief of Combat Operations role,approve a dynamic target engagement,air operations directive
+Chief of Combat Operations role,approve a dynamic target engagement,no-strike list
+Chief of Combat Operations role,approve a dynamic target engagement,rules of engagement
+Joint Force Air Component Commander role,approve the air operations directive,air operations directive
+Joint Force Air Component Commander role,approve the air operations directive,joint air operations plan
+Joint Force Air Component Commander role,approve the component prioritized collection list,air operations directive
+Joint Force Air Component Commander role,approve the component prioritized collection list,component prioritized collection list
+Joint Force Air Component Commander role,approve the draft JIPTL,joint integrated prioritized target list
+Joint Force Air Component Commander role,approve the draft JIPTL,target nomination list
+Joint Force Air Component Commander role,approve the master air attack plan,air operations directive
+Joint Force Air Component Commander role,approve the master air attack plan,joint integrated prioritized target list
+Joint Force Air Component Commander role,approve the master air attack plan,master air attack plan
+Joint Force Air Component Commander role,approve the target nomination list,air operations directive
+Joint Force Air Component Commander role,approve the target nomination list,joint target list
+Joint Force Air Component Commander role,approve the target nomination list,no-strike list
+Joint Force Air Component Commander role,approve the target nomination list,restricted target list
+Joint Force Air Component Commander role,approve the target nomination list,target nomination list
+Joint Force Commander role,approve air apportionment,air apportionment recommendation
+Joint Force Commander role,approve the JIPTL,joint integrated prioritized target list
+Joint Force Commander role,approve the airspace control plan,air operations directive
+Joint Force Commander role,approve the airspace control plan,airspace control plan
+Joint Force Commander role,approve the area air defense plan,area air defense plan
