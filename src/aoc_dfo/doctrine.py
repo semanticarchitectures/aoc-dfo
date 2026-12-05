@@ -1,13 +1,19 @@
-"""Doctrine layer: C2 nodes and positions in and around the AOC (tasks 2.1 and 2.2; design §3.1
-as amended by Amendment 004).
+"""Doctrine layer: C2 nodes, positions, reporting lines, authority roles and doctrine processes in and
+around the AOC (tasks 2.1 to 2.3; design §3.1 as amended by Amendments 004 and 005).
 
-Generated from ``catalog/doctrine/c2nodes.csv`` and ``roles.csv`` into ``ontology/aoc-doctrine.ttl``.
+Generated from ``catalog/doctrine/c2nodes.csv``, ``roles.csv``, ``authorities.csv`` and
+``processes.csv`` into ``ontology/aoc-doctrine.ttl``.
 Doctrinal nodes and positions are classes (Amendment 004 C2): AFMAN 13-1AOC describes every AOC,
 so "Combat Plans Division" is a kind of organization; a particular AOC's division is an instance.
 
 A node's ``kind`` is one or more ``;``-separated tokens. Each is a key of ``KIND_CLASS`` (the node is
 a subclass of that category) or another node's id (the node is a subclass of that node). Categories
 overlap: the AOC is a TACS element, and the JACCE is both air component staff and a liaison element.
+
+A node's ``subordinate_to`` and a process's ``agent`` are ``;``-separated node ids. Several ids make
+one union: the ASOC is subordinate to some AOC or JAOC; conducting air surveillance and control has
+a CRC or a TAOC as agent. Every node is the agent of at least one process (R2.3), directly or through
+a node it is a kind of. Process ``kind`` tokens are keys of ``PROCESS_KIND``.
 """
 
 from __future__ import annotations
@@ -17,6 +23,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
+from rdflib.collection import Collection
 from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
 
 from . import DFO_NS, REPO_ROOT
@@ -30,6 +37,10 @@ ORGANIZATION = CCO.ont00001180                 # Organization
 ORG_MEMBER_ROLE = CCO.ont00000175              # Organization Member Role
 HAS_ORG_CONTEXT = CCO.ont00001992              # has organizational context
 PART_OF = OBO.BFO_0000176                      # continuant part of
+PLANNED_ACT = CCO.ont00000228                  # Planned Act
+HAS_AGENT = CCO.ont00001833                    # has agent
+AUTHORITY_ROLE = CCO.ont00000187               # Authority Role
+SUBORDINATE_TO = DFO.subordinateTo
 
 CATALOG = REPO_ROOT / "catalog" / "doctrine"
 DESIGN = SOURCE_BASE + "AOC-DFO-DES-1.1#sec-3.1"
@@ -41,6 +52,11 @@ KIND_CLASS = {"node": DFO.C2Node, "division": DFO.AOCDivision, "team": DFO.AOCTe
 KIND_WORD = {"division": "AOC division", "team": "AOC team", "cell": "AOC cell"}
 # Categories of node outside the AOC (task 2.2); their members answer CQ-D4.
 EXTERNAL = ("joint", "staff", "liaison", "tacs", "isr", "component")
+
+PROCESS_KIND = {"planning": DFO.PlanningProcess, "tasking": DFO.TaskingProcess,
+                "execution": DFO.ExecutionMonitoringProcess, "coordination": DFO.CoordinationProcess,
+                "assessment": DFO.AssessmentProcess, "reporting": DFO.ReportingProcess,
+                "intelligence": DFO.IntelligenceProcess, "support": DFO.SupportProcess}
 
 # The upper classes this layer adds: (local name, parent, label, definition, CQs, anchors).
 # Anchors are "<source id>#<anchor>".
@@ -91,7 +107,45 @@ UPPER = [
      "together with the TACS make up the theater air-ground system.", "CQ-D4",
      ("JP-3-30-2019#II-5.a.1", "JP-3-30-2019#II-5.a.2", "AFDP-3-52#ch3-theater-air-ground-system-tags-p1",
       "AFDP-3-52#ch3-theater-air-ground-system-tags-p2")),
+    ("DoctrineProcess", PLANNED_ACT, "doctrine process",
+     "A Planned Act that doctrine assigns to a C2 node as part of its mission; the node is its agent. "
+     "ENSIM name (DoctrineProcess).", "CQ-D5", ("AFMAN-13-1AOCV3#para-2.1", "AFMAN-13-1AOCV3#para-2.3")),
+    ("PlanningProcess", DFO.DoctrineProcess, "planning process",
+     "A doctrine process that develops strategy, plans, guidance or schemes of maneuver for future "
+     "operations.", "CQ-D5", ("AFMAN-13-1AOCV3#para-2.1", "JP-3-30-2019#III-3.b")),
+    ("TaskingProcess", DFO.DoctrineProcess, "tasking process",
+     "A doctrine process that produces or disseminates orders assigning missions, assets or airspace "
+     "to forces. ENSIM function Tasking.", "CQ-D5", ("AFMAN-13-1AOCV3#para-4.5.5", "AFMAN-13-1AOCV3#para-2.3.8")),
+    ("ExecutionMonitoringProcess", DFO.DoctrineProcess, "execution monitoring process",
+     "A doctrine process that monitors operations as they are executed and directs, controls or "
+     "adjusts forces during execution. ENSIM function ExecutionMonitoring.", "CQ-D5",
+     ("AFMAN-13-1AOCV3#para-2.3.6", "AFDP-3-0.1#ch3-aoc-organization-p5")),
+    ("CoordinationProcess", DFO.DoctrineProcess, "coordination process",
+     "A doctrine process that integrates, synchronizes or deconflicts one node's or component's "
+     "operations with another's. ENSIM function Coordination.", "CQ-D5",
+     ("AFMAN-13-1AOCV3#para-8.2", "JP-3-30-2019#II-8.b")),
+    ("AssessmentProcess", DFO.DoctrineProcess, "assessment process",
+     "A doctrine process that measures the effects or progress of operations against objectives.",
+     "CQ-D5", ("AFMAN-13-1AOCV3#para-3.5.4", "AFMAN-13-1AOCV3#para-2.1")),
+    ("ReportingProcess", DFO.DoctrineProcess, "reporting process",
+     "A doctrine process that collects, manages or disseminates reports on operations. ENSIM "
+     "function Reporting.", "CQ-D5", ("AFMAN-13-1AOCV3#para-8.4", "AFMAN-13-1AOCV3#para-6.5.2.8")),
+    ("IntelligenceProcess", DFO.DoctrineProcess, "intelligence process",
+     "A doctrine process that plans collection, or analyzes, produces or disseminates intelligence.",
+     "CQ-D5", ("AFMAN-13-1AOCV3#para-2.3.7", "AFDP-3-0.1#ch3-aoc-organization-p4")),
+    ("SupportProcess", DFO.DoctrineProcess, "support process",
+     "A doctrine process that provides personnel, logistics, communications, weather, information "
+     "management or other support that other processes depend on.", "CQ-D5",
+     ("AFMAN-13-1AOCV3#para-8.1", "AFDP-3-0.1#ch3-affor-and-aoc-staff-p3")),
 ]
+
+# dfo:subordinateTo (Amendment 005 C2): CCO 2.2 relates roles, not organizations, by subordination.
+SUBORDINATE_TO_DEF = (
+    "x subordinate to y: x is a C2 node that doctrine places under the direction of the C2 node y. "
+    "Shorthand for the CCO pattern in which a role borne by x is subordinate role to a role borne by y.")
+SUBORDINATE_TO_SOURCES = ("JP-3-30-2019#II-5.b.3", "JP-3-30-2019#II-5.b.3.a",
+                          "AFDP-3-0.1#ch3-theater-air-control-system-ground-elements-p13",
+                          "JP-3-30-2019#II-5.e.2")
 
 
 @dataclass(frozen=True)
@@ -104,22 +158,61 @@ class Row:
     note: str
     kind: str = "role"
     definition: str = ""
+    subordinate_to: str = ""
+
+
+@dataclass(frozen=True)
+class Process:
+    id: str
+    kind: str
+    label: str
+    agent: str
+    citation: str
+    note: str
+    definition: str
+
+
+@dataclass(frozen=True)
+class Authority:
+    id: str
+    label: str
+    alt_label: str
+    citation: str
+    note: str
+    definition: str
 
 
 def load(catalog: Path = CATALOG) -> tuple[list[Row], list[Row]]:
     with (catalog / "c2nodes.csv").open(encoding="utf-8", newline="") as f:
         nodes = [Row(r["id"], r["label"], r["alt_label"], r["part_of"], r["citation"], r["note"],
-                     r["kind"], r.get("definition", "")) for r in csv.DictReader(f)]
+                     r["kind"], r.get("definition", ""), r.get("subordinate_to", ""))
+                 for r in csv.DictReader(f)]
     with (catalog / "roles.csv").open(encoding="utf-8", newline="") as f:
         roles = [Row(r["id"], r["label"], r["alt_label"], r["context"], r["citation"], r["note"])
                  for r in csv.DictReader(f)]
     return nodes, roles
 
 
-def check(nodes: list[Row], roles: list[Row]) -> list[str]:
-    """Problems with the catalog: unknown parents or kinds, duplicate ids, missing citations."""
+def load_processes(catalog: Path = CATALOG) -> list[Process]:
+    with (catalog / "processes.csv").open(encoding="utf-8", newline="") as f:
+        return [Process(**r) for r in csv.DictReader(f)]
+
+
+def load_authorities(catalog: Path = CATALOG) -> list[Authority]:
+    with (catalog / "authorities.csv").open(encoding="utf-8", newline="") as f:
+        return [Authority(**r) for r in csv.DictReader(f)]
+
+
+def ids_of(field: str) -> list[str]:
+    return [x.strip() for x in field.split(";") if x.strip()]
+
+
+def check(nodes: list[Row], roles: list[Row], processes: list[Process] = (),
+          authorities: list[Authority] = ()) -> list[str]:
+    """Problems with the catalog: unknown parents, kinds or agents, duplicate ids, missing citations,
+    and (when processes are given) nodes that are the agent of no process (R2.3)."""
     problems = []
-    ids = [r.id for r in nodes + roles]
+    ids = [r.id for r in nodes + roles] + [p.id for p in processes] + [a.id for a in authorities]
     problems += [f"duplicate id {i}" for i in sorted({i for i in ids if ids.count(i) > 1})]
     node_ids = {n.id for n in nodes}
     for n in nodes:
@@ -132,12 +225,35 @@ def check(nodes: list[Row], roles: list[Row]) -> list[str]:
             problems.append(f"{n.id}: no definition")
         if n.parent and n.parent not in node_ids:
             problems.append(f"{n.id}: part_of {n.parent} is not a node")
+        for s in ids_of(n.subordinate_to):
+            if s not in node_ids:
+                problems.append(f"{n.id}: subordinate_to {s} is not a node")
     for r in roles:
         if r.parent not in node_ids:
             problems.append(f"{r.id}: context {r.parent} is not a node")
-    for r in nodes + roles:
+    for p in processes:
+        for k in ids_of(p.kind) or ["(none)"]:
+            if k not in PROCESS_KIND:
+                problems.append(f"{p.id}: unknown process kind {k!r}")
+        for a in ids_of(p.agent) or ["(none)"]:
+            if a not in node_ids:
+                problems.append(f"{p.id}: agent {a} is not a node")
+        if not p.definition:
+            problems.append(f"{p.id}: no definition")
+    for a in authorities:
+        if not a.definition:
+            problems.append(f"{a.id}: no definition")
+    for r in [*nodes, *roles, *processes, *authorities]:
         if not r.citation.split():
             problems.append(f"{r.id}: no citation")
+    if processes:
+        agents = {a for p in processes for a in ids_of(p.agent)}
+        by_id = {n.id: n for n in nodes}
+
+        def covered(nid: str, seen=()) -> bool:
+            return nid in agents or any(k in by_id and k not in seen and covered(k, (*seen, nid))
+                                        for k in kinds(by_id[nid]))
+        problems += [f"{n.id}: agent of no doctrine process (R2.3)" for n in nodes if not covered(n.id)]
     return problems
 
 
@@ -157,6 +273,17 @@ def _some(g: Graph, cls: URIRef, prop: URIRef, filler: URIRef) -> None:
     g.add((cls, RDFS.subClassOf, b))
 
 
+def _union(g: Graph, members: list[URIRef]) -> URIRef | BNode:
+    if len(members) == 1:
+        return members[0]
+    u = BNode()
+    g.add((u, RDF.type, OWL.Class))
+    lst = BNode()
+    Collection(g, lst, members)
+    g.add((u, OWL.unionOf, lst))
+    return u
+
+
 def _annotate(g: Graph, cls: URIRef, label: str, alt: str, definition: str, cites, cqs: str,
               note: str = "") -> None:
     g.add((cls, RDF.type, OWL.Class))
@@ -173,7 +300,8 @@ def _annotate(g: Graph, cls: URIRef, label: str, alt: str, definition: str, cite
 
 def doctrine_graph(catalog: Path = CATALOG) -> Graph:
     nodes, roles = load(catalog)
-    problems = check(nodes, roles)
+    processes, authorities = load_processes(catalog), load_authorities(catalog)
+    problems = check(nodes, roles, processes, authorities)
     if problems:
         raise ValueError("doctrine catalog:\n  " + "\n  ".join(problems))
     g = Graph()
@@ -184,6 +312,14 @@ def doctrine_graph(catalog: Path = CATALOG) -> Graph:
         cls = DFO[name]
         _annotate(g, cls, label, "", definition, [DESIGN] + [SOURCE_BASE + a for a in anchors], cqs)
         g.add((cls, RDFS.subClassOf, parent))
+    g.add((SUBORDINATE_TO, RDF.type, OWL.ObjectProperty))
+    g.add((SUBORDINATE_TO, RDFS.label, Literal("subordinate to", lang="en")))
+    g.add((SUBORDINATE_TO, SKOS.definition, Literal(SUBORDINATE_TO_DEF, lang="en")))
+    g.add((SUBORDINATE_TO, RDFS.comment, Literal("CQ: CQ-D6", lang="en")))
+    g.add((SUBORDINATE_TO, RDFS.domain, DFO.C2Node))
+    g.add((SUBORDINATE_TO, RDFS.range, DFO.C2Node))
+    for c in [DESIGN] + [SOURCE_BASE + a for a in SUBORDINATE_TO_SOURCES]:
+        g.add((SUBORDINATE_TO, DCTERMS.source, URIRef(c)))
     labels = {n.id: n.label for n in nodes}
     for n in nodes:
         cls = DFO[n.id]
@@ -207,6 +343,8 @@ def doctrine_graph(catalog: Path = CATALOG) -> Graph:
             g.add((cls, RDFS.subClassOf, KIND_CLASS[k] if k in KIND_CLASS else DFO[k]))
         if n.parent:
             _some(g, cls, PART_OF, DFO[n.parent])
+        if n.subordinate_to:
+            _some(g, cls, SUBORDINATE_TO, _union(g, [DFO[s] for s in ids_of(n.subordinate_to)]))
     for r in roles:
         cls = DFO[r.id]
         _annotate(g, cls, r.label + " role", r.alt_label,
@@ -214,4 +352,15 @@ def doctrine_graph(catalog: Path = CATALOG) -> Graph:
                   f"{_a(labels[r.parent])}.", r.citation.split(), "CQ-D3", r.note)
         g.add((cls, RDFS.subClassOf, DFO.Role))
         _some(g, cls, HAS_ORG_CONTEXT, DFO[r.parent])
+    for a in authorities:
+        cls = DFO[a.id]
+        _annotate(g, cls, a.label + " role", a.alt_label, a.definition, a.citation.split(), "CQ-D7",
+                  a.note)
+        g.add((cls, RDFS.subClassOf, AUTHORITY_ROLE))
+    for p in processes:
+        cls = DFO[p.id]
+        _annotate(g, cls, p.label, "", p.definition, p.citation.split(), "CQ-D5", p.note)
+        for k in ids_of(p.kind):
+            g.add((cls, RDFS.subClassOf, PROCESS_KIND[k]))
+        _some(g, cls, HAS_AGENT, _union(g, [DFO[a] for a in ids_of(p.agent)]))
     return g

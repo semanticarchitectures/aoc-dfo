@@ -1,5 +1,5 @@
-"""Tasks 2.1 and 2.2: C2 nodes and positions in and around the AOC (Amendment 004), and the CQ suite
-(R10.3, R10.4)."""
+"""Tasks 2.1 to 2.3: C2 nodes, positions, reporting lines, authority roles and doctrine processes in
+and around the AOC (Amendments 004 and 005), and the CQ suite (R10.3, R10.4)."""
 
 from rdflib import BNode, Graph, Literal
 from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
@@ -8,13 +8,18 @@ from aoc_dfo import ONTOLOGY_DIR
 from aoc_dfo.canonical import canonical_turtle
 from aoc_dfo.cq import run
 from aoc_dfo.doctrine import (
+    AUTHORITY_ROLE,
     DFO,
+    HAS_AGENT,
     HAS_ORG_CONTEXT,
     PART_OF,
+    Process,
     Row,
     check,
     doctrine_graph,
     load,
+    load_authorities,
+    load_processes,
 )
 from aoc_dfo.modules import BY_NAME, header_graph
 
@@ -26,7 +31,7 @@ def _module() -> Graph:
 
 
 def test_catalog_is_clean():
-    assert check(*load()) == []
+    assert check(*load(), load_processes(), load_authorities()) == []
 
 
 def test_committed_module_is_generated_from_the_catalog():
@@ -40,7 +45,8 @@ def test_committed_module_is_generated_from_the_catalog():
 def test_every_class_is_labelled_defined_cited_and_cq_gated():
     g = _module()
     classes = [c for c in g.subjects(RDF.type, OWL.Class) if str(c).startswith(str(DFO))]
-    assert len(classes) == 11 + (44 + 33) + (41 + 8)  # upper + task 2.1 + task 2.2
+    # upper + task 2.1 (nodes, positions) + task 2.2 (nodes, positions) + task 2.3 (processes, authorities)
+    assert len(classes) == (11 + 9) + (44 + 33) + (41 + 8) + (76 + 6)
     for c in classes:
         assert g.value(c, RDFS.label) and g.value(c, SKOS.definition), c
         assert any(str(o).startswith("https://w3id.org/aoc-dfo/source/") and "#" in str(o)
@@ -51,6 +57,16 @@ def test_every_class_is_labelled_defined_cited_and_cq_gated():
 def _somes(g, cls, prop):
     return {g.value(r, OWL.someValuesFrom) for r in g.objects(cls, RDFS.subClassOf)
             if g.value(r, OWL.onProperty) == prop}
+
+
+def _members(g, filler):
+    """A named class, or the members of an owl:unionOf."""
+    lst = g.value(filler, OWL.unionOf)
+    return set(g.items(lst)) if lst is not None else {filler}
+
+
+def _some_members(g, cls, prop):
+    return set().union(*(_members(g, f) for f in _somes(g, cls, prop)))
 
 
 def test_structure_axioms():
@@ -89,6 +105,45 @@ def test_external_node_axioms():
         assert _supers(g, c) == {DFO.C2Node}
     assert _supers(g, DFO.DirectAirSupportCenter) == {DFO.ComponentAirC2Node}
     assert _somes(g, DFO.AirLiaisonOfficerRole, HAS_ORG_CONTEXT) == {DFO.TacticalAirControlParty}
+
+
+def test_processes_reporting_lines_and_authorities():
+    g = _module()
+    sub = DFO.subordinateTo
+    assert (sub, RDF.type, OWL.ObjectProperty) in g and g.value(sub, DCTERMS.source) is not None
+    assert _some_members(g, DFO.AirSupportOperationsCenter, sub) == {
+        DFO.AirOperationsCenter, DFO.JointAirOperationsCenter}
+    assert _some_members(g, DFO.TacticalAirControlParty, sub) == {DFO.AirSupportOperationsCenter}
+    assert _somes(g, DFO.CombatPlansDivision, sub) == set()
+    # a process names its agent; several agents form one union
+    assert _some_members(g, DFO.DevelopMasterAirAttackPlan, HAS_AGENT) == {DFO.MasterAirAttackPlanTeam}
+    assert _some_members(g, DFO.ControlAirOperationsSupportingGroundForces, HAS_AGENT) == {
+        DFO.AirSupportOperationsCenter, DFO.DirectAirSupportCenter}
+    assert set(g.objects(DFO.PlanDirectAssessAirOperations, RDFS.subClassOf)) >= {
+        DFO.PlanningProcess, DFO.ExecutionMonitoringProcess, DFO.AssessmentProcess}
+    authorities = set(g.subjects(RDFS.subClassOf, AUTHORITY_ROLE))
+    assert authorities == {DFO.JointForceCommanderRole, DFO.JFACCRole, DFO.COMAFFORRole,
+                           DFO.AirspaceControlAuthorityRole, DFO.AreaAirDefenseCommanderRole,
+                           DFO.SpaceCoordinatingAuthorityRole}
+
+
+def test_every_node_is_the_agent_of_a_process():
+    """R2.3, through the catalog check: drop the only process of a node and the check names it."""
+    nodes, roles = load()
+    processes = [p for p in load_processes() if p.id != "DevelopMasterAirAttackPlan"]
+    problems = check(nodes, roles, processes, load_authorities())
+    assert problems == ["MasterAirAttackPlanTeam: agent of no doctrine process (R2.3)"]
+    # a DCGS unit is covered through PED unit, the node it is a kind of
+    assert not any(p.startswith("DCGSUnit") for p in problems)
+
+
+def test_check_reports_bad_process_rows():
+    nodes = [Row("A", "A", "", "", "x", "", "division", "", "Ghost")]
+    procs = [Process("P", "dreaming", "p", "A;Nobody", "", "", "")]
+    problems = check(nodes, [], procs)
+    assert "A: subordinate_to Ghost is not a node" in problems
+    assert "P: unknown process kind 'dreaming'" in problems and "P: agent Nobody is not a node" in problems
+    assert "P: no definition" in problems and "P: no citation" in problems
 
 
 def test_check_reports_bad_rows():

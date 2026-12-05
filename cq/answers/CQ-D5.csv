@@ -1,0 +1,124 @@
+nodeLabel,processLabel,kindLabel
+AFFOR Communications Directorate,provide communications support,support process
+"AFFOR Intelligence, Surveillance, and Reconnaissance Directorate",provide ISR policy and guidance,intelligence process
+"AFFOR Intelligence, Surveillance, and Reconnaissance Directorate",provide ISR policy and guidance,support process
+AFFOR Logistics Directorate,provide logistics support,support process
+"AFFOR Manpower, Personnel, and Services Directorate",manage personnel and services,support process
+AFFOR Operations Directorate,direct Air Force forces,execution monitoring process
+AFFOR Operations Directorate,direct Air Force forces,support process
+AFFOR Plans and Requirements Directorate,plan force movement and beddown,planning process
+AFFOR Staff,provide Service component support,planning process
+AFFOR Staff,provide Service component support,support process
+AFFOR Strategic Deterrence and Nuclear Integration Directorate,integrate strategic deterrence and nuclear operations,coordination process
+AFFOR Strategic Deterrence and Nuclear Integration Directorate,integrate strategic deterrence and nuclear operations,planning process
+AFFOR Strategic Plans and Programs Directorate,plan strategic programs,planning process
+"AFFOR Studies, Analyses, Assessments, and Lessons Learned Directorate",analyze operations and lessons learned,assessment process
+AMD Strategy,assess air mobility operations,assessment process
+AMD Strategy,assess air mobility operations,planning process
+ATO Coordination Team,coordinate each air tasking order across the cycle,coordination process
+ATO Production Team,produce the air tasking order,tasking process
+Aeromedical Evacuation Control Team,plan and execute aeromedical evacuation,execution monitoring process
+Aeromedical Evacuation Control Team,plan and execute aeromedical evacuation,planning process
+Agile Control and Integration Team,control dispersed airspace and joint fires,execution monitoring process
+Air Force Liaison Element,coordinate Air Force units with joint air operations,coordination process
+Air Mobility Control Team,control intratheater air mobility,execution monitoring process
+Air Mobility Control Team,control intratheater air mobility,tasking process
+Air Mobility Division,"plan, task, and execute air mobility missions",execution monitoring process
+Air Mobility Division,"plan, task, and execute air mobility missions",planning process
+Air Mobility Division,"plan, task, and execute air mobility missions",tasking process
+Air Operations Center,"plan, direct, and assess air operations",assessment process
+Air Operations Center,"plan, direct, and assess air operations",execution monitoring process
+Air Operations Center,"plan, direct, and assess air operations",planning process
+Air Refueling Control Team,"plan, task, and execute air refueling",execution monitoring process
+Air Refueling Control Team,"plan, task, and execute air refueling",planning process
+Air Refueling Control Team,"plan, task, and execute air refueling",tasking process
+Air Support Operations Center,control air operations supporting ground forces,execution monitoring process
+Airborne Warning and Control System,provide airborne battle management,execution monitoring process
+Airlift Control Team,plan intratheater airlift,planning process
+Airlift Control Team,plan intratheater airlift,tasking process
+Airspace Management Team,manage airspace,coordination process
+Airspace Management Team,manage airspace,planning process
+Analysis Cell,conduct joint intelligence preparation of the operational environment,intelligence process
+"Analysis, Correlation, and Fusion Team",conduct joint intelligence preparation of the operational environment,intelligence process
+Army Air and Missile Defense Command Liaison Team,coordinate land-based air and missile defense,coordination process
+Battle Control Center,fuse sensor data and control homeland air defense,execution monitoring process
+Battlefield Coordination Detachment,integrate Army operations with air operations,coordination process
+C2 Planning Team,develop C2 plans,planning process
+C2 Planning Team,develop C2 plans,tasking process
+Collection Management Cell,manage collection requirements,intelligence process
+Collection Management Cell,manage collection requirements,planning process
+Combat Operations Division,monitor and execute current operations,execution monitoring process
+Combat Plans Division,develop near-term execution plans,planning process
+Combat Plans Division,develop near-term execution plans,tasking process
+Combat Reports Cell,collect current operations reports,reporting process
+Combined Air Operations Center,"plan, direct, and assess air operations",assessment process
+Combined Air Operations Center,"plan, direct, and assess air operations",execution monitoring process
+Combined Air Operations Center,"plan, direct, and assess air operations",planning process
+Common Tactical Picture Management Cell,manage the common tactical picture,support process
+Component JDNO Equivalent Team,manage the common tactical picture,support process
+Control and Reporting Center,conduct air surveillance and control in an assigned sector,execution monitoring process
+Cyberspace Operations-Integrated Planning Element,integrate cyberspace operations planning,coordination process
+Cyberspace Operations-Integrated Planning Element,integrate cyberspace operations planning,planning process
+Defensive Operations Team,direct defensive counterair operations,execution monitoring process
+Direct Air Support Center,control air operations supporting ground forces,execution monitoring process
+Dynamic Targeting Cell,coordinate dynamic targeting,coordination process
+Dynamic Targeting Cell,coordinate dynamic targeting,execution monitoring process
+ISR Operations Team,develop the component collection plan,intelligence process
+ISR Operations Team,develop the component collection plan,planning process
+Imagery Support Element,provide imagery analysis,intelligence process
+Integrated Sensing and Effects Team,provide forward sensing and control,execution monitoring process
+Integrated Sensing and Effects Team,provide forward sensing and control,intelligence process
+"Intelligence, Surveillance, and Reconnaissance Division",plan and execute ISR operations,intelligence process
+"Intelligence, Surveillance, and Reconnaissance Division",plan and execute ISR operations,planning process
+Joint Air Component Coordination Element,integrate joint air operations with another headquarters,coordination process
+Joint Air Operations Center,"plan, direct, and assess air operations",assessment process
+Joint Air Operations Center,"plan, direct, and assess air operations",execution monitoring process
+Joint Air Operations Center,"plan, direct, and assess air operations",planning process
+Joint Force Staff,"plan, direct, and control joint air operations (joint force staff option)",execution monitoring process
+Joint Force Staff,"plan, direct, and control joint air operations (joint force staff option)",planning process
+Joint Intelligence Operations Center,centralize theater intelligence,intelligence process
+Joint Operations Center,"plan, direct, and control joint air operations (joint force staff option)",execution monitoring process
+Joint Operations Center,"plan, direct, and control joint air operations (joint force staff option)",planning process
+Knowledge Management Team,manage knowledge,support process
+Logistics Combat Support Team,integrate combat support,support process
+Marine Liaison Element,coordinate Marine operations with air operations,coordination process
+Marine Tactical Air Command Center,plan and execute MAGTF air operations,execution monitoring process
+Marine Tactical Air Command Center,plan and execute MAGTF air operations,planning process
+Maritime Operations Center,plan maritime air operations,planning process
+Master Air Attack Plan Team,develop the master air attack plan,planning process
+National Tactical Integration Element,provide national intelligence,intelligence process
+Naval and Amphibious Liaison Element,coordinate maritime operations with air operations,coordination process
+Navy Tactical Air Control Center,control air operations in an amphibious area,execution monitoring process
+Non-Kinetic Team,"plan, execute, and assess non-kinetic operations",assessment process
+Non-Kinetic Team,"plan, execute, and assess non-kinetic operations",execution monitoring process
+Non-Kinetic Team,"plan, execute, and assess non-kinetic operations",planning process
+Offensive Operations Team,monitor and adjust offensive operations,execution monitoring process
+Operational Assessment Team,assess operational effectiveness,assessment process
+Personnel Recovery Coordination Cell,plan and direct personnel recovery,coordination process
+Personnel Recovery Coordination Cell,plan and direct personnel recovery,execution monitoring process
+Personnel Recovery Coordination Cell,plan and direct personnel recovery,planning process
+"Processing, Exploitation, and Dissemination Management Cell",coordinate PED operations,coordination process
+"Processing, Exploitation, and Dissemination Management Cell",coordinate PED operations,intelligence process
+"Processing, Exploitation, and Dissemination Unit","process, exploit, and disseminate ISR data",intelligence process
+Regional Air Movement Control Center,schedule airfield and airspace use,coordination process
+Senior Intelligence Duty Officer Team,provide ISR support to combat operations,intelligence process
+Space Liaison Element,coordinate space operations support,coordination process
+Special Operations Liaison Element,coordinate special operations with air operations,coordination process
+Special Technical Operations Team,integrate special technical operations,coordination process
+Special Technical Operations Team,integrate special technical operations,planning process
+Strategy Division,develop air component strategy,planning process
+Strategy Guidance Team,develop the air operations directive,planning process
+Strategy Plans Team,develop the joint air operations plan,planning process
+Tactical Air Control Party,advise ground commanders and control terminal attack,coordination process
+Tactical Air Control Party,advise ground commanders and control terminal attack,execution monitoring process
+Tactical Air Direction Center,control air operations in an amphibious area,execution monitoring process
+Tactical Air Operations Center,conduct air surveillance and control in an assigned sector,execution monitoring process
+Tactical Assessment Cell,conduct tactical assessment,assessment process
+Target Development Cell,develop targets,intelligence process
+Targeting Effects Team,develop the draft JIPTL,planning process
+Targets/Tactical Assessment Team,integrate target nominations,intelligence process
+Targets/Tactical Assessment Team,integrate target nominations,planning process
+Unit Support Cell,manage unit intelligence requirements,intelligence process
+Unit Support Cell,manage unit intelligence requirements,reporting process
+Weather Specialty Team,provide weather support,support process
+Wing Operations Center,direct installation execution of the ATO,execution monitoring process

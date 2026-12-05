@@ -8,6 +8,7 @@ prefixes: |
   PREFIX dfo: <https://w3id.org/aoc-dfo/ontology#>
   PREFIX obo: <http://purl.obolibrary.org/obo/>
   PREFIX cco: <https://www.commoncoreontologies.org/>
+  PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 
 questions:
   - id: CQ-D1
@@ -50,3 +51,38 @@ questions:
                            dfo:TACSElement dfo:ISRNode dfo:ComponentAirC2Node }
         ?node rdfs:subClassOf+ ?category ; rdfs:label ?label .
       } ORDER BY ?category ?label
+
+  - id: CQ-D5
+    question: Which doctrine processes does each C2 node carry out, and of what kind are they?
+    layer: doctrine
+    sparql: |
+      SELECT ?nodeLabel ?processLabel ?kindLabel WHERE {
+        ?process rdfs:subClassOf ?kind , ?r ; rdfs:label ?processLabel .
+        ?kind rdfs:subClassOf dfo:DoctrineProcess ; rdfs:label ?kindLabel .
+        ?r owl:onProperty cco:ont00001833 ;
+           owl:someValuesFrom/((owl:unionOf/rdf:rest*/rdf:first)?) ?node .
+        ?node rdfs:label ?nodeLabel .
+        FILTER(isIRI(?node))
+      } ORDER BY ?nodeLabel ?processLabel ?kindLabel
+
+  - id: CQ-D6
+    question: Which C2 nodes does doctrine place under the direction of which other C2 nodes?
+    layer: doctrine
+    sparql: |
+      SELECT ?subordinateLabel ?superiorLabel WHERE {
+        ?sub rdfs:subClassOf ?r ; rdfs:label ?subordinateLabel .
+        ?r owl:onProperty dfo:subordinateTo ;
+           owl:someValuesFrom/((owl:unionOf/rdf:rest*/rdf:first)?) ?sup .
+        ?sup rdfs:label ?superiorLabel .
+        FILTER(isIRI(?sup))
+      } ORDER BY ?subordinateLabel ?superiorLabel
+
+  - id: CQ-D7
+    question: Which command and authority roles does doctrine define for joint air operations, and who normally holds them together?
+    layer: doctrine
+    sparql: |
+      PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+      SELECT ?role ?label ?note WHERE {
+        ?role rdfs:subClassOf cco:ont00000187 ; rdfs:label ?label .
+        OPTIONAL { ?role skos:editorialNote ?note }
+      } ORDER BY ?label
