@@ -1,7 +1,7 @@
 # Amendment 007 — Doctrinal products and decisions
 
-- Status: C1–C4 decided by Kevin on 2026-12-04, while starting task 2.5. C5–C7 are proposed, for
-  review in the task 2.5 PR.
+- Status: Accepted (2026-12-04, approved by Kevin). C1–C4 decided while starting task 2.5; C5–C7
+  approved with the task 2.5 PR (#13).
 - Amends: AOC-DFO-DES v1.1 (§3.1, "Products" and "Decisions and tasks")
 - Builds on Amendment 005 C4 (decisions moved to task 2.5).
 
@@ -53,13 +53,13 @@ Twelve decisions, each one that a source assigns to a named role or node with an
 
 Decisions that doctrine describes without a clear approver (retasking, reattack) are left for later.
 
-## C5. Decision agents are nodes or bearers of roles (proposed)
+## C5. Decision agents are nodes or bearers of roles (approved)
 
 Design §3.1 says a decision's `cco:has_agent` is "node or role". A role is not an agent in CCO
 (`has agent` ranges over Agent), so a role-held decision is written
 `has_agent some (bearer_of some <role>)`, and a node-held one `has_agent some <node>`.
 
-## C6. `dfo:informedBy` and `dfo:isInformationArtifactType` are defined in the doctrine module (proposed)
+## C6. `dfo:informedBy` and `dfo:isInformationArtifactType` are defined in the doctrine module (approved)
 
 - `dfo:informedBy` (object property, domain `dfo:Decision`, range CCO ICE), as design §3.1 describes.
   ENSIM's `informedBy` lists participants; AOC-DFO's lists products. That difference is already noted
@@ -68,7 +68,7 @@ Design §3.1 says a decision's `cco:has_agent` is "node or role". A role is not 
   needed, so the doctrine module does not depend on the threads module. Design §3.6 and R13.2 are
   unchanged: it is a flag, not a metaclass. Every product class carries it as `true`.
 
-## C7. The ISR synchronization matrix is a plan (proposed)
+## C7. The ISR synchronization matrix is a plan (approved)
 
 Design §3.1 proposed it as descriptive. AFMAN 13-1AOC Vol 3 has the ISR Operations Team "develop and
 publish" it (para 6.5.4.4.3) and requires that "the ATO accurately reflects the intended scheduling
