@@ -1,0 +1,18 @@
+fieldLabel,match,niem
+ATO message: target or area,close,https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/TargetID
+ATO message: time on target,close,https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/TimeOnTargetAlphabeticsCode
+in-flight report: pilot BDA,close,https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/BDAResultsText
+mission report message: pilot BDA,close,https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/BDAResultsText
+operational tasking data link message: CNR modem IP address,close,https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/InternetProtocolAddressIPV4ID
+operational tasking data link message: call sign,close,https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/CallSignID
+operational tasking data link message: primary control frequency,close,https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/PrimaryFrequencyMegahertzMeasure
+operational tasking data link message: secondary control frequency,close,https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/SecondaryFrequencyMegahertzMeasure
+ACO message: ACO serial number,exact,https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/ACOSerialNumberID
+ACO message: area of validity,exact,https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/AreaOfValidityName
+ATO message: weapons load,exact,https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/AircraftWeaponLoadText
+operational tasking data link message: unit reference number,exact,https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/UnitReferenceNumberID
+ACO message: approved coordination measures,partial,https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/CoordinationMeasureCode
+ATO message: ATO number,partial,https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/AirTaskingOrderNumberText
+ATO message: scheduled and prospective aircraft,partial,https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/AircraftCode
+in-flight report: executed ATO,partial,https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/AirTaskingOrderNumberText
+mission report message: executed ATO,partial,https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/AirTaskingOrderNumberText

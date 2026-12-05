@@ -185,3 +185,129 @@ questions:
         FILTER(?a = cco:ont00002010 || ?a = cco:ont00002039 || ?a = cco:ont00002044 || ?a = cco:ont00002001)
       } ORDER BY ?standardLabel ?messageLabel
 
+  - id: CQ-X1
+    question: Which fields does each message type have, and under which CCO information category?
+    layer: mapping
+    sparql: |
+      SELECT ?messageLabel ?fieldLabel ?category WHERE {
+        { ?message rdfs:subClassOf ?h . ?h owl:onProperty dfo:hasField ; owl:someValuesFrom ?field }
+        UNION { ?message rdfs:subClassOf ?s . ?s owl:onProperty dfo:hasSegment ; owl:someValuesFrom ?seg .
+                ?seg rdfs:subClassOf ?h . ?h owl:onProperty dfo:hasField ; owl:someValuesFrom ?field }
+        FILTER NOT EXISTS { ?message rdfs:subClassOf dfo:MessageSegment }
+        ?message rdfs:label ?messageLabel . ?field rdfs:label ?fieldLabel ; rdfs:subClassOf ?c .
+        VALUES (?c ?category) { (cco:ont00000686 "designative") (cco:ont00000853 "descriptive") (cco:ont00000965 "prescriptive") }
+      } ORDER BY ?messageLabel ?fieldLabel
+
+
+  - id: CQ-X2
+    question: What is each message field about?
+    layer: mapping
+    sparql: |
+      SELECT ?fieldLabel ?about WHERE {
+        ?field rdfs:subClassOf dfo:MessageField , ?r ; rdfs:label ?fieldLabel .
+        ?r owl:onProperty cco:ont00001808 ; owl:someValuesFrom ?x .
+        OPTIONAL { VALUES (?x ?domainLabel) { (cco:ont00000544 "target") (cco:ont00000445 "weapon") (cco:ont00001043 "aircraft")
+          (cco:ont00000472 "geospatial region") (cco:ont00001180 "organization")
+          (cco:ont00000346 "communication instrument") (cco:ont00001017 "agent")
+          (cco:ont00000150 "radio frequency") (cco:ont00000660 "effect")
+          (obo:BFO_0000202 "temporal interval") (dfo:Sortie "sortie") } }
+        OPTIONAL { ?x rdfs:label ?productLabel }
+        BIND(COALESCE(?domainLabel, ?productLabel) AS ?about)
+      } ORDER BY ?fieldLabel
+
+
+  - id: CQ-X3
+    question: Which message fields carry information about sorties, and in which message types?
+    layer: mapping
+    sparql: |
+      SELECT ?messageLabel ?fieldLabel WHERE {
+        { ?message rdfs:subClassOf ?h . ?h owl:onProperty dfo:hasField ; owl:someValuesFrom ?field }
+        UNION { ?message rdfs:subClassOf ?s . ?s owl:onProperty dfo:hasSegment ; owl:someValuesFrom ?seg .
+                ?seg rdfs:subClassOf ?h . ?h owl:onProperty dfo:hasField ; owl:someValuesFrom ?field }
+        FILTER NOT EXISTS { ?message rdfs:subClassOf dfo:MessageSegment }
+        ?field rdfs:subClassOf ?r ; rdfs:label ?fieldLabel . ?message rdfs:label ?messageLabel .
+        ?r owl:onProperty cco:ont00001808 ; owl:someValuesFrom dfo:Sortie .
+      } ORDER BY ?messageLabel ?fieldLabel
+
+
+  - id: CQ-X4
+    question: Which message fields map to a NIEM 6.0 element, and how closely?
+    layer: mapping
+    sparql: |
+      PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+      SELECT ?fieldLabel ?match ?niem WHERE {
+        ?field rdfs:subClassOf dfo:MessageField ; rdfs:label ?fieldLabel ; ?p ?niem .
+        VALUES (?p ?match) { (skos:exactMatch "exact") (skos:closeMatch "close") (skos:relatedMatch "partial") }
+      } ORDER BY ?match ?fieldLabel
+
+
+  - id: CQ-X5
+    question: Which message fields have no NIEM 6.0 equivalent?
+    layer: mapping
+    sparql: |
+      PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+      SELECT ?fieldLabel WHERE {
+        ?field rdfs:subClassOf dfo:MessageField ; rdfs:label ?fieldLabel .
+        FILTER NOT EXISTS { ?field skos:exactMatch|skos:closeMatch|skos:relatedMatch ?x }
+      } ORDER BY ?fieldLabel
+
+
+  - id: CQ-X6
+    question: Which message types carry information about targets, weapons or effects?
+    layer: mapping
+    sparql: |
+      SELECT DISTINCT ?messageLabel ?about WHERE {
+        { ?message rdfs:subClassOf ?h . ?h owl:onProperty dfo:hasField ; owl:someValuesFrom ?field }
+        UNION { ?message rdfs:subClassOf ?s . ?s owl:onProperty dfo:hasSegment ; owl:someValuesFrom ?seg .
+                ?seg rdfs:subClassOf ?h . ?h owl:onProperty dfo:hasField ; owl:someValuesFrom ?field }
+        FILTER NOT EXISTS { ?message rdfs:subClassOf dfo:MessageSegment }
+        ?message rdfs:label ?messageLabel . ?field rdfs:subClassOf ?r .
+        ?r owl:onProperty cco:ont00001808 ; owl:someValuesFrom ?x .
+        VALUES (?x ?about) { (cco:ont00000544 "target") (cco:ont00000445 "weapon") (cco:ont00000660 "effect") }
+      } ORDER BY ?messageLabel ?about
+
+
+  - id: CQ-X7
+    question: Which message fields are reference fields, and which doctrinal product does each identify?
+    layer: mapping
+    sparql: |
+      SELECT ?fieldLabel ?productLabel WHERE {
+        ?field rdfs:subClassOf dfo:MessageField , ?r ; rdfs:label ?fieldLabel .
+        ?r owl:onProperty cco:ont00001808 ; owl:someValuesFrom ?product .
+        ?product rdfs:subClassOf dfo:DoctrinalProduct ; rdfs:label ?productLabel .
+      } ORDER BY ?fieldLabel
+
+
+  - id: CQ-X8
+    question: Which prescriptive (tasking) fields does each message type have?
+    layer: mapping
+    sparql: |
+      SELECT ?messageLabel ?fieldLabel WHERE {
+        { ?message rdfs:subClassOf ?h . ?h owl:onProperty dfo:hasField ; owl:someValuesFrom ?field }
+        UNION { ?message rdfs:subClassOf ?s . ?s owl:onProperty dfo:hasSegment ; owl:someValuesFrom ?seg .
+                ?seg rdfs:subClassOf ?h . ?h owl:onProperty dfo:hasField ; owl:someValuesFrom ?field }
+        FILTER NOT EXISTS { ?message rdfs:subClassOf dfo:MessageSegment }
+        ?message rdfs:label ?messageLabel . ?field rdfs:label ?fieldLabel ; rdfs:subClassOf cco:ont00000965 .
+      } ORDER BY ?messageLabel ?fieldLabel
+
+
+  - id: CQ-X9
+    question: Which classes does the domain layer add to CCO, and under which parent?
+    layer: mapping
+    sparql: |
+      SELECT ?classLabel ?parent WHERE {
+        ?class rdfs:label ?classLabel ; rdfs:subClassOf ?parent ; rdfs:comment ?cq .
+        FILTER(CONTAINS(STR(?cq), "CQ-X3") && ?class = dfo:Sortie)
+      } ORDER BY ?classLabel
+
+
+  - id: CQ-X10
+    question: Which named segments do message types have, and which fields does each segment hold?
+    layer: mapping
+    sparql: |
+      SELECT ?messageLabel ?segmentLabel ?fieldLabel WHERE {
+        ?message rdfs:subClassOf ?s ; rdfs:label ?messageLabel .
+        ?s owl:onProperty dfo:hasSegment ; owl:someValuesFrom ?seg .
+        ?seg rdfs:label ?segmentLabel ; rdfs:subClassOf ?h .
+        ?h owl:onProperty dfo:hasField ; owl:someValuesFrom ?field . ?field rdfs:label ?fieldLabel .
+      } ORDER BY ?messageLabel ?segmentLabel ?fieldLabel

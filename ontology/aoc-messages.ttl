@@ -41,7 +41,8 @@ dfo:AirSupportRequestMessageCarrier a owl:Class ;
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.2.8>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.3.3>,
         <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.c.1>,
-        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.e.2.a> ;
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.e.2.a>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#term-air-support-request> ;
     rdfs:comment "CQ: CQ-M1"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty obo:BFO_0000101 ;
@@ -91,7 +92,8 @@ dfo:AllocationRequestMessageCarrier a owl:Class ;
     rdfs:label "allocation request carrier"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.2.7>,
-        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#fig-III-13> ;
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#fig-III-13>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#term-allocation-request> ;
     rdfs:comment "CQ: CQ-M1"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty obo:BFO_0000101 ;
@@ -267,7 +269,8 @@ dfo:SituationReportMessageCarrier a owl:Class ;
 dfo:SortieAllotmentMessageCarrier a owl:Class ;
     rdfs:label "sortie allotment message carrier"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
-        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.4-transcribed> ;
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.4-transcribed>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#term-sortie-allotment-message> ;
     rdfs:comment "CQ: CQ-M1"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty obo:BFO_0000101 ;
@@ -340,11 +343,12 @@ dfo:AirSupportRequestMessage a owl:Class ;
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.2.8>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.3.3>,
         <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.c.1>,
-        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.e.2.a> ;
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.e.2.a>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#term-air-support-request> ;
     rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
     rdfs:subClassOf cco:ont00002010 ;
     skos:altLabel "AIRSUPREQ"@en ;
-    skos:definition "Information content that requests air support (preplanned or immediate) from a ground component through its air-ground system."@en ;
+    skos:definition "Information content that requests preplanned or immediate close air support, air interdiction, air reconnaissance, surveillance, escort, helicopter airlift and other aircraft missions."@en ;
     skos:editorialNote "Standard not stated in the ingested sources."@en ;
     dfo:isInformationArtifactType true .
 
@@ -363,19 +367,113 @@ dfo:AirTaskingOrderMessage a owl:Class ;
             owl:onProperty dfo:conveysProduct ;
             owl:someValuesFrom dfo:RSTAAnnex ],
         [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:AirTaskingOrderMessageATONumber ],
+        [ a owl:Restriction ;
             owl:onProperty dfo:conveysProduct ;
             owl:someValuesFrom dfo:AirTaskingOrder ],
         [ a owl:Restriction ;
             owl:onProperty dfo:conveysProduct ;
             owl:someValuesFrom dfo:RulesOfEngagement ],
         [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:AirTaskingOrderMessageScheduledAndProspectiveAircraft ],
+        [ a owl:Restriction ;
             owl:onProperty dfo:conveysProduct ;
             owl:someValuesFrom dfo:SpecialInstructions ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:AirTaskingOrderMessageATODay ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:AirTaskingOrderMessageTargetOrArea ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:AirTaskingOrderMessageWeaponsLoad ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:AirTaskingOrderMessageTimeOnTarget ],
         cco:ont00002010 ;
     skos:altLabel "ATO"@en ;
     skos:definition "Information content that disseminates the ATO, with its special instructions and annexes, to components, subordinate units and C2 agencies."@en ;
     skos:editorialNote "JP 3-30 calls it 'the ATO message'; SPINS are 'located in the ATO' (I-3.c), and the ROE are restated in section five of the SPINS (AFDP 3-60). USMTF: NIEM's usmtf namespace defines the ATO number field."@en ;
     dfo:isInformationArtifactType true .
+
+dfo:AirTaskingOrderMessageATODay a owl:Class ;
+    rdfs:label "ATO message: ATO day"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch2-airspace-control-mechanisms-p4> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom obo:BFO_0000202 ],
+        dfo:MessageField,
+        cco:ont00000965 ;
+    skos:definition "A message field of the ATO message that prescribes the ATO day."@en ;
+    skos:editorialNote "The period an ATO covers; NIEM has no element for it."@en .
+
+dfo:AirTaskingOrderMessageATONumber a owl:Class ;
+    rdfs:label "ATO message: ATO number"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AirTaskingOrderNumberText> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom dfo:AirTaskingOrder ],
+        dfo:MessageField,
+        cco:ont00000686 ;
+    skos:definition "A message field of the ATO message that designates the ATO number."@en ;
+    skos:editorialNote "NIEM's definition is the number of the ATO that a space mission supports."@en ;
+    skos:relatedMatch <https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/AirTaskingOrderNumberText> .
+
+dfo:AirTaskingOrderMessageScheduledAndProspectiveAircraft a owl:Class ;
+    rdfs:label "ATO message: scheduled and prospective aircraft"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-6.d.1.b> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom cco:ont00001043 ],
+        dfo:MessageField,
+        cco:ont00000853 ;
+    skos:definition "A message field of the ATO message that describes the scheduled and prospective aircraft."@en ;
+    skos:editorialNote "NIEM's element is the aircraft type and model only."@en ;
+    skos:relatedMatch <https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/AircraftCode> .
+
+dfo:AirTaskingOrderMessageTargetOrArea a owl:Class ;
+    rdfs:label "ATO message: target or area"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch4-close-air-support-requests-p1> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom cco:ont00000544 ],
+        dfo:MessageField,
+        cco:ont00000686 ;
+    skos:closeMatch <https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/TargetID> ;
+    skos:definition "A message field of the ATO message that designates the target or area."@en ;
+    skos:editorialNote "NIEM identifies a target; doctrine also allows an area."@en .
+
+dfo:AirTaskingOrderMessageTimeOnTarget a owl:Class ;
+    rdfs:label "ATO message: time on target"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch4-close-air-support-requests-p1> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom dfo:Sortie ],
+        dfo:MessageField,
+        cco:ont00000965 ;
+    skos:closeMatch <https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/TimeOnTargetAlphabeticsCode> ;
+    skos:definition "A message field of the ATO message that prescribes the time on target."@en ;
+    skos:editorialNote "NIEM's element is the non-discrete (coded) time on target."@en .
+
+dfo:AirTaskingOrderMessageWeaponsLoad a owl:Class ;
+    rdfs:label "ATO message: weapons load"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch4-close-air-support-requests-p1> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom cco:ont00000445 ],
+        dfo:MessageField,
+        cco:ont00000965 ;
+    skos:definition "A message field of the ATO message that prescribes the weapons load."@en ;
+    skos:exactMatch <https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/AircraftWeaponLoadText> .
 
 dfo:AirspaceControlOrderMessage a owl:Class ;
     rdfs:label "ACO message"@en ;
@@ -387,6 +485,18 @@ dfo:AirspaceControlOrderMessage a owl:Class ;
             owl:hasValue dfo:USMTF ;
             owl:onProperty dfo:conformsToStandard ],
         [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:AirspaceControlOrderMessageEffectivePeriod ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:AirspaceControlOrderMessageAreaOfValidity ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:AirspaceControlOrderMessageApprovedCoordinationMeasures ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:AirspaceControlOrderMessageACOSerialNumber ],
+        [ a owl:Restriction ;
             owl:onProperty dfo:conveysProduct ;
             owl:someValuesFrom dfo:AirspaceControlOrder ],
         cco:ont00002010 ;
@@ -394,6 +504,55 @@ dfo:AirspaceControlOrderMessage a owl:Class ;
     skos:definition "Information content that disseminates the airspace control order and its changes to airspace users."@en ;
     skos:editorialNote "AFMAN 13-1AOC Vol 3: 'ACO and ACO changes, properly formatted IAW US Message Text Format (USMTF) requirements'."@en ;
     dfo:isInformationArtifactType true .
+
+dfo:AirspaceControlOrderMessageACOSerialNumber a owl:Class ;
+    rdfs:label "ACO message: ACO serial number"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:ACOSerialNumberID> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom dfo:AirspaceControlOrder ],
+        dfo:MessageField,
+        cco:ont00000686 ;
+    skos:definition "A message field of the ACO message that designates the ACO serial number."@en ;
+    skos:exactMatch <https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/ACOSerialNumberID> .
+
+dfo:AirspaceControlOrderMessageApprovedCoordinationMeasures a owl:Class ;
+    rdfs:label "ACO message: approved coordination measures"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch2-airspace-control-mechanisms-p4> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom cco:ont00000472 ],
+        dfo:MessageField,
+        cco:ont00000965 ;
+    skos:definition "A message field of the ACO message that prescribes the approved coordination measures."@en ;
+    skos:editorialNote "NIEM's element is the type of a coordination measure, not the measure itself."@en ;
+    skos:relatedMatch <https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/CoordinationMeasureCode> .
+
+dfo:AirspaceControlOrderMessageAreaOfValidity a owl:Class ;
+    rdfs:label "ACO message: area of validity"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AreaOfValidityName> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom cco:ont00000472 ],
+        dfo:MessageField,
+        cco:ont00000686 ;
+    skos:definition "A message field of the ACO message that designates the area of validity."@en ;
+    skos:exactMatch <https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/AreaOfValidityName> .
+
+dfo:AirspaceControlOrderMessageEffectivePeriod a owl:Class ;
+    rdfs:label "ACO message: effective period"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch2-airspace-control-mechanisms-p4> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom obo:BFO_0000202 ],
+        dfo:MessageField,
+        cco:ont00000965 ;
+    skos:definition "A message field of the ACO message that prescribes the effective period."@en ;
+    skos:editorialNote "NIEM's only effective-period element is for OPTASK CHAT."@en .
 
 dfo:AirspaceCoordinatingMeasureRequest a owl:Class ;
     rdfs:label "airspace coordinating measure request"@en ;
@@ -411,11 +570,12 @@ dfo:AllocationRequestMessage a owl:Class ;
     rdfs:label "allocation request"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.2.7>,
-        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#fig-III-13> ;
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#fig-III-13>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#term-allocation-request> ;
     rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
     rdfs:subClassOf cco:ont00002010 ;
     skos:altLabel "ALLOREQ"@en ;
-    skos:definition "Information content that carries a component's allocation requests into the air tasking cycle."@en ;
+    skos:definition "Information content that gives, daily, an estimate of a component's total air effort, identifies excess and joint force general support sorties, and identifies unfilled air requirements."@en ;
     skos:editorialNote "Standard not stated in the ingested sources."@en ;
     dfo:isInformationArtifactType true .
 
@@ -457,11 +617,42 @@ dfo:InflightReportMessage a owl:Class ;
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.7.6>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.4.3.4> ;
     rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
-    rdfs:subClassOf cco:ont00002010 ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:InflightReportMessageExecutedATO ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:InflightReportMessagePilotBDA ],
+        cco:ont00002010 ;
     skos:altLabel "INFLTREP"@en ;
     skos:definition "Information content that reports threats, observations and results from an aircraft in flight, relayed to AOC teams."@en ;
     skos:editorialNote "Standard not stated in the ingested sources."@en ;
     dfo:isInformationArtifactType true .
+
+dfo:InflightReportMessageExecutedATO a owl:Class ;
+    rdfs:label "in-flight report: executed ATO"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-60-2018#D-2.a.4.b> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom dfo:Sortie ],
+        dfo:MessageField,
+        cco:ont00000853 ;
+    skos:definition "A message field of the in-flight report that describes the executed ATO."@en ;
+    skos:editorialNote "As for the MISREP."@en ;
+    skos:relatedMatch <https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/AirTaskingOrderNumberText> .
+
+dfo:InflightReportMessagePilotBDA a owl:Class ;
+    rdfs:label "in-flight report: pilot BDA"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-60-2018#D-2.a.4.b> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom cco:ont00000660 ],
+        dfo:MessageField,
+        cco:ont00000853 ;
+    skos:closeMatch <https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/BDAResultsText> ;
+    skos:definition "A message field of the in-flight report that describes the pilot BDA."@en .
 
 dfo:IntelligenceReportMessage a owl:Class ;
     rdfs:label "intelligence report"@en ;
@@ -496,13 +687,28 @@ dfo:JointTacticalAirStrikeRequest a owl:Class ;
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
         <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-9.a.4.a.1.a> ;
     rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
-    rdfs:subClassOf cco:ont00002044 ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:JointTacticalAirStrikeRequestDesiredEffects ],
+        cco:ont00002044 ;
     skos:altLabel "DD Form 1972"@en,
         "JTAR"@en ;
     skos:definition "Information content that requests preplanned close air support, submitted through the components' air-ground systems to the JFACC."@en ;
     skos:editorialNote "A DoD form, not a message standard."@en ;
     skos:scopeNote "Medium: DD Form 1972."@en ;
     dfo:isInformationArtifactType true .
+
+dfo:JointTacticalAirStrikeRequestDesiredEffects a owl:Class ;
+    rdfs:label "joint tactical air strike request: desired effects"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch4-close-air-support-requests-p1> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom cco:ont00000660 ],
+        dfo:MessageField,
+        cco:ont00000965 ;
+    skos:definition "A message field of the joint tactical air strike request that prescribes the desired effects."@en ;
+    skos:editorialNote "NIEM has no desired-effect element."@en .
 
 dfo:Link16JSeriesMessage a owl:Class ;
     rdfs:label "Link 16 J-series message"@en ;
@@ -551,6 +757,12 @@ dfo:MissionReportMessage a owl:Class ;
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8.8> ;
     rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:MissionReportMessageExecutedATO ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:MissionReportMessagePilotBDA ],
+        [ a owl:Restriction ;
             owl:onProperty dfo:conveysProduct ;
             owl:someValuesFrom dfo:MissionReport ],
         cco:ont00002010 ;
@@ -558,6 +770,31 @@ dfo:MissionReportMessage a owl:Class ;
     skos:definition "Information content that reports a mission's conduct and results from the tasked unit."@en ;
     skos:editorialNote "Standard not stated in the ingested sources."@en ;
     dfo:isInformationArtifactType true .
+
+dfo:MissionReportMessageExecutedATO a owl:Class ;
+    rdfs:label "mission report message: executed ATO"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-60-2018#D-2.a.4.b> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom dfo:Sortie ],
+        dfo:MessageField,
+        cco:ont00000853 ;
+    skos:definition "A message field of the mission report message that describes the executed ATO."@en ;
+    skos:editorialNote "Only a reference to the ATO maps; the account of execution does not."@en ;
+    skos:relatedMatch <https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/AirTaskingOrderNumberText> .
+
+dfo:MissionReportMessagePilotBDA a owl:Class ;
+    rdfs:label "mission report message: pilot BDA"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-60-2018#D-2.a.4.b> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom cco:ont00000660 ],
+        dfo:MessageField,
+        cco:ont00000853 ;
+    skos:closeMatch <https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/BDAResultsText> ;
+    skos:definition "A message field of the mission report message that describes the pilot BDA."@en .
 
 dfo:OperationalTaskingDataLinkMessage a owl:Class ;
     rdfs:label "operational tasking data link message"@en ;
@@ -572,11 +809,128 @@ dfo:OperationalTaskingDataLinkMessage a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:hasValue dfo:USMTF ;
             owl:onProperty dfo:conformsToStandard ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:hasSegment ;
+            owl:someValuesFrom dfo:OperationalTaskingDataLinkMessageCNRSegment ],
         cco:ont00002010 ;
     skos:altLabel "OPTASKLINK"@en ;
     skos:definition "Information content that publishes the data link architecture and parameters (networks, units, combat net radio segment) for an area of operations."@en ;
     skos:editorialNote "USMTF: NIEM's usmtf namespace names the Operational Tasking (OPTASK) message family."@en ;
     dfo:isInformationArtifactType true .
+
+dfo:OperationalTaskingDataLinkMessageCNRModemIPAddress a owl:Class ;
+    rdfs:label "operational tasking data link message: CNR modem IP address"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom cco:ont00000346 ],
+        dfo:MessageField,
+        cco:ont00000686 ;
+    skos:closeMatch <https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/InternetProtocolAddressIPV4ID> ;
+    skos:definition "A message field of the operational tasking data link message that designates the CNR modem IP address."@en ;
+    skos:editorialNote "NIEM has IPv4 and IPv6 address elements; doctrine does not say which."@en .
+
+dfo:OperationalTaskingDataLinkMessageCNRSegment a owl:Class ;
+    rdfs:label "operational tasking data link message: CNR segment"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16> ;
+    rdfs:comment "CQ: CQ-X10"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:OperationalTaskingDataLinkMessageCallSign ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:OperationalTaskingDataLinkMessageCNRModemIPAddress ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:OperationalTaskingDataLinkMessageVoiceFrequency ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:OperationalTaskingDataLinkMessageCryptoSetting ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:OperationalTaskingDataLinkMessageSecondaryControlFrequency ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:OperationalTaskingDataLinkMessagePrimaryControlFrequency ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:hasField ;
+            owl:someValuesFrom dfo:OperationalTaskingDataLinkMessageUnitReferenceNumber ],
+        dfo:MessageSegment ;
+    skos:definition "A message segment of the operational tasking data link message named CNR segment."@en .
+
+dfo:OperationalTaskingDataLinkMessageCallSign a owl:Class ;
+    rdfs:label "operational tasking data link message: call sign"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom cco:ont00001017 ],
+        dfo:MessageField,
+        cco:ont00000686 ;
+    skos:closeMatch <https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/CallSignID> ;
+    skos:definition "A message field of the operational tasking data link message that designates the call sign."@en ;
+    skos:editorialNote "NIEM has many call-sign elements; this is the general one."@en .
+
+dfo:OperationalTaskingDataLinkMessageCryptoSetting a owl:Class ;
+    rdfs:label "operational tasking data link message: crypto setting"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom cco:ont00000346 ],
+        dfo:MessageField,
+        cco:ont00000965 ;
+    skos:definition "A message field of the operational tasking data link message that prescribes the crypto setting."@en ;
+    skos:editorialNote "NIEM's crypto elements are JTIDS labels and equipment names."@en .
+
+dfo:OperationalTaskingDataLinkMessagePrimaryControlFrequency a owl:Class ;
+    rdfs:label "operational tasking data link message: primary control frequency"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom cco:ont00000150 ],
+        dfo:MessageField,
+        cco:ont00000965 ;
+    skos:closeMatch <https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/PrimaryFrequencyMegahertzMeasure> ;
+    skos:definition "A message field of the operational tasking data link message that prescribes the primary control frequency."@en .
+
+dfo:OperationalTaskingDataLinkMessageSecondaryControlFrequency a owl:Class ;
+    rdfs:label "operational tasking data link message: secondary control frequency"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom cco:ont00000150 ],
+        dfo:MessageField,
+        cco:ont00000965 ;
+    skos:closeMatch <https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/SecondaryFrequencyMegahertzMeasure> ;
+    skos:definition "A message field of the operational tasking data link message that prescribes the secondary control frequency."@en .
+
+dfo:OperationalTaskingDataLinkMessageUnitReferenceNumber a owl:Class ;
+    rdfs:label "operational tasking data link message: unit reference number"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom cco:ont00001180 ],
+        dfo:MessageField,
+        cco:ont00000686 ;
+    skos:definition "A message field of the operational tasking data link message that designates the unit reference number."@en ;
+    skos:exactMatch <https://docs.oasis-open.org/niemopen/ns/model/domains/usmtf/6.0/UnitReferenceNumberID> .
+
+dfo:OperationalTaskingDataLinkMessageVoiceFrequency a owl:Class ;
+    rdfs:label "operational tasking data link message: voice frequency"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16> ;
+    rdfs:comment "CQ: CQ-X1 CQ-X2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001808 ;
+            owl:someValuesFrom cco:ont00000150 ],
+        dfo:MessageField,
+        cco:ont00000965 ;
+    skos:definition "A message field of the operational tasking data link message that prescribes the voice frequency."@en ;
+    skos:editorialNote "NIEM has no voice-specific frequency element."@en .
 
 dfo:OperationalTaskingDataLinkNEWSMessage a owl:Class ;
     rdfs:label "operational tasking data link network enabled weapons message"@en ;
@@ -633,12 +987,13 @@ dfo:SituationReportMessage a owl:Class ;
 dfo:SortieAllotmentMessage a owl:Class ;
     rdfs:label "sortie allotment message"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
-        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.4-transcribed> ;
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.4-transcribed>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#term-sortie-allotment-message> ;
     rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
     rdfs:subClassOf cco:ont00002010 ;
     skos:altLabel "SORTIEALOT"@en ;
-    skos:definition "Information content that allots component sorties to the joint air effort; an input to weaponeering and allocation and ATO production."@en ;
-    skos:editorialNote "AFMAN 13-1AOC Vol 3 Figure 2.1 names it 'SORTIEALOT message'; standard not stated in the ingested sources."@en ;
+    skos:definition "Information content that allots excess sorties, for the joint force commander, to meet subordinate commanders' requirements expressed in their air employment or allocation plans."@en ;
+    skos:editorialNote "Defined in the JP 3-30 glossary; standard not stated in the ingested sources."@en ;
     dfo:isInformationArtifactType true .
 
 dfo:TacticalOperationsDataMessage a owl:Class ;

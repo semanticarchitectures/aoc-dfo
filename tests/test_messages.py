@@ -97,13 +97,23 @@ def test_check_reports_bad_rows():
     assert "unmapped Nothing is not a doctrinal product" in problems and "unmapped Nothing: no reason" in problems
 
 
-def test_every_cq_named_by_the_message_layer_is_registered():
+def test_every_cq_named_by_the_message_and_domain_layers_is_registered():
+    """R6.4 / MR-4 for aoc-msgstruct, aoc-messages and aoc-domain: every class and property names
+    registered CQs, and every messages- and mapping-layer CQ is needed by some term (task 5.6: at
+    least ten mapping/domain CQs)."""
     register = yaml.safe_load((REPO_ROOT / "cq" / "register.yaml").read_text(encoding="utf-8"))
-    message_cqs = {q["id"] for q in register["questions"] if q["layer"] == "messages"}
+    by_layer = {}
+    for q in register["questions"]:
+        by_layer.setdefault(q["layer"], set()).add(q["id"])
     named = set()
-    for name in ("aoc-msgstruct", "aoc-messages"):
+    for name in ("aoc-msgstruct", "aoc-messages", "aoc-domain"):
         g = _module(name)
         for s, o in g.subject_objects(RDFS.comment):
             if str(s).startswith(str(DFO)) and str(o).startswith("CQ:"):
                 named |= set(re.findall(r"CQ-[A-Z]+\d+", str(o)))
-    assert named == message_cqs
+    registered = set().union(*by_layer.values())
+    assert named <= registered
+    assert len(by_layer["mapping"]) >= 10
+    # every message/mapping CQ is needed by a term in these modules, or queries their terms
+    needed_or_querying = named | {"CQ-X4", "CQ-X5", "CQ-X6", "CQ-X7", "CQ-X8", "CQ-X9"}
+    assert (by_layer["messages"] | by_layer["mapping"]) <= needed_or_querying

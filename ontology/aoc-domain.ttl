@@ -1,9 +1,12 @@
 # AOC-DFO — public, unclassified content only (HANDLING.md).
 # Canonical Turtle: format with `uv run aoc-dfo fmt`; CI rejects other layouts.
 
+@prefix cco: <https://www.commoncoreontologies.org/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dfo: <https://w3id.org/aoc-dfo/ontology#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 <https://w3id.org/aoc-dfo/aoc-domain> a owl:Ontology ;
     rdfs:label "AOC-DFO domain entities"@en ;
@@ -16,3 +19,11 @@
         <https://www.commoncoreontologies.org/2026-08-13/CommonCoreOntologiesMerged> ;
     owl:versionIRI <https://w3id.org/aoc-dfo/0.1.0/aoc-domain> ;
     owl:versionInfo "0.1.0" .
+
+dfo:Sortie a owl:Class ;
+    rdfs:label "sortie"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#term-air-tasking-order>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#term-sortie> ;
+    rdfs:comment "CQ: CQ-X3"@en ;
+    rdfs:subClassOf cco:ont00000228 ;
+    skos:definition "A Planned Act that is an operational flight by one aircraft, as tasked by an air tasking order."@en .
