@@ -86,3 +86,21 @@ questions:
         ?role rdfs:subClassOf cco:ont00000187 ; rdfs:label ?label .
         OPTIONAL { ?role skos:editorialNote ?note }
       } ORDER BY ?label
+
+  - id: CQ-D8
+    question: What are the stages of the air tasking cycle, in order, and which processes and C2 nodes work in each?
+    layer: doctrine
+    sparql: |
+      SELECT ?stageLabel ?processLabel ?nodeLabel WHERE {
+        ?stage rdfs:subClassOf dfo:AirTaskingCycleStage , ?p ; rdfs:label ?stageLabel .
+        ?p owl:onProperty obo:BFO_0000117 ; owl:someValuesFrom ?process .
+        ?process rdfs:label ?processLabel .
+        OPTIONAL {
+          ?process rdfs:subClassOf ?a .
+          ?a owl:onProperty cco:ont00001833 ;
+             owl:someValuesFrom/((owl:unionOf/rdf:rest*/rdf:first)?) ?node .
+          ?node rdfs:label ?nodeLabel .
+          FILTER(isIRI(?node))
+        }
+      } ORDER BY ?stageLabel ?processLabel ?nodeLabel
+

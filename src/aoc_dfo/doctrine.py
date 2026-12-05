@@ -1,8 +1,9 @@
-"""Doctrine layer: C2 nodes, positions, reporting lines, authority roles and doctrine processes in and
-around the AOC (tasks 2.1 to 2.3; design §3.1 as amended by Amendments 004 and 005).
+"""Doctrine layer: C2 nodes, positions, reporting lines, authority roles, doctrine processes and the
+air tasking cycle in and around the AOC (tasks 2.1 to 2.4; design §3.1 as amended by Amendments 004
+to 006).
 
-Generated from ``catalog/doctrine/c2nodes.csv``, ``roles.csv``, ``authorities.csv`` and
-``processes.csv`` into ``ontology/aoc-doctrine.ttl``.
+Generated from ``catalog/doctrine/c2nodes.csv``, ``roles.csv``, ``authorities.csv``,
+``processes.csv`` and ``air_tasking_cycle.csv`` into ``ontology/aoc-doctrine.ttl``.
 Doctrinal nodes and positions are classes (Amendment 004 C2): AFMAN 13-1AOC describes every AOC,
 so "Combat Plans Division" is a kind of organization; a particular AOC's division is an instance.
 
@@ -14,6 +15,11 @@ A node's ``subordinate_to`` and a process's ``agent`` are ``;``-separated node i
 one union: the ASOC is subordinate to some AOC or JAOC; conducting air surveillance and control has
 a CRC or a TAOC as agent. Every node is the agent of at least one process (R2.3), directly or through
 a node it is a kind of. Process ``kind`` tokens are keys of ``PROCESS_KIND``.
+
+The six air tasking cycle stages (AFDP 3-60) are ordered by ``bfo:precedes``, stage n to stage n+1,
+and each has the processes that happen in it as occurrent parts. The one duration doctrine states
+for a part of the cycle (force execution, typically 24 hours) is a ``dfo:typicalDuration``
+annotation, not an axiom (Amendment 006).
 """
 
 from __future__ import annotations
@@ -24,7 +30,7 @@ from pathlib import Path
 
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
-from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 
 from . import DFO_NS, REPO_ROOT
 from .provenance import SOURCE_BASE
@@ -41,6 +47,9 @@ PLANNED_ACT = CCO.ont00000228                  # Planned Act
 HAS_AGENT = CCO.ont00001833                    # has agent
 AUTHORITY_ROLE = CCO.ont00000187               # Authority Role
 SUBORDINATE_TO = DFO.subordinateTo
+HAS_OCCURRENT_PART = OBO.BFO_0000117           # has occurrent part
+PRECEDES = OBO.BFO_0000063                     # precedes
+TYPICAL_DURATION = DFO.typicalDuration
 
 CATALOG = REPO_ROOT / "catalog" / "doctrine"
 DESIGN = SOURCE_BASE + "AOC-DFO-DES-1.1#sec-3.1"
@@ -108,8 +117,10 @@ UPPER = [
      ("JP-3-30-2019#II-5.a.1", "JP-3-30-2019#II-5.a.2", "AFDP-3-52#ch3-theater-air-ground-system-tags-p1",
       "AFDP-3-52#ch3-theater-air-ground-system-tags-p2")),
     ("DoctrineProcess", PLANNED_ACT, "doctrine process",
-     "A Planned Act that doctrine assigns to a C2 node as part of its mission; the node is its agent. "
-     "ENSIM name (DoctrineProcess).", "CQ-D5", ("AFMAN-13-1AOCV3#para-2.1", "AFMAN-13-1AOCV3#para-2.3")),
+     "A Planned Act that doctrine prescribes for the command and control of air operations: part of "
+     "a C2 node's mission, with the node as its agent, or a stage or part of the air tasking cycle. "
+     "ENSIM name (DoctrineProcess).", "CQ-D5 CQ-D8",
+     ("AFMAN-13-1AOCV3#para-2.1", "AFMAN-13-1AOCV3#para-2.3", "AFDP-3-60#ch3-targeting-and-the-air-tasking-cycle-p1")),
     ("PlanningProcess", DFO.DoctrineProcess, "planning process",
      "A doctrine process that develops strategy, plans, guidance or schemes of maneuver for future "
      "operations.", "CQ-D5", ("AFMAN-13-1AOCV3#para-2.1", "JP-3-30-2019#III-3.b")),
@@ -137,7 +148,40 @@ UPPER = [
      "A doctrine process that provides personnel, logistics, communications, weather, information "
      "management or other support that other processes depend on.", "CQ-D5",
      ("AFMAN-13-1AOCV3#para-8.1", "AFDP-3-0.1#ch3-affor-and-aoc-staff-p3")),
+    ("AirTaskingCycle", DFO.DoctrineProcess, "air tasking cycle",
+     "A doctrine process, constrained by time, that focuses air efforts on operational requirements "
+     "through six stages, from objectives, effects, and guidance to assessment, and produces one ATO "
+     "for an execution period.", "CQ-D8",
+     ("AFDP-3-60#ch3-targeting-and-the-air-tasking-cycle-p1", "AFDP-3-60#ch3-targeting-and-the-air-tasking-cycle-p2",
+      "JP-3-30-2019#III-6.b", "JP-3-30-2019#III-6.e", "AFMAN-13-1AOCV3#fig-2.1-transcribed")),
+    ("AirTaskingCycleStage", DFO.DoctrineProcess, "air tasking cycle stage",
+     "A doctrine process that is one of the six stages of an air tasking cycle.", "CQ-D8",
+     ("AFDP-3-60#ch3-targeting-and-the-air-tasking-cycle-p2", "JP-3-30-2019#III-6.e")),
+    ("ForceExecution", DFO.DoctrineProcess, "force execution",
+     "A doctrine process in which combat units execute an ATO during its execution period, engaging "
+     "targets and creating effects; the second part of stage 5 of the air tasking cycle.", "CQ-D8",
+     ("AFDP-3-60#ch3-stage-5-execution-planning-and-force-execution-p1", "JP-3-30-2019#III-6.b")),
 ]
+
+# Notes on upper classes: what doctrine says about timing that is not an axiom (Amendment 006 C2).
+UPPER_NOTES = {
+    "AirTaskingCycle": (
+        "JP 3-30 (2019) III-6.c: a 72-hour cycle from objectives, effects, and guidance to the start of "
+        "ATO execution is 'fairly standard'; precise time frames are set in the JFC's OPLAN or the "
+        "JFACC's JAOP. AFMAN 13-1AOC Vol 3 para 2.3.3.10.7 and AFDP 3-60: five ATOs are in planning, "
+        "execution or assessment at any time. AFMAN Figure 2.4 gives a representative timeline from "
+        "H-108 to H-0."),
+    "ForceExecution": "Typically 24 hours (AFDP 3-60); normally 24 hours (JP 3-30 III-6.b).",
+}
+# dfo:typicalDuration values (Amendment 006 C1): class -> (xsd:duration, anchors)
+TYPICAL_DURATIONS = {
+    "ForceExecution": ("PT24H", ("AFDP-3-60#ch3-stage-5-execution-planning-and-force-execution-p1",
+                                 "JP-3-30-2019#III-6.b")),
+}
+TYPICAL_DURATION_DEF = (
+    "The length of time that doctrine says a process of this kind typically or normally takes. A "
+    "doctrinal norm, not a constraint on every instance; actual time frames are set in plans and "
+    "orders.")
 
 # dfo:subordinateTo (Amendment 005 C2): CCO 2.2 relates roles, not organizations, by subordination.
 SUBORDINATE_TO_DEF = (
@@ -173,6 +217,17 @@ class Process:
 
 
 @dataclass(frozen=True)
+class Stage:
+    id: str
+    stage: str
+    label: str
+    parts: str
+    citation: str
+    note: str
+    definition: str
+
+
+@dataclass(frozen=True)
 class Authority:
     id: str
     label: str
@@ -201,6 +256,28 @@ def load_processes(catalog: Path = CATALOG) -> list[Process]:
 def load_authorities(catalog: Path = CATALOG) -> list[Authority]:
     with (catalog / "authorities.csv").open(encoding="utf-8", newline="") as f:
         return [Authority(**r) for r in csv.DictReader(f)]
+
+
+def load_stages(catalog: Path = CATALOG) -> list[Stage]:
+    with (catalog / "air_tasking_cycle.csv").open(encoding="utf-8", newline="") as f:
+        return sorted((Stage(**r) for r in csv.DictReader(f)), key=lambda s: int(s.stage))
+
+
+def check_stages(stages: list[Stage], processes: list[Process]) -> list[str]:
+    """Six stages numbered 1 to 6, each cited and defined, whose parts are known processes."""
+    problems = []
+    if [s.stage for s in stages] != [str(i) for i in range(1, 7)]:
+        problems.append("air tasking cycle: stages must be numbered 1 to 6")
+    known = {p.id for p in processes} | {name for name, *_ in UPPER}
+    for s in stages:
+        for part in ids_of(s.parts) or ["(none)"]:
+            if part not in known:
+                problems.append(f"{s.id}: part {part} is not a process")
+        if not s.definition:
+            problems.append(f"{s.id}: no definition")
+        if not s.citation.split():
+            problems.append(f"{s.id}: no citation")
+    return problems
 
 
 def ids_of(field: str) -> list[str]:
@@ -301,7 +378,8 @@ def _annotate(g: Graph, cls: URIRef, label: str, alt: str, definition: str, cite
 def doctrine_graph(catalog: Path = CATALOG) -> Graph:
     nodes, roles = load(catalog)
     processes, authorities = load_processes(catalog), load_authorities(catalog)
-    problems = check(nodes, roles, processes, authorities)
+    stages = load_stages(catalog)
+    problems = check(nodes, roles, processes, authorities) + check_stages(stages, processes)
     if problems:
         raise ValueError("doctrine catalog:\n  " + "\n  ".join(problems))
     g = Graph()
@@ -310,8 +388,19 @@ def doctrine_graph(catalog: Path = CATALOG) -> Graph:
         g.bind(prefix, ns)
     for name, parent, label, definition, cqs, anchors in UPPER:
         cls = DFO[name]
-        _annotate(g, cls, label, "", definition, [DESIGN] + [SOURCE_BASE + a for a in anchors], cqs)
+        _annotate(g, cls, label, "", definition, [DESIGN] + [SOURCE_BASE + a for a in anchors], cqs,
+                  UPPER_NOTES.get(name, ""))
         g.add((cls, RDFS.subClassOf, parent))
+    g.add((TYPICAL_DURATION, RDF.type, OWL.AnnotationProperty))
+    g.add((TYPICAL_DURATION, RDFS.label, Literal("typical duration", lang="en")))
+    g.add((TYPICAL_DURATION, SKOS.definition, Literal(TYPICAL_DURATION_DEF, lang="en")))
+    g.add((TYPICAL_DURATION, RDFS.comment, Literal("CQ: CQ-D8", lang="en")))
+    g.add((TYPICAL_DURATION, RDFS.range, XSD.duration))
+    for name, (value, anchors) in TYPICAL_DURATIONS.items():
+        g.add((DFO[name], TYPICAL_DURATION, Literal(value, datatype=XSD.duration)))
+        for a in anchors:
+            g.add((TYPICAL_DURATION, DCTERMS.source, URIRef(SOURCE_BASE + a)))
+    g.add((TYPICAL_DURATION, DCTERMS.source, URIRef(DESIGN)))
     g.add((SUBORDINATE_TO, RDF.type, OWL.ObjectProperty))
     g.add((SUBORDINATE_TO, RDFS.label, Literal("subordinate to", lang="en")))
     g.add((SUBORDINATE_TO, SKOS.definition, Literal(SUBORDINATE_TO_DEF, lang="en")))
@@ -363,4 +452,13 @@ def doctrine_graph(catalog: Path = CATALOG) -> Graph:
         for k in ids_of(p.kind):
             g.add((cls, RDFS.subClassOf, PROCESS_KIND[k]))
         _some(g, cls, HAS_AGENT, _union(g, [DFO[a] for a in ids_of(p.agent)]))
+    for i, s in enumerate(stages):
+        cls = DFO[s.id]
+        _annotate(g, cls, s.label, "", s.definition, s.citation.split(), "CQ-D8", s.note)
+        g.add((cls, RDFS.subClassOf, DFO.AirTaskingCycleStage))
+        _some(g, DFO.AirTaskingCycle, HAS_OCCURRENT_PART, cls)
+        for part in ids_of(s.parts):
+            _some(g, cls, HAS_OCCURRENT_PART, DFO[part])
+        if i + 1 < len(stages):
+            _some(g, cls, PRECEDES, DFO[stages[i + 1].id])
     return g
