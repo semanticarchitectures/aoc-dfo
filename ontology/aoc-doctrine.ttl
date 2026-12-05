@@ -9,6 +9,7 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/aoc-dfo/aoc-doctrine> a owl:Ontology ;
     rdfs:label "AOC-DFO doctrine layer"@en ;
@@ -152,6 +153,37 @@ dfo:AirMobilityDivisionChiefRole a owl:Class ;
     skos:altLabel "AMD Chief"@en ;
     skos:definition "A role borne by the person who fills the Air Mobility Division Chief position in an Air Mobility Division."@en .
 
+dfo:AirTaskingCycle a owl:Class ;
+    rdfs:label "air tasking cycle"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-targeting-and-the-air-tasking-cycle-p1>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-targeting-and-the-air-tasking-cycle-p2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-6.b>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-6.e> ;
+    rdfs:comment "CQ: CQ-D8"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:WeaponeeringAndAllocationStage ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:ATOProductionAndDisseminationStage ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:ObjectivesEffectsAndGuidanceStage ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:AssessmentStage ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:ExecutionPlanningAndForceExecutionStage ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:TargetDevelopmentStage ],
+        dfo:DoctrineProcess ;
+    skos:definition "A doctrine process, constrained by time, that focuses air efforts on operational requirements through six stages, from objectives, effects, and guidance to assessment, and produces one ATO for an execution period."@en ;
+    skos:editorialNote "JP 3-30 (2019) III-6.c: a 72-hour cycle from objectives, effects, and guidance to the start of ATO execution is 'fairly standard'; precise time frames are set in the JFC's OPLAN or the JFACC's JAOP. AFMAN 13-1AOC Vol 3 para 2.3.3.10.7 and AFDP 3-60: five ATOs are in planning, execution or assessment at any time. AFMAN Figure 2.4 gives a representative timeline from H-108 to H-0."@en .
+
 dfo:AirspaceControlAuthorityRole a owl:Class ;
     rdfs:label "Airspace Control Authority role"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch1-mission-command-p2>,
@@ -196,16 +228,6 @@ dfo:AssessAirMobilityOperations a owl:Class ;
         dfo:AssessmentProcess,
         dfo:PlanningProcess ;
     skos:definition "A doctrine process in which AMD Strategy assesses air mobility missions, provides inputs to the Operational Assessment Team, and applies Strategy Division guidance to air mobility operations."@en .
-
-dfo:AssessOperationalEffectiveness a owl:Class ;
-    rdfs:label "assess operational effectiveness"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.4> ;
-    rdfs:comment "CQ: CQ-D5"@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001833 ;
-            owl:someValuesFrom dfo:OperationalAssessmentTeam ],
-        dfo:AssessmentProcess ;
-    skos:definition "A doctrine process in which the Operational Assessment Team assesses the progress of operations against objectives and recommends adjustments to plans and guidance."@en .
 
 dfo:C2DutyOfficerRole a owl:Class ;
     rdfs:label "C2 Duty Officer role"@en ;
@@ -363,17 +385,6 @@ dfo:ConductJointIntelligencePreparation a owl:Class ;
         dfo:IntelligenceProcess ;
     skos:definition "A doctrine process in which the Analysis, Correlation, and Fusion Team and its Analysis Cell analyze the operational environment and develop assessments of adversary capabilities and intentions."@en .
 
-dfo:ConductTacticalAssessment a owl:Class ;
-    rdfs:label "conduct tactical assessment"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.3>,
-        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.3.6> ;
-    rdfs:comment "CQ: CQ-D5"@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001833 ;
-            owl:someValuesFrom dfo:TacticalAssessmentCell ],
-        dfo:AssessmentProcess ;
-    skos:definition "A doctrine process in which the Tactical Assessment Cell assesses the results of the AOC's tasking orders, including battle damage assessment."@en .
-
 dfo:ConfigurationManagerRole a owl:Class ;
     rdfs:label "Configuration Manager role"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.10.2> ;
@@ -467,17 +478,6 @@ dfo:CoordinateAirTaskingOrders a owl:Class ;
         dfo:CoordinationProcess ;
     skos:definition "A doctrine process in which an ATO coordination team carries the air component commander's intent for one ATO through the air tasking cycle, from strategy to assessment."@en .
 
-dfo:CoordinateDynamicTargeting a owl:Class ;
-    rdfs:label "coordinate dynamic targeting"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.5> ;
-    rdfs:comment "CQ: CQ-D5"@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001833 ;
-            owl:someValuesFrom dfo:DynamicTargetingCell ],
-        dfo:CoordinationProcess,
-        dfo:ExecutionMonitoringProcess ;
-    skos:definition "A doctrine process in which the Dynamic Targeting Cell integrates inputs, develops strike packages, and gains approval to engage targets of opportunity, including time-sensitive targets."@en .
-
 dfo:CoordinateLandBasedAirAndMissileDefense a owl:Class ;
     rdfs:label "coordinate land-based air and missile defense"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.3>,
@@ -555,27 +555,6 @@ dfo:DCGSUnit a owl:Class ;
     skos:definition "A PED unit that operates the Air Force Distributed Common Ground System, into whose architecture the AOC has round-the-clock access."@en ;
     skos:editorialNote "The node is the unit that operates the Distributed Common Ground System; the weapon system itself belongs to the systems layer."@en .
 
-dfo:DevelopAirComponentStrategy a owl:Class ;
-    rdfs:label "develop air component strategy"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p7>,
-        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.4> ;
-    rdfs:comment "CQ: CQ-D5"@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001833 ;
-            owl:someValuesFrom dfo:StrategyDivision ],
-        dfo:PlanningProcess ;
-    skos:definition "A doctrine process in which the Strategy Division develops, refines, and disseminates the JFACC's strategy guidance and recommends draft air apportionment."@en .
-
-dfo:DevelopAirOperationsDirective a owl:Class ;
-    rdfs:label "develop the air operations directive"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.3> ;
-    rdfs:comment "CQ: CQ-D5"@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001833 ;
-            owl:someValuesFrom dfo:StrategyGuidanceTeam ],
-        dfo:PlanningProcess ;
-    skos:definition "A doctrine process in which the Strategy Guidance Team develops, coordinates, and disseminates the AOD, the JFACC's guidance for the ATO, 48 to 72 hours out."@en .
-
 dfo:DevelopC2Plans a owl:Class ;
     rdfs:label "develop C2 plans"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.4> ;
@@ -587,27 +566,6 @@ dfo:DevelopC2Plans a owl:Class ;
         dfo:TaskingProcess ;
     skos:definition "A doctrine process in which the C2 Planning Team develops the airspace control plan, produces the ACO, and plans C2 architecture, communications, air support and SPINS in support of the JFACC's roles as ACA, AADC and space coordinating authority."@en .
 
-dfo:DevelopCollectionPlan a owl:Class ;
-    rdfs:label "develop the component collection plan"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.4> ;
-    rdfs:comment "CQ: CQ-D5"@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001833 ;
-            owl:someValuesFrom dfo:ISROperationsTeam ],
-        dfo:IntelligenceProcess,
-        dfo:PlanningProcess ;
-    skos:definition "A doctrine process in which the ISR Operations Team uses collection requirements to produce the JFACC's component-prioritized collection list."@en .
-
-dfo:DevelopDraftJIPTL a owl:Class ;
-    rdfs:label "develop the draft JIPTL"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.2> ;
-    rdfs:comment "CQ: CQ-D5"@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001833 ;
-            owl:someValuesFrom dfo:TargetingEffectsTeam ],
-        dfo:PlanningProcess ;
-    skos:definition "A doctrine process in which the Targeting Effects Team prioritizes and integrates component target nominations for an execution period into a draft JIPTL."@en .
-
 dfo:DevelopJointAirOperationsPlan a owl:Class ;
     rdfs:label "develop the joint air operations plan"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.2> ;
@@ -617,16 +575,6 @@ dfo:DevelopJointAirOperationsPlan a owl:Class ;
             owl:someValuesFrom dfo:StrategyPlansTeam ],
         dfo:PlanningProcess ;
     skos:definition "A doctrine process in which the Strategy Plans Team develops and maintains, beyond 72 hours out, the operational-level air strategy and plan with its branch and sequel plans."@en .
-
-dfo:DevelopMasterAirAttackPlan a owl:Class ;
-    rdfs:label "develop the master air attack plan"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.3> ;
-    rdfs:comment "CQ: CQ-D5"@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001833 ;
-            owl:someValuesFrom dfo:MasterAirAttackPlanTeam ],
-        dfo:PlanningProcess ;
-    skos:definition "A doctrine process in which the MAAP Team develops the daily MAAP, matching assets to targets from the JIPTL and JIPCL, as the basis of the ATO."@en .
 
 dfo:DevelopNearTermExecutionPlans a owl:Class ;
     rdfs:label "develop near-term execution plans"@en ;
@@ -924,17 +872,6 @@ dfo:MonitorAndAdjustOffensiveOperations a owl:Class ;
         dfo:ExecutionMonitoringProcess ;
     skos:definition "A doctrine process in which the Offensive Operations Team monitors and adjusts force application and support missions during ATO execution and directs engagement of dynamic and time-sensitive targets."@en .
 
-dfo:MonitorAndExecuteCurrentOperations a owl:Class ;
-    rdfs:label "monitor and execute current operations"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p5>,
-        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.6> ;
-    rdfs:comment "CQ: CQ-D5"@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001833 ;
-            owl:someValuesFrom dfo:CombatOperationsDivision ],
-        dfo:ExecutionMonitoringProcess ;
-    skos:definition "A doctrine process in which the Combat Operations Division monitors and executes the current ATO and ACO, changing them as the execution period requires."@en .
-
 dfo:OffensiveDutyOfficerRole a owl:Class ;
     rdfs:label "Offensive Duty Officer role"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.3> ;
@@ -1122,16 +1059,6 @@ dfo:ProcessExploitAndDisseminateISRData a owl:Class ;
         dfo:IntelligenceProcess ;
     skos:definition "A doctrine process in which a PED unit processes, exploits, and disseminates data from ISR missions for the air component."@en ;
     skos:editorialNote "DCGS units, a kind of PED unit, are agents of this process too."@en .
-
-dfo:ProduceAirTaskingOrder a owl:Class ;
-    rdfs:label "produce the air tasking order"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.5> ;
-    rdfs:comment "CQ: CQ-D5"@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001833 ;
-            owl:someValuesFrom dfo:ATOProductionTeam ],
-        dfo:TaskingProcess ;
-    skos:definition "A doctrine process in which the ATO Production Team constructs, publishes, and disseminates the daily ATO and SPINS in accordance with the approved MAAP."@en .
 
 dfo:ProvideAirborneBattleManagement a owl:Class ;
     rdfs:label "provide airborne battle management"@en ;
@@ -1388,6 +1315,15 @@ dfo:WeatherSpecialtyTeamChiefRole a owl:Class ;
     skos:altLabel "WST Chief"@en ;
     skos:definition "A role borne by the person who fills the Weather Specialty Team Chief position in a Weather Specialty Team."@en .
 
+dfo:typicalDuration a owl:AnnotationProperty ;
+    rdfs:label "typical duration"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-5-execution-planning-and-force-execution-p1>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-6.b> ;
+    rdfs:comment "CQ: CQ-D8"@en ;
+    rdfs:range xsd:duration ;
+    skos:definition "The length of time that doctrine says a process of this kind typically or normally takes. A doctrinal norm, not a constraint on every instance; actual time frames are set in plans and orders."@en .
+
 dfo:AAMDCLiaisonTeam a owl:Class ;
     rdfs:label "Army Air and Missile Defense Command Liaison Team"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.3>,
@@ -1580,6 +1516,16 @@ dfo:AnalysisCell a owl:Class ;
         dfo:AOCCell ;
     skos:definition "An AOC cell that is part of an Analysis, Correlation, and Fusion Team."@en .
 
+dfo:AssessOperationalEffectiveness a owl:Class ;
+    rdfs:label "assess operational effectiveness"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.4> ;
+    rdfs:comment "CQ: CQ-D5"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:OperationalAssessmentTeam ],
+        dfo:AssessmentProcess ;
+    skos:definition "A doctrine process in which the Operational Assessment Team assesses the progress of operations against objectives and recommends adjustments to plans and guidance."@en .
+
 dfo:BattleControlCenter a owl:Class ;
     rdfs:label "Battle Control Center"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-ground-elements-p16>,
@@ -1636,6 +1582,17 @@ dfo:CombinedAirOperationsCenter a owl:Class ;
     skos:definition "A C2 node that is an air operations center commanding the air forces of a coalition or alliance."@en ;
     skos:editorialNote "AFMAN 13-1AOC Vol 3 calls CAOC a designation of an AOC that commands coalition forces and uses 'AOC' for all three; a coalition partner's CAOC is also an external node. Not a subclass of AirOperationsCenter, for the reason given on JointAirOperationsCenter."@en .
 
+dfo:ConductTacticalAssessment a owl:Class ;
+    rdfs:label "conduct tactical assessment"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.3.6> ;
+    rdfs:comment "CQ: CQ-D5"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:TacticalAssessmentCell ],
+        dfo:AssessmentProcess ;
+    skos:definition "A doctrine process in which the Tactical Assessment Cell assesses the results of the AOC's tasking orders, including battle damage assessment."@en .
+
 dfo:ControlAndReportingCenter a owl:Class ;
     rdfs:label "Control and Reporting Center"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-theater-air-control-system-ground-elements-p13>,
@@ -1654,6 +1611,17 @@ dfo:ControlAndReportingCenter a owl:Class ;
     skos:definition "A TACS element that is the ground-based airspace control and surveillance radar facility directly subordinate to the AOC; it provides airspace management and control, battle management, and surveillance in an assigned sector."@en ;
     skos:editorialNote "Not the AOC's Combat Reports Cell, which AFMAN 13-1AOC Vol 3 also abbreviates CRC."@en .
 
+dfo:CoordinateDynamicTargeting a owl:Class ;
+    rdfs:label "coordinate dynamic targeting"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.5> ;
+    rdfs:comment "CQ: CQ-D5"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:DynamicTargetingCell ],
+        dfo:CoordinationProcess,
+        dfo:ExecutionMonitoringProcess ;
+    skos:definition "A doctrine process in which the Dynamic Targeting Cell integrates inputs, develops strike packages, and gains approval to engage targets of opportunity, including time-sensitive targets."@en .
+
 dfo:CyberspaceOperationsIntegratedPlanningElement a owl:Class ;
     rdfs:label "Cyberspace Operations-Integrated Planning Element"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-9>,
@@ -1663,6 +1631,58 @@ dfo:CyberspaceOperationsIntegratedPlanningElement a owl:Class ;
     skos:altLabel "CO-IPE"@en ;
     skos:definition "A liaison element from US Cyber Command that integrates with a combatant commander's cyberspace operations support staff to provide cyberspace operations planners, expertise, and reachback to US Cyber Command."@en ;
     skos:editorialNote "JP 3-30 lists it among the JAOC's liaisons (Appendix F), but it sits with the combatant command's staff, not in the JAOC."@en .
+
+dfo:DevelopAirComponentStrategy a owl:Class ;
+    rdfs:label "develop air component strategy"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p7>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.4> ;
+    rdfs:comment "CQ: CQ-D5"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:StrategyDivision ],
+        dfo:PlanningProcess ;
+    skos:definition "A doctrine process in which the Strategy Division develops, refines, and disseminates the JFACC's strategy guidance and recommends draft air apportionment."@en .
+
+dfo:DevelopAirOperationsDirective a owl:Class ;
+    rdfs:label "develop the air operations directive"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.3> ;
+    rdfs:comment "CQ: CQ-D5"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:StrategyGuidanceTeam ],
+        dfo:PlanningProcess ;
+    skos:definition "A doctrine process in which the Strategy Guidance Team develops, coordinates, and disseminates the AOD, the JFACC's guidance for the ATO, 48 to 72 hours out."@en .
+
+dfo:DevelopCollectionPlan a owl:Class ;
+    rdfs:label "develop the component collection plan"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.4> ;
+    rdfs:comment "CQ: CQ-D5"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:ISROperationsTeam ],
+        dfo:IntelligenceProcess,
+        dfo:PlanningProcess ;
+    skos:definition "A doctrine process in which the ISR Operations Team uses collection requirements to produce the JFACC's component-prioritized collection list."@en .
+
+dfo:DevelopDraftJIPTL a owl:Class ;
+    rdfs:label "develop the draft JIPTL"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.2> ;
+    rdfs:comment "CQ: CQ-D5"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:TargetingEffectsTeam ],
+        dfo:PlanningProcess ;
+    skos:definition "A doctrine process in which the Targeting Effects Team prioritizes and integrates component target nominations for an execution period into a draft JIPTL."@en .
+
+dfo:DevelopMasterAirAttackPlan a owl:Class ;
+    rdfs:label "develop the master air attack plan"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.3> ;
+    rdfs:comment "CQ: CQ-D5"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:MasterAirAttackPlanTeam ],
+        dfo:PlanningProcess ;
+    skos:definition "A doctrine process in which the MAAP Team develops the daily MAAP, matching assets to targets from the JIPTL and JIPCL, as the basis of the ATO."@en .
 
 dfo:DirectAirSupportCenter a owl:Class ;
     rdfs:label "Direct Air Support Center"@en ;
@@ -1689,6 +1709,17 @@ dfo:DynamicTargetingCell a owl:Class ;
         dfo:AOCCell ;
     skos:altLabel "DT Cell"@en ;
     skos:definition "An AOC cell that is part of an Offensive Operations Team."@en .
+
+dfo:ForceExecution a owl:Class ;
+    rdfs:label "force execution"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-5-execution-planning-and-force-execution-p1>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-6.b> ;
+    rdfs:comment "CQ: CQ-D8"@en ;
+    rdfs:subClassOf dfo:DoctrineProcess ;
+    skos:definition "A doctrine process in which combat units execute an ATO during its execution period, engaging targets and creating effects; the second part of stage 5 of the air tasking cycle."@en ;
+    skos:editorialNote "Typically 24 hours (AFDP 3-60); normally 24 hours (JP 3-30 III-6.b)."@en ;
+    dfo:typicalDuration "P1D"^^xsd:duration .
 
 dfo:ImagerySupportElement a owl:Class ;
     rdfs:label "Imagery Support Element"@en ;
@@ -1785,6 +1816,17 @@ dfo:MaritimeOperationsCenter a owl:Class ;
     skos:altLabel "MOC"@en ;
     skos:definition "A component air C2 node that is the Navy commander's (numbered fleet commander, NCC or JFMCC) functionally organized staff and C2 center, where operational-level maritime air planning occurs in collaboration with the JAOC."@en .
 
+dfo:MonitorAndExecuteCurrentOperations a owl:Class ;
+    rdfs:label "monitor and execute current operations"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.6> ;
+    rdfs:comment "CQ: CQ-D5"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:CombatOperationsDivision ],
+        dfo:ExecutionMonitoringProcess ;
+    skos:definition "A doctrine process in which the Combat Operations Division monitors and executes the current ATO and ACO, changing them as the execution period requires."@en .
+
 dfo:NationalTacticalIntegrationElement a owl:Class ;
     rdfs:label "National Tactical Integration Element"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
@@ -1828,6 +1870,27 @@ dfo:NonKineticTeam a owl:Class ;
     skos:definition "An AOC team that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
     skos:editorialNote "Specialty/support function (8.1)."@en .
 
+dfo:ObjectivesEffectsAndGuidanceStage a owl:Class ;
+    rdfs:label "stage 1: objectives, effects, and guidance"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-1-objectives-effects-and-guidance-p1>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-1-objectives-effects-and-guidance-p4>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-1-objectives-effects-and-guidance-p5>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-1-objectives-effects-and-guidance-p6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#exsum-xviii> ;
+    rdfs:comment "CQ: CQ-D8"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:DevelopAirOperationsDirective ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:DevelopAirComponentStrategy ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000063 ;
+            owl:someValuesFrom dfo:TargetDevelopmentStage ],
+        dfo:AirTaskingCycleStage ;
+    skos:definition "An air tasking cycle stage in which the air component receives the JFC's guidance, intent and apportionment decision through the JTCB, recommends air apportionment, and drafts the AOD for the air component commander's approval."@en .
+
 dfo:PEDManagementCell a owl:Class ;
     rdfs:label "Processing, Exploitation, and Dissemination Management Cell"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
@@ -1848,6 +1911,16 @@ dfo:PersonnelRecoveryCoordinationCell a owl:Class ;
     skos:altLabel "PRCC"@en ;
     skos:definition "An AOC cell that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
     skos:editorialNote "Specialty/support function (8.1)."@en .
+
+dfo:ProduceAirTaskingOrder a owl:Class ;
+    rdfs:label "produce the air tasking order"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.5> ;
+    rdfs:comment "CQ: CQ-D5"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:ATOProductionTeam ],
+        dfo:TaskingProcess ;
+    skos:definition "A doctrine process in which the ATO Production Team constructs, publishes, and disseminates the daily ATO and SPINS in accordance with the approved MAAP."@en .
 
 dfo:RegionalAirMovementControlCenter a owl:Class ;
     rdfs:label "Regional Air Movement Control Center"@en ;
@@ -1947,6 +2020,22 @@ dfo:WingOperationsCenter a owl:Class ;
     skos:definition "A C2 node that is an installation's consolidated C2 center for all wing-assigned units, which receives, schedules, plans, and directs execution of the ATO and interfaces with the AOC and AFFOR staff."@en ;
     skos:editorialNote "AFDP 3-0.1 (Jan 2025) expects the WOC to evolve into a TACS element for ground-based air defense; AFDP 3-52 (Sep 2025) describes it as an installation C2 center that can connect with TACS elements. Not a TACSElement for now."@en .
 
+dfo:ATOProductionAndDisseminationStage a owl:Class ;
+    rdfs:label "stage 4: ATO production and dissemination"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-4-ato-production-and-dissemination-p1>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-4-ato-production-and-dissemination-p2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#exsum-xviii> ;
+    rdfs:comment "CQ: CQ-D8"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:ProduceAirTaskingOrder ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000063 ;
+            owl:someValuesFrom dfo:ExecutionPlanningAndForceExecutionStage ],
+        dfo:AirTaskingCycleStage ;
+    skos:definition "An air tasking cycle stage in which the ATO production team finalizes the ATO, ACO and SPINS from the AOD, the MAAP and component requirements and disseminates them to combat units."@en .
+
 dfo:ATOProductionTeam a owl:Class ;
     rdfs:label "ATO Production Team"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-4.1-transcribed>,
@@ -2023,6 +2112,26 @@ dfo:AirliftControlTeam a owl:Class ;
     skos:altLabel "ALCT"@en ;
     skos:definition "An AOC team that is part of an Air Mobility Division."@en .
 
+dfo:AssessmentStage a owl:Class ;
+    rdfs:label "stage 6: assessment"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p1>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p12>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p13>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p5>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#exsum-xviii> ;
+    rdfs:comment "CQ: CQ-D8"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:ConductTacticalAssessment ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:AssessOperationalEffectiveness ],
+        dfo:AirTaskingCycleStage ;
+    skos:definition "An air tasking cycle stage in which the effectiveness of operations and progress toward objectives are assessed, including battle damage assessment, and recommendations for future action are made."@en ;
+    skos:editorialNote "Assessment is interwoven through the planning and execution stages (AFDP 3-60); AFMAN 13-1AOC Vol 3 Figure 2.1 draws it feeding back into stage 1 of later cycles. That loop is not an axiom."@en .
+
 dfo:C2PlanningTeam a owl:Class ;
     rdfs:label "C2 Planning Team"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-4.1-transcribed>,
@@ -2057,6 +2166,29 @@ dfo:CTPManagementCell a owl:Class ;
     skos:altLabel "CTP Management Cell"@en ;
     skos:definition "An AOC cell that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
     skos:editorialNote "Specialty/support function (8.1)."@en .
+
+dfo:ExecutionPlanningAndForceExecutionStage a owl:Class ;
+    rdfs:label "stage 5: execution planning and force execution"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-5-execution-planning-and-force-execution-p1>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-5-execution-planning-and-force-execution-p2>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-5-execution-planning-and-force-execution-p4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#exsum-xviii> ;
+    rdfs:comment "CQ: CQ-D8"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:MonitorAndExecuteCurrentOperations ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000063 ;
+            owl:someValuesFrom dfo:AssessmentStage ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:ForceExecution ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:CoordinateDynamicTargeting ],
+        dfo:AirTaskingCycleStage ;
+    skos:definition "An air tasking cycle stage in which combat units plan their missions in detail after receiving the ATO and then execute it, while the Combat Operations Division supervises execution and controls changes to the ATO."@en .
 
 dfo:ISRNode a owl:Class ;
     rdfs:label "ISR node"@en ;
@@ -2180,6 +2312,28 @@ dfo:StrategyPlansTeam a owl:Class ;
     skos:altLabel "SPT"@en ;
     skos:definition "An AOC team that is part of a Strategy Division."@en .
 
+dfo:TargetDevelopmentStage a owl:Class ;
+    rdfs:label "stage 2: target development"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p1>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p2>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p4>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p6>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p7>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#exsum-xviii> ;
+    rdfs:comment "CQ: CQ-D8"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000063 ;
+            owl:someValuesFrom dfo:WeaponeeringAndAllocationStage ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:DevelopCollectionPlan ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:DevelopDraftJIPTL ],
+        dfo:AirTaskingCycleStage ;
+    skos:definition "An air tasking cycle stage in which the air component, guided by the AOD, nominates targets from the joint and restricted target lists for the JIPTL and builds its prioritized collection list for the JIPCL."@en .
+
 dfo:TargetingEffectsTeam a owl:Class ;
     rdfs:label "Targeting Effects Team"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-4.1-transcribed>,
@@ -2191,6 +2345,25 @@ dfo:TargetingEffectsTeam a owl:Class ;
         dfo:AOCTeam ;
     skos:altLabel "TET"@en ;
     skos:definition "An AOC team that is part of a Combat Plans Division."@en .
+
+dfo:WeaponeeringAndAllocationStage a owl:Class ;
+    rdfs:label "stage 3: weaponeering and allocation"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-3-weaponeering-and-allocation-p1>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-3-weaponeering-and-allocation-p10>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-3-weaponeering-and-allocation-p2>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-3-weaponeering-and-allocation-p4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#exsum-xviii> ;
+    rdfs:comment "CQ: CQ-D8"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:DevelopMasterAirAttackPlan ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000063 ;
+            owl:someValuesFrom dfo:ATOProductionAndDisseminationStage ],
+        dfo:AirTaskingCycleStage ;
+    skos:definition "An air tasking cycle stage in which targeteers determine the means to create the desired effect on each approved target and the MAAP team allocates friendly resources against them in the MAAP."@en ;
+    skos:editorialNote "Weaponeering and allocation coordination starts before the JIPTL is approved and continues into stage 5 (AFDP 3-60)."@en .
 
 dfo:WeatherSpecialtyTeam a owl:Class ;
     rdfs:label "Weather Specialty Team"@en ;
@@ -2347,6 +2520,15 @@ dfo:subordinateTo a owl:ObjectProperty ;
     rdfs:range dfo:C2Node ;
     skos:definition "x subordinate to y: x is a C2 node that doctrine places under the direction of the C2 node y. Shorthand for the CCO pattern in which a role borne by x is subordinate role to a role borne by y."@en .
 
+dfo:AirTaskingCycleStage a owl:Class ;
+    rdfs:label "air tasking cycle stage"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-targeting-and-the-air-tasking-cycle-p2>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-6.e> ;
+    rdfs:comment "CQ: CQ-D8"@en ;
+    rdfs:subClassOf dfo:DoctrineProcess ;
+    skos:definition "A doctrine process that is one of the six stages of an air tasking cycle."@en .
+
 dfo:AssessmentProcess a owl:Class ;
     rdfs:label "assessment process"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.1>,
@@ -2445,15 +2627,6 @@ dfo:TaskingProcess a owl:Class ;
     rdfs:subClassOf dfo:DoctrineProcess ;
     skos:definition "A doctrine process that produces or disseminates orders assigning missions, assets or airspace to forces. ENSIM function Tasking."@en .
 
-dfo:DoctrineProcess a owl:Class ;
-    rdfs:label "doctrine process"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.1>,
-        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3>,
-        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1> ;
-    rdfs:comment "CQ: CQ-D5"@en ;
-    rdfs:subClassOf cco:ont00000228 ;
-    skos:definition "A Planned Act that doctrine assigns to a C2 node as part of its mission; the node is its agent. ENSIM name (DoctrineProcess)."@en .
-
 dfo:LiaisonElement a owl:Class ;
     rdfs:label "liaison element"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p12>,
@@ -2496,6 +2669,16 @@ dfo:AirComponentStaffElement a owl:Class ;
     rdfs:comment "CQ: CQ-D4"@en ;
     rdfs:subClassOf dfo:C2Node ;
     skos:definition "A C2 node that serves an air component commander (COMAFFOR or JFACC) as staff outside the AOC's divisions and teams."@en .
+
+dfo:DoctrineProcess a owl:Class ;
+    rdfs:label "doctrine process"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-targeting-and-the-air-tasking-cycle-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1> ;
+    rdfs:comment "CQ: CQ-D5 CQ-D8"@en ;
+    rdfs:subClassOf cco:ont00000228 ;
+    skos:definition "A Planned Act that doctrine prescribes for the command and control of air operations: part of a C2 node's mission, with the node as its agent, or a stage or part of the air tasking cycle. ENSIM name (DoctrineProcess)."@en .
 
 dfo:AFFORStaff a owl:Class ;
     rdfs:label "AFFOR Staff"@en ;

@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 
-from rdflib import Graph
+from rdflib import BNode, Graph
 
 HEADER = (
     "# AOC-DFO — public, unclassified content only (HANDLING.md).\n"
@@ -12,8 +13,44 @@ HEADER = (
 )
 
 
+def _relabel_bnodes(graph: Graph) -> Graph:
+    """Give every blank node a label derived from its content and from what refers to it, so the
+    serializer's order (it sorts blank nodes by label) is the same on every run and after a re-parse.
+
+    A blank node's content signature is its outgoing triples, with blank objects replaced by their
+    own signatures (restrictions, unions and RDF lists nest without cycles). Two blank nodes with the
+    same content but different referrers (the same restriction on two classes) stay distinct.
+    """
+    bnodes = {n for t in graph for n in (t[0], t[2]) if isinstance(n, BNode)}
+    if not bnodes:
+        return graph
+    content: dict[BNode, str] = {}
+
+    def sig(b: BNode, path: frozenset = frozenset()) -> str:
+        if b in content:
+            return content[b]
+        if b in path:                        # a cycle: not produced here, but do not recurse forever
+            return "cycle"
+        parts = sorted(f"{p.n3()} {sig(o, path | {b}) if isinstance(o, BNode) else o.n3()}"
+                       for p, o in graph.predicate_objects(b))
+        content[b] = hashlib.sha1("\n".join(parts).encode()).hexdigest()
+        return content[b]
+
+    label = {}
+    for b in bnodes:
+        refs = sorted(f"{content.get(s) or sig(s) if isinstance(s, BNode) else s.n3()} {p.n3()}"
+                      for s, p in graph.subject_predicates(b))
+        label[b] = BNode("b" + hashlib.sha1((sig(b) + "|" + "|".join(refs)).encode()).hexdigest()[:16])
+    out = Graph()
+    for prefix, ns in graph.namespaces():
+        out.bind(prefix, ns, override=True)
+    for s, p, o in graph:
+        out.add((label.get(s, s), p, label.get(o, o)))
+    return out
+
+
 def canonical_turtle(graph: Graph) -> str:
-    body = graph.serialize(format="turtle")
+    body = _relabel_bnodes(graph).serialize(format="turtle")
     return HEADER + "\n" + body.strip() + "\n"
 
 

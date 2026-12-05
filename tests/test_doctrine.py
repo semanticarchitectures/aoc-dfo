@@ -1,8 +1,8 @@
-"""Tasks 2.1 to 2.3: C2 nodes, positions, reporting lines, authority roles and doctrine processes in
-and around the AOC (Amendments 004 and 005), and the CQ suite (R10.3, R10.4)."""
+"""Tasks 2.1 to 2.4: C2 nodes, positions, reporting lines, authority roles, doctrine processes and the
+air tasking cycle (Amendments 004 to 006), and the CQ suite (R10.3, R10.4)."""
 
 from rdflib import BNode, Graph, Literal
-from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 
 from aoc_dfo import ONTOLOGY_DIR
 from aoc_dfo.canonical import canonical_turtle
@@ -11,11 +11,16 @@ from aoc_dfo.doctrine import (
     AUTHORITY_ROLE,
     DFO,
     HAS_AGENT,
+    HAS_OCCURRENT_PART,
     HAS_ORG_CONTEXT,
     PART_OF,
+    PRECEDES,
+    TYPICAL_DURATION,
     Process,
     Row,
+    Stage,
     check,
+    check_stages,
     doctrine_graph,
     load,
     load_authorities,
@@ -45,8 +50,9 @@ def test_committed_module_is_generated_from_the_catalog():
 def test_every_class_is_labelled_defined_cited_and_cq_gated():
     g = _module()
     classes = [c for c in g.subjects(RDF.type, OWL.Class) if str(c).startswith(str(DFO))]
-    # upper + task 2.1 (nodes, positions) + task 2.2 (nodes, positions) + task 2.3 (processes, authorities)
-    assert len(classes) == (11 + 9) + (44 + 33) + (41 + 8) + (76 + 6)
+    # upper + task 2.1 (nodes, positions) + task 2.2 (nodes, positions) + task 2.3 (processes,
+    # authorities) + task 2.4 (stages)
+    assert len(classes) == (11 + 9 + 3) + (44 + 33) + (41 + 8) + (76 + 6) + 6
     for c in classes:
         assert g.value(c, RDFS.label) and g.value(c, SKOS.definition), c
         assert any(str(o).startswith("https://w3id.org/aoc-dfo/source/") and "#" in str(o)
@@ -125,6 +131,33 @@ def test_processes_reporting_lines_and_authorities():
     assert authorities == {DFO.JointForceCommanderRole, DFO.JFACCRole, DFO.COMAFFORRole,
                            DFO.AirspaceControlAuthorityRole, DFO.AreaAirDefenseCommanderRole,
                            DFO.SpaceCoordinatingAuthorityRole}
+
+
+STAGES = [DFO.ObjectivesEffectsAndGuidanceStage, DFO.TargetDevelopmentStage,
+          DFO.WeaponeeringAndAllocationStage, DFO.ATOProductionAndDisseminationStage,
+          DFO.ExecutionPlanningAndForceExecutionStage, DFO.AssessmentStage]
+
+
+def test_air_tasking_cycle():
+    g = _module()
+    assert _somes(g, DFO.AirTaskingCycle, HAS_OCCURRENT_PART) == set(STAGES)
+    for earlier, later in zip(STAGES, STAGES[1:]):
+        assert _somes(g, earlier, PRECEDES) == {later}
+    assert _somes(g, DFO.AssessmentStage, PRECEDES) == set()  # the loop back to stage 1 is a note
+    assert _somes(g, DFO.WeaponeeringAndAllocationStage, HAS_OCCURRENT_PART) == {
+        DFO.DevelopMasterAirAttackPlan}
+    assert DFO.ForceExecution in _somes(g, DFO.ExecutionPlanningAndForceExecutionStage, HAS_OCCURRENT_PART)
+    # the stated duration is an annotation, not an axiom (Amendment 006)
+    assert g.value(DFO.ForceExecution, TYPICAL_DURATION) == Literal("PT24H", datatype=XSD.duration)
+    assert (TYPICAL_DURATION, RDF.type, OWL.AnnotationProperty) in g
+
+
+def test_check_reports_bad_stages():
+    stages = [Stage("S", "2", "s", "Nothing", "", "", "")]
+    problems = check_stages(stages, [])
+    assert "air tasking cycle: stages must be numbered 1 to 6" in problems
+    assert "S: part Nothing is not a process" in problems
+    assert "S: no definition" in problems and "S: no citation" in problems
 
 
 def test_every_node_is_the_agent_of_a_process():
