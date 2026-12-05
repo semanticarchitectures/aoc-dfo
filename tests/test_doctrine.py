@@ -52,7 +52,7 @@ def test_every_class_is_labelled_defined_cited_and_cq_gated():
     classes = [c for c in g.subjects(RDF.type, OWL.Class) if str(c).startswith(str(DFO))]
     # upper + task 2.1 (nodes, positions) + task 2.2 (nodes, positions) + task 2.3 (processes,
     # authorities) + task 2.4 (stages)
-    assert len(classes) == (11 + 9 + 3) + (44 + 33) + (41 + 8) + (76 + 6) + 6
+    assert len(classes) == (11 + 9 + 3) + (44 + 33) + (41 + 8) + (77 + 6) + 6
     for c in classes:
         assert g.value(c, RDFS.label) and g.value(c, SKOS.definition), c
         assert any(str(o).startswith("https://w3id.org/aoc-dfo/source/") and "#" in str(o)
@@ -145,7 +145,7 @@ def test_air_tasking_cycle():
         assert _somes(g, earlier, PRECEDES) == {later}
     assert _somes(g, DFO.AssessmentStage, PRECEDES) == set()  # the loop back to stage 1 is a note
     assert _somes(g, DFO.WeaponeeringAndAllocationStage, HAS_OCCURRENT_PART) == {
-        DFO.DevelopMasterAirAttackPlan}
+        DFO.ConductWeaponeering, DFO.DevelopMasterAirAttackPlan}
     assert DFO.ForceExecution in _somes(g, DFO.ExecutionPlanningAndForceExecutionStage, HAS_OCCURRENT_PART)
     # the stated duration is an annotation, not an axiom (Amendment 006)
     assert g.value(DFO.ForceExecution, TYPICAL_DURATION) == Literal("PT24H", datatype=XSD.duration)

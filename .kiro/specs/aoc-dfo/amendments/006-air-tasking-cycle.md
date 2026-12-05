@@ -1,6 +1,6 @@
 # Amendment 006 — Air tasking cycle: typical durations, order, stage parts
 
-- Status: C1–C3 decided by Kevin on 2026-12-04, while starting task 2.4.
+- Status: Accepted (2026-12-04, approved by Kevin with PR #12). C1–C3 decided while starting task 2.4.
 - Amends: AOC-DFO-DES v1.1 (§3.1, "Air tasking cycle"); the definition of `dfo:DoctrineProcess`
   (Amendment 005)
 - Found while starting task 2.4.
@@ -38,12 +38,15 @@ and execution stages. The loop and the overlap of stages 3 and 5 are editorial n
 ## C3. Stages have task 2.3 processes as occurrent parts (decided)
 
 Each stage `⊑ bfo:has_occurrent_part some <process>` for the processes AFDP 3-60 and AFMAN Figure 2.1
-place in it (for example, stage 3 has part "develop the master air attack plan"). This ties the
+place in it (for example, stage 3 has parts "conduct weaponeering" and "develop the master air attack plan"). This ties the
 cycle to the C2 nodes through their processes. `dfo:AirTaskingCycle ⊑ has_occurrent_part some` each
 stage.
 
 `dfo:DoctrineProcess`'s definition widens from "part of a C2 node's mission" to also cover a stage or
 part of the air tasking cycle, since the stages and force execution have no single C2 node as agent.
+
+Weaponeering had no task 2.3 process; one is added for the Targets/Tactical Assessment Team, which
+AFDP 3-60 says normally does it, so task 2.3 now has 77 processes.
 
 ## Task list changes
 
