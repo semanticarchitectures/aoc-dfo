@@ -104,3 +104,49 @@ questions:
         }
       } ORDER BY ?stageLabel ?processLabel ?nodeLabel
 
+  - id: CQ-D9
+    question: Which doctrinal products are there, under which CCO information category, and why?
+    layer: doctrine
+    sparql: |
+      PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+      # Told axioms only, without CCO loaded: the category of each CCO class is spelled out here.
+      SELECT ?productLabel ?categoryLabel ?rationale WHERE {
+        ?product rdfs:subClassOf dfo:DoctrinalProduct , ?cls ; rdfs:label ?productLabel ;
+                 skos:scopeNote ?rationale .
+        VALUES (?cls ?categoryLabel) {
+          (cco:ont00000965 "prescriptive") (cco:ont00000974 "prescriptive")
+          (cco:ont00001324 "prescriptive") (cco:ont00000553 "prescriptive")
+          (cco:ont00000853 "descriptive") (cco:ont00000686 "designative")
+          (cco:ont00001069 "representational") }
+      } ORDER BY ?categoryLabel ?productLabel
+
+  - id: CQ-D10
+    question: Which processes produce which doctrinal products, and which C2 nodes carry those processes out?
+    layer: doctrine
+    sparql: |
+      SELECT ?productLabel ?processLabel ?nodeLabel WHERE {
+        ?product rdfs:subClassOf dfo:DoctrinalProduct ; rdfs:label ?productLabel .
+        ?process rdfs:subClassOf ?o , ?a ; rdfs:label ?processLabel .
+        ?o owl:onProperty cco:ont00001986 ; owl:someValuesFrom ?product .
+        ?a owl:onProperty cco:ont00001833 ;
+           owl:someValuesFrom/((owl:unionOf/rdf:rest*/rdf:first)?) ?node .
+        ?node rdfs:label ?nodeLabel .
+        FILTER(isIRI(?node))
+      } ORDER BY ?productLabel ?processLabel ?nodeLabel
+
+  - id: CQ-D11
+    question: Which decisions does each role or C2 node make, and which products inform each decision?
+    layer: doctrine
+    sparql: |
+      SELECT ?deciderLabel ?decisionLabel ?productLabel WHERE {
+        ?decision rdfs:subClassOf dfo:Decision , ?a , ?i ; rdfs:label ?decisionLabel .
+        ?a owl:onProperty cco:ont00001833 ;
+           owl:someValuesFrom/((owl:unionOf/rdf:rest*/rdf:first)?) ?agent .
+        { ?agent owl:onProperty obo:BFO_0000196 ; owl:someValuesFrom ?decider }
+        UNION { ?agent rdfs:subClassOf dfo:C2Node . BIND(?agent AS ?decider) }
+        UNION { ?agent rdfs:subClassOf/rdfs:subClassOf dfo:C2Node . BIND(?agent AS ?decider) }
+        ?decider rdfs:label ?deciderLabel .
+        ?i owl:onProperty dfo:informedBy ; owl:someValuesFrom ?product .
+        ?product rdfs:label ?productLabel .
+      } ORDER BY ?deciderLabel ?decisionLabel ?productLabel
+

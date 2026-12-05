@@ -1,5 +1,6 @@
-"""Tasks 2.1 to 2.4: C2 nodes, positions, reporting lines, authority roles, doctrine processes and the
-air tasking cycle (Amendments 004 to 006), and the CQ suite (R10.3, R10.4)."""
+"""Tasks 2.1 to 2.5: C2 nodes, positions, reporting lines, authority roles, doctrine processes, the air
+tasking cycle, doctrinal products and decisions (Amendments 004 to 007), and the CQ suite (R10.3,
+R10.4)."""
 
 from rdflib import BNode, Graph, Literal
 from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
@@ -9,17 +10,25 @@ from aoc_dfo.canonical import canonical_turtle
 from aoc_dfo.cq import run
 from aoc_dfo.doctrine import (
     AUTHORITY_ROLE,
+    BEARER_OF,
+    CCO,
     DFO,
     HAS_AGENT,
     HAS_OCCURRENT_PART,
     HAS_ORG_CONTEXT,
+    HAS_OUTPUT,
+    INFORMED_BY,
+    IS_ARTIFACT_TYPE,
     PART_OF,
     PRECEDES,
     TYPICAL_DURATION,
+    Decision,
     Process,
+    Product,
     Row,
     Stage,
     check,
+    check_products,
     check_stages,
     doctrine_graph,
     load,
@@ -51,8 +60,8 @@ def test_every_class_is_labelled_defined_cited_and_cq_gated():
     g = _module()
     classes = [c for c in g.subjects(RDF.type, OWL.Class) if str(c).startswith(str(DFO))]
     # upper + task 2.1 (nodes, positions) + task 2.2 (nodes, positions) + task 2.3 (processes,
-    # authorities) + task 2.4 (stages)
-    assert len(classes) == (11 + 9 + 3) + (44 + 33) + (41 + 8) + (77 + 6) + 6
+    # authorities) + task 2.4 (stages) + task 2.5 (products, decisions)
+    assert len(classes) == (11 + 9 + 3 + 2) + (44 + 33) + (41 + 8) + (77 + 6) + 6 + (27 + 12)
     for c in classes:
         assert g.value(c, RDFS.label) and g.value(c, SKOS.definition), c
         assert any(str(o).startswith("https://w3id.org/aoc-dfo/source/") and "#" in str(o)
@@ -150,6 +159,43 @@ def test_air_tasking_cycle():
     # the stated duration is an annotation, not an axiom (Amendment 006)
     assert g.value(DFO.ForceExecution, TYPICAL_DURATION) == Literal("PT24H", datatype=XSD.duration)
     assert (TYPICAL_DURATION, RDF.type, OWL.AnnotationProperty) in g
+
+
+def test_products_and_decisions():
+    g = _module()
+    products = set(g.subjects(RDFS.subClassOf, DFO.DoctrinalProduct))
+    assert len(products) == 27
+    assert all(g.value(p, IS_ARTIFACT_TYPE) == Literal(True) for p in products)
+    assert all(str(g.value(p, SKOS.scopeNote)).startswith("CCO category: ") for p in products)
+    supers = lambda c: set(g.objects(c, RDFS.subClassOf))
+    assert CCO.ont00000974 in supers(DFO.MasterAirAttackPlan)                     # Plan
+    assert {CCO.ont00000553, CCO.ont00002007} <= supers(DFO.NoStrikeList)          # Process Prohibition, List
+    assert {CCO.ont00000686, CCO.ont00002007} <= supers(DFO.JointIntegratedPrioritizedTargetList)
+    assert {CCO.ont00000853, CCO.ont00002043} <= supers(DFO.MissionReport)         # Descriptive, Report
+    assert CCO.ont00001069 in supers(DFO.CommonTacticalPicture)                    # Representational
+    # R3.3: the producing process has the product as output
+    assert DFO.AirTaskingOrder in _somes(g, DFO.ProduceAirTaskingOrder, HAS_OUTPUT)
+    assert DFO.AirspaceControlPlan in _somes(g, DFO.ManageAirspace, HAS_OUTPUT)
+    # a decision's agent is a node, or a bearer of a role
+    [bearer] = _somes(g, DFO.ApproveJIPTL, HAS_AGENT)
+    assert g.value(bearer, OWL.onProperty) == BEARER_OF
+    assert g.value(bearer, OWL.someValuesFrom) == DFO.JointForceCommanderRole
+    assert _somes(g, DFO.ApproveAirspaceControlOrder, HAS_AGENT) == {DFO.C2PlanningTeam}
+    assert _somes(g, DFO.ApproveMasterAirAttackPlan, INFORMED_BY) == {
+        DFO.MasterAirAttackPlan, DFO.JointIntegratedPrioritizedTargetList, DFO.AirOperationsDirective}
+
+
+def test_check_reports_bad_products():
+    products = [Product("P", "musing", "plan", "scroll", "p", "", "Nowhere", "", "", "", ""),
+                Product("Q", "descriptive", "plan", "", "q", "", "", "x", "r", "", "d")]
+    decisions = [Decision("D", "d", "Ghost", "", "Nothing", "x", "", "d"),
+                 Decision("E", "e", "", "", "", "x", "", "e")]
+    problems = check_products(products, decisions, [], [], [], [])
+    assert "P: unknown category 'musing'" in problems and "P: unknown form 'scroll'" in problems
+    assert "P: produced_by Nowhere is not a process" in problems and "P: no rationale" in problems
+    assert "Q: plan is prescriptive, not descriptive" in problems
+    assert "D: agent_role Ghost is not a role" in problems and "D: informed_by Nothing is not a product" in problems
+    assert "E: no agent" in problems and "E: informed by nothing" in problems
 
 
 def test_check_reports_bad_stages():

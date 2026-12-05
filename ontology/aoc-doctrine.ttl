@@ -207,6 +207,241 @@ dfo:AnalyzeOperationsAndLessonsLearned a owl:Class ;
         dfo:AssessmentProcess ;
     skos:definition "A doctrine process in which the AFFOR A9 directorate collects, analyzes, and reports data to improve the effectiveness of Air Force operations and contingency planning."@en .
 
+dfo:ApproveATOChanges a owl:Class ;
+    rdfs:label "approve ATO and ACO changes"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.1.15.5> ;
+    rdfs:comment "CQ: CQ-D11"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:ChiefOfCombatOperationsRole ] ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:AirTaskingOrder ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:AirOperationsDirective ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:AirspaceControlOrder ],
+        dfo:Decision ;
+    skos:definition "A decision in which the Chief of Combat Operations approves changes to the ATO and ACO during execution, weighing battlespace dynamics and JFACC and JFC guidance."@en .
+
+dfo:ApproveAirApportionment a owl:Class ;
+    rdfs:label "approve air apportionment"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-1-objectives-effects-and-guidance-p5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-1.2.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.4.2> ;
+    rdfs:comment "CQ: CQ-D11"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:JointForceCommanderRole ] ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:AirApportionmentRecommendation ],
+        dfo:Decision ;
+    skos:definition "A decision in which the joint force commander approves the air apportionment recommendation submitted by the JFACC."@en .
+
+dfo:ApproveAirOperationsDirective a owl:Class ;
+    rdfs:label "approve the air operations directive"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-1-objectives-effects-and-guidance-p6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.4.5> ;
+    rdfs:comment "CQ: CQ-D11"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:JointAirOperationsPlan ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:JFACCRole ] ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:AirOperationsDirective ],
+        dfo:Decision ;
+    skos:definition "A decision in which the air component commander approves the AOD that the Strategy Division drafts."@en .
+
+dfo:ApproveAirspaceControlOrder a owl:Class ;
+    rdfs:label "approve the airspace control order"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.4.2.3> ;
+    rdfs:comment "CQ: CQ-D11"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:AirspaceControlPlan ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:AirspaceControlOrder ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:C2PlanningTeam ],
+        dfo:Decision ;
+    skos:definition "A decision in which the C2 Planning Team's airspace managers review and approve the ACO on behalf of the airspace control authority before it is disseminated."@en ;
+    skos:editorialNote "AFMAN 13-1AOC Vol 3 has the airspace managers of the C2 Planning Team approve the ACO on behalf of the ACA."@en .
+
+dfo:ApproveAirspaceControlPlan a owl:Class ;
+    rdfs:label "approve the airspace control plan"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch2-airspace-control-mechanisms-p3>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch4-the-airspace-control-plan-p1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-3.a> ;
+    rdfs:comment "CQ: CQ-D11"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:AirOperationsDirective ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:JointForceCommanderRole ] ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:AirspaceControlPlan ],
+        dfo:Decision ;
+    skos:definition "A decision in which the joint force commander approves the airspace control plan developed by the airspace control authority."@en .
+
+dfo:ApproveAreaAirDefensePlan a owl:Class ;
+    rdfs:label "approve the area air defense plan"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch4-the-airspace-control-plan-p1> ;
+    rdfs:comment "CQ: CQ-D11"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:JointForceCommanderRole ] ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:AreaAirDefensePlan ],
+        dfo:Decision ;
+    skos:definition "A decision in which the joint force commander approves the area air defense plan."@en .
+
+dfo:ApproveComponentPrioritizedCollectionList a owl:Class ;
+    rdfs:label "approve the component prioritized collection list"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p7> ;
+    rdfs:comment "CQ: CQ-D11"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:JFACCRole ] ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:ComponentPrioritizedCollectionList ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:AirOperationsDirective ],
+        dfo:Decision ;
+    skos:definition "A decision in which the air component commander approves the CPCL before the ISR Division forwards it for the JIPCL."@en .
+
+dfo:ApproveDraftJIPTL a owl:Class ;
+    rdfs:label "approve the draft JIPTL"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.4-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.3> ;
+    rdfs:comment "CQ: CQ-D11"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:JFACCRole ] ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:JointIntegratedPrioritizedTargetList ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:TargetNominationList ],
+        dfo:Decision ;
+    skos:definition "A decision in which the JFACC approves the draft JIPTL before it is presented to the JTCB for the JFC's approval."@en .
+
+dfo:ApproveDynamicTargetEngagement a owl:Class ;
+    rdfs:label "approve a dynamic target engagement"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.5> ;
+    rdfs:comment "CQ: CQ-D11"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:ChiefOfCombatOperationsRole ] ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:RulesOfEngagement ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:AirOperationsDirective ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:NoStrikeList ],
+        dfo:Decision ;
+    skos:definition "A decision in which the Chief of Combat Operations, or a higher authority where the AOD requires it, approves a strike package against a target of opportunity developed by the Dynamic Targeting Cell."@en ;
+    skos:editorialNote "AFMAN 13-1AOC Vol 3: 'CCO or higher approval, as required by guidance in the AOD'."@en .
+
+dfo:ApproveJIPTL a owl:Class ;
+    rdfs:label "approve the JIPTL"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p2>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p4>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-6.e.3.a> ;
+    rdfs:comment "CQ: CQ-D11"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:JointIntegratedPrioritizedTargetList ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:JointForceCommanderRole ] ],
+        dfo:Decision ;
+    skos:definition "A decision in which the joint force commander approves the JIPTL after the JTCB's review."@en .
+
+dfo:ApproveMasterAirAttackPlan a owl:Class ;
+    rdfs:label "approve the master air attack plan"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.1.11>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.5> ;
+    rdfs:comment "CQ: CQ-D11"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:MasterAirAttackPlan ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:JFACCRole ] ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:JointIntegratedPrioritizedTargetList ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:AirOperationsDirective ],
+        dfo:Decision ;
+    skos:definition "A decision in which the JFACC approves the MAAP before ATO production."@en .
+
+dfo:ApproveTargetNominationList a owl:Class ;
+    rdfs:label "approve the target nomination list"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p2> ;
+    rdfs:comment "CQ: CQ-D11"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:RestrictedTargetList ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:NoStrikeList ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:JointTargetList ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:JFACCRole ] ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:AirOperationsDirective ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:informedBy ;
+            owl:someValuesFrom dfo:TargetNominationList ],
+        dfo:Decision ;
+    skos:definition "A decision in which the air component commander approves the air component's target nomination list before it goes to the joint fires element for the JIPTL."@en .
+
 dfo:AreaAirDefenseCommanderRole a owl:Class ;
     rdfs:label "Area Air Defense Commander role"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-2.d.8>,
@@ -271,6 +506,19 @@ dfo:CTPManagerRole a owl:Class ;
     skos:altLabel "CTP Manager"@en ;
     skos:definition "A role borne by the person who fills the Common Tactical Picture Manager position in a Common Tactical Picture Management Cell."@en .
 
+dfo:CandidateTargetList a owl:Class ;
+    rdfs:label "candidate target list"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p5>,
+        <https://w3id.org/aoc-dfo/source/JP-3-60-2018#term-candidate-target-list> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000686,
+        cco:ont00002007 ;
+    skos:altLabel "CTL"@en ;
+    skos:definition "A doctrinal product that is a list of entities submitted by component commanders, agencies, or the JFC's staff for further development and inclusion on the joint target, restricted target, or no-strike list."@en ;
+    skos:scopeNote "CCO category: Designates entities submitted for further target development."@en ;
+    dfo:isInformationArtifactType true .
+
 dfo:CentralizeTheaterIntelligence a owl:Class ;
     rdfs:label "centralize theater intelligence"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#appB-combatant-command-organizations-p1> ;
@@ -280,19 +528,6 @@ dfo:CentralizeTheaterIntelligence a owl:Class ;
             owl:someValuesFrom dfo:JointIntelligenceOperationsCenter ],
         dfo:IntelligenceProcess ;
     skos:definition "A doctrine process in which a JIOC centralizes theater intelligence tasking, collection, analysis, and production and maintains the theater's target lists."@en .
-
-dfo:ChiefOfCombatOperationsRole a owl:Class ;
-    rdfs:label "Chief of Combat Operations role"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.6>,
-        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.1> ;
-    rdfs:comment "CQ: CQ-D3"@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty cco:ont00001992 ;
-            owl:someValuesFrom dfo:CombatOperationsDivision ],
-        dfo:Role ;
-    skos:altLabel "CCO"@en ;
-    skos:definition "A role borne by the person who fills the Chief of Combat Operations position in a Combat Operations Division."@en ;
-    skos:editorialNote "2.3.6: there may be more than one CCO."@en .
 
 dfo:ChiefOfISRDivisionRole a owl:Class ;
     rdfs:label "Chief of Intelligence, Surveillance, and Reconnaissance Division role"@en ;
@@ -382,6 +617,9 @@ dfo:ConductJointIntelligencePreparation a owl:Class ;
             owl:onProperty cco:ont00001833 ;
             owl:someValuesFrom [ a owl:Class ;
                     owl:unionOf ( dfo:AnalysisCorrelationFusionTeam dfo:AnalysisCell ) ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:IntelligenceSummary ],
         dfo:IntelligenceProcess ;
     skos:definition "A doctrine process in which the Analysis, Correlation, and Fusion Team and its Analysis Cell analyze the operational environment and develop assessments of adversary capabilities and intentions."@en .
 
@@ -562,6 +800,15 @@ dfo:DevelopC2Plans a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty cco:ont00001833 ;
             owl:someValuesFrom dfo:C2PlanningTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:AreaAirDefensePlan ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:AirspaceControlOrder ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:AirspaceControlPlan ],
         dfo:PlanningProcess,
         dfo:TaskingProcess ;
     skos:definition "A doctrine process in which the C2 Planning Team develops the airspace control plan, produces the ACO, and plans C2 architecture, communications, air support and SPINS in support of the JFACC's roles as ACA, AADC and space coordinating authority."@en .
@@ -571,6 +818,9 @@ dfo:DevelopJointAirOperationsPlan a owl:Class ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.2> ;
     rdfs:comment "CQ: CQ-D5"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:JointAirOperationsPlan ],
+        [ a owl:Restriction ;
             owl:onProperty cco:ont00001833 ;
             owl:someValuesFrom dfo:StrategyPlansTeam ],
         dfo:PlanningProcess ;
@@ -729,6 +979,19 @@ dfo:IntegrateTargetNominations a owl:Class ;
         dfo:PlanningProcess ;
     skos:definition "A doctrine process in which the Targets/Tactical Assessment Team integrates higher headquarters', air component and other components' target nominations into a proposed JIPTL for the TET process."@en .
 
+dfo:IntegratedTaskingOrder a owl:Class ;
+    rdfs:label "integrated tasking order"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-joint-all-domain-command-and-control-jadc2-p5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#abbr-ITO> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000965 ;
+    skos:altLabel "ITO"@en ;
+    skos:definition "A doctrinal product that tasks assigned, attached, and supporting forces and capabilities across components and domains, extending the ATO to joint all-domain operations."@en ;
+    skos:editorialNote "AFDP 3-0.1 describes the ITO as what JADC2 planning should bring about, not as a fielded product; no producing process is modeled."@en ;
+    skos:scopeNote "CCO category: Would task and synchronize capabilities across components and domains."@en ;
+    dfo:isInformationArtifactType true .
+
 dfo:JACCEDirectorRole a owl:Class ;
     rdfs:label "JACCE Director role"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-1.3.8.4>,
@@ -752,28 +1015,20 @@ dfo:JAOCDirectorRole a owl:Class ;
         dfo:Role ;
     skos:definition "A role borne by the person who fills the JAOC Director position in a Joint Air Operations Center."@en .
 
-dfo:JFACCRole a owl:Class ;
-    rdfs:label "Joint Force Air Component Commander role"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch1-the-air-component-commander-p1>,
-        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-2.a>,
-        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-2.b>,
-        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-2.c>,
-        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-2.d> ;
-    rdfs:comment "CQ: CQ-D7"@en ;
-    rdfs:subClassOf cco:ont00000187 ;
-    skos:altLabel "JFACC"@en ;
-    skos:definition "An authority role, delegated by a joint force commander, of establishing unity of command and effort for joint air operations: normally tactical control over forces made available for tasking, and responsibility for planning, coordinating, executing, and assessing joint air operations."@en ;
-    skos:editorialNote "The JFC normally designates the Service component commander with the preponderance of air forces; the JFACC then normally also holds the ACA and AADC roles and may hold the SCA role (JP 3-30 II-2.d.7-9)."@en .
-
-dfo:JointForceCommanderRole a owl:Class ;
-    rdfs:label "Joint Force Commander role"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#I-1.a>,
-        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-1.a>,
-        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-1.b> ;
-    rdfs:comment "CQ: CQ-D7"@en ;
-    rdfs:subClassOf cco:ont00000187 ;
-    skos:altLabel "JFC"@en ;
-    skos:definition "An authority role borne by a commander who exercises command authority over a joint force: organizing assigned and attached forces, establishing subordinate commands and command relationships, and choosing how joint air operations are commanded, for example by designating a JFACC."@en .
+dfo:JointIntegratedPrioritizedCollectionList a owl:Class ;
+    rdfs:label "joint integrated prioritized collection list"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p7>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p9>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.4> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000686,
+        cco:ont00002007 ;
+    skos:altLabel "JIPCL"@en ;
+    skos:definition "A doctrinal product that is a prioritized list of intelligence collection and exploitation requirements to support target development and measure whether effects and objectives are achieved."@en ;
+    skos:editorialNote "Produced by the Joint Collection Management Board; the ISR Division drafts it when the JFC delegates that to the JFACC."@en ;
+    skos:scopeNote "CCO category: Designates, in priority order, the joint force's collection and exploitation requirements."@en ;
+    dfo:isInformationArtifactType true .
 
 dfo:JointTerminalAttackControllerRole a owl:Class ;
     rdfs:label "Joint Terminal Attack Controller role"@en ;
@@ -804,6 +1059,9 @@ dfo:ManageAirspace a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty cco:ont00001833 ;
             owl:someValuesFrom dfo:AirspaceManagementTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:AirspaceControlPlan ],
         dfo:CoordinationProcess,
         dfo:PlanningProcess ;
     skos:definition "A doctrine process in which the Airspace Management Team coordinates, integrates, and deconflicts airspace and coordination measures and produces the airspace control plan."@en .
@@ -828,6 +1086,9 @@ dfo:ManageCommonTacticalPicture a owl:Class ;
             owl:onProperty cco:ont00001833 ;
             owl:someValuesFrom [ a owl:Class ;
                     owl:unionOf ( dfo:CJETeam dfo:CTPManagementCell ) ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:CommonTacticalPicture ],
         dfo:SupportProcess ;
     skos:definition "A doctrine process in which the JFACC's JDNO equivalent and its team plan, implement, and manage the common tactical picture and tactical data link interfaces for the AOC."@en .
 
@@ -861,6 +1122,20 @@ dfo:ManageUnitIntelligenceRequirements a owl:Class ;
         dfo:IntelligenceProcess,
         dfo:ReportingProcess ;
     skos:definition "A doctrine process in which the Unit Support Cell manages requests for information and oversees intelligence reporting (INTREP, MISREP) for air component units."@en .
+
+dfo:MissionReport a owl:Class ;
+    rdfs:label "mission report"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000853,
+        cco:ont00002043 ;
+    skos:altLabel "MISREP"@en ;
+    skos:definition "A doctrinal product in which a tasked unit reports a mission's conduct and results, supporting assessment."@en ;
+    skos:editorialNote "Produced by tasked units; the Unit Support Cell oversees MISREP reporting (AFMAN 13-1AOC Vol 3 para 6.5.2.8). Also a USMTF message (message layer)."@en ;
+    skos:scopeNote "CCO category: Describes the conduct and results of a mission: a CCO Report."@en ;
+    dfo:isInformationArtifactType true .
 
 dfo:MonitorAndAdjustOffensiveOperations a owl:Class ;
     rdfs:label "monitor and adjust offensive operations"@en ;
@@ -1315,6 +1590,13 @@ dfo:WeatherSpecialtyTeamChiefRole a owl:Class ;
     skos:altLabel "WST Chief"@en ;
     skos:definition "A role borne by the person who fills the Weather Specialty Team Chief position in a Weather Specialty Team."@en .
 
+dfo:isInformationArtifactType a owl:AnnotationProperty ;
+    rdfs:label "is information artifact type"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-D9"@en ;
+    rdfs:range xsd:boolean ;
+    skos:definition "True of a class of information content entity whose instances can be carried in a mission-thread transmission step (design §3.6). A flag, not a metaclass (R13.2)."@en .
+
 dfo:typicalDuration a owl:AnnotationProperty ;
     rdfs:label "typical duration"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-5-execution-planning-and-force-execution-p1>,
@@ -1521,6 +1803,9 @@ dfo:AssessOperationalEffectiveness a owl:Class ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.4> ;
     rdfs:comment "CQ: CQ-D5"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:OperationalAssessmentReport ],
+        [ a owl:Restriction ;
             owl:onProperty cco:ont00001833 ;
             owl:someValuesFrom dfo:OperationalAssessmentTeam ],
         dfo:AssessmentProcess ;
@@ -1536,6 +1821,21 @@ dfo:BattleControlCenter a owl:Class ;
     rdfs:subClassOf dfo:TACSElement ;
     skos:altLabel "BCC"@en ;
     skos:definition "A TACS element that is a ground-based fixed C2 facility fusing all-source sensor and intelligence data into a common tactical picture; the primary tactical C2 node for homeland defense."@en .
+
+dfo:BattleDamageAssessmentReport a owl:Class ;
+    rdfs:label "battle damage assessment report"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p6>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p7>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p8>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.3> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000853,
+        cco:ont00002043 ;
+    skos:altLabel "BDA report"@en ;
+    skos:definition "A doctrinal product that reports the estimated damage or effects on a target from kinetic and non-kinetic capabilities, in phases from physical to functional to target-system damage."@en ;
+    skos:scopeNote "CCO category: Describes the damage or effects resulting from applying capabilities to a target: an account of observed results, so also a CCO Report."@en ;
+    dfo:isInformationArtifactType true .
 
 dfo:BattlefieldCoordinationDetachment a owl:Class ;
     rdfs:label "Battlefield Coordination Detachment"@en ;
@@ -1582,12 +1882,27 @@ dfo:CombinedAirOperationsCenter a owl:Class ;
     skos:definition "A C2 node that is an air operations center commanding the air forces of a coalition or alliance."@en ;
     skos:editorialNote "AFMAN 13-1AOC Vol 3 calls CAOC a designation of an AOC that commands coalition forces and uses 'AOC' for all three; a coalition partner's CAOC is also an external node. Not a subclass of AirOperationsCenter, for the reason given on JointAirOperationsCenter."@en .
 
+dfo:CommonTacticalPicture a owl:Class ;
+    rdfs:label "common tactical picture"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.16.1> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00001069 ;
+    skos:altLabel "CTP"@en ;
+    skos:definition "A doctrinal product that is the component portion of the common operational picture, representing the current, projected, and planned disposition of hostile, neutral, and friendly forces."@en ;
+    skos:scopeNote "CCO category: Represents the current, projected and planned disposition of forces as a fused track picture rather than stating facts in text."@en ;
+    dfo:isInformationArtifactType true .
+
 dfo:ConductTacticalAssessment a owl:Class ;
     rdfs:label "conduct tactical assessment"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.3>,
         <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.3.6> ;
     rdfs:comment "CQ: CQ-D5"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:BattleDamageAssessmentReport ],
+        [ a owl:Restriction ;
             owl:onProperty cco:ont00001833 ;
             owl:someValuesFrom dfo:TacticalAssessmentCell ],
         dfo:AssessmentProcess ;
@@ -1646,6 +1961,19 @@ dfo:CyberspaceOperationsIntegratedPlanningElement a owl:Class ;
     skos:definition "A liaison element from US Cyber Command that integrates with a combatant commander's cyberspace operations support staff to provide cyberspace operations planners, expertise, and reachback to US Cyber Command."@en ;
     skos:editorialNote "JP 3-30 lists it among the JAOC's liaisons (Appendix F), but it sits with the combatant command's staff, not in the JAOC."@en .
 
+dfo:CyberspaceTaskingOrder a owl:Class ;
+    rdfs:label "cyberspace tasking order"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p6>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-3-weaponeering-and-allocation-p3> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000965 ;
+    skos:altLabel "CTO"@en ;
+    skos:definition "A doctrinal product that tasks cyberspace operations capabilities for an execution period."@en ;
+    skos:editorialNote "AFDP 3-0.1 has the ATO production team produce CTOs as applicable; AFDP 3-60 says cyberspace solutions coordinated by the 616th Operations Center are published via a CTO."@en ;
+    skos:scopeNote "CCO category: Tasks cyberspace operations, as the ATO tasks air operations."@en ;
+    dfo:isInformationArtifactType true .
+
 dfo:DevelopAirComponentStrategy a owl:Class ;
     rdfs:label "develop air component strategy"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p7>,
@@ -1654,6 +1982,9 @@ dfo:DevelopAirComponentStrategy a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty cco:ont00001833 ;
             owl:someValuesFrom dfo:StrategyDivision ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:AirApportionmentRecommendation ],
         dfo:PlanningProcess ;
     skos:definition "A doctrine process in which the Strategy Division develops, refines, and disseminates the JFACC's strategy guidance and recommends draft air apportionment."@en .
 
@@ -1662,6 +1993,9 @@ dfo:DevelopAirOperationsDirective a owl:Class ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.3> ;
     rdfs:comment "CQ: CQ-D5"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:AirOperationsDirective ],
+        [ a owl:Restriction ;
             owl:onProperty cco:ont00001833 ;
             owl:someValuesFrom dfo:StrategyGuidanceTeam ],
         dfo:PlanningProcess ;
@@ -1672,8 +2006,17 @@ dfo:DevelopCollectionPlan a owl:Class ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.4> ;
     rdfs:comment "CQ: CQ-D5"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:RSTAAnnex ],
+        [ a owl:Restriction ;
             owl:onProperty cco:ont00001833 ;
             owl:someValuesFrom dfo:ISROperationsTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:ComponentPrioritizedCollectionList ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:ISRSynchronizationMatrix ],
         dfo:IntelligenceProcess,
         dfo:PlanningProcess ;
     skos:definition "A doctrine process in which the ISR Operations Team uses collection requirements to produce the JFACC's component-prioritized collection list."@en .
@@ -1685,6 +2028,12 @@ dfo:DevelopDraftJIPTL a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty cco:ont00001833 ;
             owl:someValuesFrom dfo:TargetingEffectsTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:JointIntegratedPrioritizedTargetList ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:TargetNominationList ],
         dfo:PlanningProcess ;
     skos:definition "A doctrine process in which the Targeting Effects Team prioritizes and integrates component target nominations for an execution period into a draft JIPTL."@en .
 
@@ -1693,6 +2042,9 @@ dfo:DevelopMasterAirAttackPlan a owl:Class ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.3> ;
     rdfs:comment "CQ: CQ-D5"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:MasterAirAttackPlan ],
+        [ a owl:Restriction ;
             owl:onProperty cco:ont00001833 ;
             owl:someValuesFrom dfo:MasterAirAttackPlanTeam ],
         dfo:PlanningProcess ;
@@ -1735,6 +2087,20 @@ dfo:ForceExecution a owl:Class ;
     skos:editorialNote "Typically 24 hours (AFDP 3-60); normally 24 hours (JP 3-30 III-6.b)."@en ;
     dfo:typicalDuration "P1D"^^xsd:duration .
 
+dfo:ISRSynchronizationMatrix a owl:Class ;
+    rdfs:label "ISR synchronization matrix"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.4.4.3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.6.2.3.7>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#E-3> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000974 ;
+    skos:definition "A doctrinal product that matches selected targets and collection requirements to the scheduling and employment of ISR assets for pre-strike verification and post-strike assessment."@en ;
+    skos:editorialNote "Design §3.1 proposed this as descriptive; the sources describe it as a schedule that the ATO must match."@en ;
+    skos:scopeNote "CCO category: Prescribes the intended scheduling and employment of ISR assets, which the ATO must reflect (AFMAN 13-1AOC Vol 3 para 6.6.2.3.7): a CCO Plan."@en ;
+    dfo:isInformationArtifactType true .
+
 dfo:ImagerySupportElement a owl:Class ;
     rdfs:label "Imagery Support Element"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
@@ -1760,6 +2126,20 @@ dfo:IntegratedSensingEffectsTeam a owl:Class ;
     skos:altLabel "ISET"@en ;
     skos:definition "A TACS element that is a TACP team employed at the forward edge of the battle area with joint or partner forces, providing sensing, ground-based C2 networks, and procedural control of weapons, aircraft, and long-range fires."@en ;
     skos:editorialNote "Emerging doctrine in AFDP 3-0.1."@en .
+
+dfo:IntelligenceSummary a owl:Class ;
+    rdfs:label "intelligence summary"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.4.2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.1.4> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000853,
+        cco:ont00002043 ;
+    skos:altLabel "INTSUM"@en ;
+    skos:definition "A doctrinal product that summarizes the intelligence situation for a period, produced as one of the ISR Division's primary deliverables."@en ;
+    skos:scopeNote "CCO category: Describes the intelligence situation for a period: a CCO Report."@en ;
+    dfo:isInformationArtifactType true .
 
 dfo:JointForceStaff a owl:Class ;
     rdfs:label "Joint Force Staff"@en ;
@@ -1792,6 +2172,20 @@ dfo:JointOperationsCenter a owl:Class ;
     rdfs:subClassOf dfo:JointForceC2Node ;
     skos:altLabel "JOC"@en ;
     skos:definition "A joint force C2 node from which the joint force staff operates; under the joint force staff option it also functions as the C2 node for joint air operations."@en .
+
+dfo:JointTargetList a owl:Class ;
+    rdfs:label "joint target list"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-60-2018#term-joint-target-list> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000686,
+        cco:ont00002007 ;
+    skos:altLabel "JTL"@en ;
+    skos:definition "A doctrinal product that is a consolidated list of validated targets of military significance, without restrictions, within a joint force commander's operational area."@en ;
+    skos:editorialNote "Produced at the JFC level (JTCB); no AOC process produces it."@en ;
+    skos:scopeNote "CCO category: Designates validated targets; it directs no action by itself."@en ;
+    dfo:isInformationArtifactType true .
 
 dfo:KnowledgeManagementTeam a owl:Class ;
     rdfs:label "Knowledge Management Team"@en ;
@@ -1905,6 +2299,19 @@ dfo:ObjectivesEffectsAndGuidanceStage a owl:Class ;
         dfo:AirTaskingCycleStage ;
     skos:definition "An air tasking cycle stage in which the air component receives the JFC's guidance, intent and apportionment decision through the JTCB, recommends air apportionment, and drafts the AOD for the air component commander's approval."@en .
 
+dfo:OperationalAssessmentReport a owl:Class ;
+    rdfs:label "operational assessment report"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p13>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.4> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000853,
+        cco:ont00002043 ;
+    skos:definition "A doctrinal product that reports the assessed effectiveness and progress of operations against objectives, with recommended adjustments to plans and guidance."@en ;
+    skos:scopeNote "CCO category: Describes the progress of operations toward objectives: a CCO Report."@en ;
+    dfo:isInformationArtifactType true .
+
 dfo:PEDManagementCell a owl:Class ;
     rdfs:label "Processing, Exploitation, and Dissemination Management Cell"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
@@ -1933,8 +2340,32 @@ dfo:ProduceAirTaskingOrder a owl:Class ;
     rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty cco:ont00001833 ;
             owl:someValuesFrom dfo:ATOProductionTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:AirTaskingOrder ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:SpecialInstructions ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001986 ;
+            owl:someValuesFrom dfo:CyberspaceTaskingOrder ],
         dfo:TaskingProcess ;
     skos:definition "A doctrine process in which the ATO Production Team constructs, publishes, and disseminates the daily ATO and SPINS in accordance with the approved MAAP."@en .
+
+dfo:RSTAAnnex a owl:Class ;
+    rdfs:label "reconnaissance, surveillance, and target acquisition annex"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.4.4.3> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000974 ;
+    skos:altLabel "ISR collection plan"@en,
+        "RSTA annex"@en ;
+    skos:definition "A doctrinal product, annexed to the ATO, that plans the reconnaissance, surveillance, and target acquisition collection for an ATO period."@en ;
+    skos:editorialNote "An annex to the ATO (AFDP 3-0.1)."@en ;
+    skos:scopeNote "CCO category: Prescribes the ISR collection to be flown in an ATO period: a CCO Plan."@en ;
+    dfo:isInformationArtifactType true .
 
 dfo:RegionalAirMovementControlCenter a owl:Class ;
     rdfs:label "Regional Air Movement Control Center"@en ;
@@ -1946,6 +2377,34 @@ dfo:RegionalAirMovementControlCenter a owl:Class ;
     skos:altLabel "RAMCC"@en ;
     skos:definition "A C2 node established where air traffic control infrastructure is inadequate, which schedules airfield and airspace use and deconflicts aircraft not directed by the AOC, and gives the area air defense commander the identity of civil and other military aircraft in the control area."@en .
 
+dfo:RestrictedTargetList a owl:Class ;
+    rdfs:label "restricted target list"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-60-2018#term-restricted-target-list> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00001324,
+        cco:ont00002007 ;
+    skos:altLabel "RTL"@en ;
+    skos:definition "A doctrinal product that is a list of validated targets with engagement restrictions, nominated by elements of the joint force and approved by the JFC or directed by higher authorities."@en ;
+    skos:scopeNote "CCO category: Carries engagement restrictions on the targets it lists: it regulates engagement, so a CCO Process Regulation (decided 2026-12-04, Amendment 007)."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:RulesOfEngagement a owl:Class ;
+    rdfs:label "rules of engagement"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch1-rules-of-engagement-p1>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch1-rules-of-engagement-p4>,
+        <https://w3id.org/aoc-dfo/source/JP-3-60-2018#A-3.a>,
+        <https://w3id.org/aoc-dfo/source/JP-3-60-2018#A-3.b> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00001324 ;
+    skos:altLabel "ROE"@en ;
+    skos:definition "A doctrinal product, issued by competent military authority, that delineates the circumstances and limitations under which forces will initiate or continue combat engagement."@en ;
+    skos:editorialNote "Issued by the President, SecDef, CCDRs and component commanders; restated in the JAOP and in section five of the SPINS (AFDP 3-60). No AOC process produces them."@en ;
+    skos:scopeNote "CCO category: Delineate the circumstances and limitations under which forces may engage: they permit and restrict processes, so a CCO Process Regulation."@en ;
+    dfo:isInformationArtifactType true .
+
 dfo:SpaceLiaisonElement a owl:Class ;
     rdfs:label "Space Liaison Element"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.2>,
@@ -1955,6 +2414,19 @@ dfo:SpaceLiaisonElement a owl:Class ;
     rdfs:subClassOf dfo:LiaisonElement ;
     skos:altLabel "SPLE"@en ;
     skos:definition "A liaison element that represents the combined force space component commander to the JFACC as senior space advisor and coordinates space operations support for the JFACC."@en .
+
+dfo:SpecialInstructions a owl:Class ;
+    rdfs:label "special instructions"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch2-airspace-control-mechanisms-p6>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-4-ato-production-and-dissemination-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.5> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000965 ;
+    skos:altLabel "SPINS"@en ;
+    skos:definition "A doctrinal product, published with the ATO, that gives operational and tactical direction to airspace users and tasked forces and is updated as often as required."@en ;
+    skos:scopeNote "CCO category: Give airspace users operational and tactical direction at the level of detail needed."@en ;
+    dfo:isInformationArtifactType true .
 
 dfo:SpecialTechnicalOperationsTeam a owl:Class ;
     rdfs:label "Special Technical Operations Team"@en ;
@@ -2073,6 +2545,18 @@ dfo:AeromedicalEvacuationControlTeam a owl:Class ;
     skos:altLabel "AECT"@en ;
     skos:definition "An AOC team that is part of an Air Mobility Division."@en .
 
+dfo:AirApportionmentRecommendation a owl:Class ;
+    rdfs:label "air apportionment recommendation"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-1-objectives-effects-and-guidance-p5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-1.2.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.4.2> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000965 ;
+    skos:definition "A doctrinal product that states the expected effort, as a percentage or priority, to be devoted to the various air operations for a given period, which the JFACC submits to the JFC for approval."@en ;
+    skos:scopeNote "CCO category: Proposes the weight of effort to devote to air operations; once the JFC approves it, it directs allocation. Classed by what it is for, not by whether it has been approved yet."@en ;
+    dfo:isInformationArtifactType true .
+
 dfo:AirMobilityControlTeam a owl:Class ;
     rdfs:label "Air Mobility Control Team"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-7.1-transcribed>,
@@ -2114,6 +2598,19 @@ dfo:AirSupportOperationsCenter a owl:Class ;
     skos:altLabel "ASOC"@en ;
     skos:definition "A TACS element that is the primary control agency for air operations in direct support of land forces; it is directly subordinate to the AOC and normally collocated with the senior Army fires element."@en .
 
+dfo:AirTaskingOrder a owl:Class ;
+    rdfs:label "air tasking order"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-4-ato-production-and-dissemination-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.5>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#term-air-tasking-order> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000965 ;
+    skos:altLabel "ATO"@en ;
+    skos:definition "A doctrinal product that tasks and disseminates to components, subordinate units, and C2 agencies projected sorties, capabilities, and forces to targets and specific missions for an execution period."@en ;
+    skos:scopeNote "CCO category: Tasks components, units and C2 agencies with sorties, capabilities and forces against targets and missions: it directs action."@en ;
+    dfo:isInformationArtifactType true .
+
 dfo:AirliftControlTeam a owl:Class ;
     rdfs:label "Airlift Control Team"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-7.1-transcribed>,
@@ -2125,6 +2622,19 @@ dfo:AirliftControlTeam a owl:Class ;
         dfo:AOCTeam ;
     skos:altLabel "ALCT"@en ;
     skos:definition "An AOC team that is part of an Air Mobility Division."@en .
+
+dfo:AreaAirDefensePlan a owl:Class ;
+    rdfs:label "area air defense plan"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p6>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch4-the-airspace-control-plan-p1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-4.b> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000974 ;
+    skos:altLabel "AADP"@en ;
+    skos:definition "A doctrinal product, approved by the JFC, through which defensive counterair operations are integrated with other air operations in the operational area."@en ;
+    skos:scopeNote "CCO category: Prescribes how defensive counterair operations are integrated with other air operations: a CCO Plan."@en ;
+    dfo:isInformationArtifactType true .
 
 dfo:AssessmentStage a owl:Class ;
     rdfs:label "stage 6: assessment"@en ;
@@ -2145,19 +2655,6 @@ dfo:AssessmentStage a owl:Class ;
         dfo:AirTaskingCycleStage ;
     skos:definition "An air tasking cycle stage in which the effectiveness of operations and progress toward objectives are assessed, including battle damage assessment, and recommendations for future action are made."@en ;
     skos:editorialNote "Assessment is interwoven through the planning and execution stages (AFDP 3-60); AFMAN 13-1AOC Vol 3 Figure 2.1 draws it feeding back into stage 1 of later cycles. That loop is not an axiom."@en .
-
-dfo:C2PlanningTeam a owl:Class ;
-    rdfs:label "C2 Planning Team"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-4.1-transcribed>,
-        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.4> ;
-    rdfs:comment "CQ: CQ-D2"@en ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty obo:BFO_0000176 ;
-            owl:someValuesFrom dfo:CombatPlansDivision ],
-        dfo:AOCTeam ;
-    skos:altLabel "C2 Plans Team"@en ;
-    skos:definition "An AOC team that is part of a Combat Plans Division."@en ;
-    skos:editorialNote "Figure 4.1 labels it C2 Plans Team."@en .
 
 dfo:CJETeam a owl:Class ;
     rdfs:label "Component JDNO Equivalent Team"@en ;
@@ -2180,6 +2677,33 @@ dfo:CTPManagementCell a owl:Class ;
     skos:altLabel "CTP Management Cell"@en ;
     skos:definition "An AOC cell that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
     skos:editorialNote "Specialty/support function (8.1)."@en .
+
+dfo:ChiefOfCombatOperationsRole a owl:Class ;
+    rdfs:label "Chief of Combat Operations role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.1> ;
+    rdfs:comment "CQ: CQ-D3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001992 ;
+            owl:someValuesFrom dfo:CombatOperationsDivision ],
+        dfo:Role ;
+    skos:altLabel "CCO"@en ;
+    skos:definition "A role borne by the person who fills the Chief of Combat Operations position in a Combat Operations Division."@en ;
+    skos:editorialNote "2.3.6: there may be more than one CCO."@en .
+
+dfo:ComponentPrioritizedCollectionList a owl:Class ;
+    rdfs:label "component prioritized collection list"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p6>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p7>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.4> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000686,
+        cco:ont00002007 ;
+    skos:altLabel "CPCL"@en ;
+    skos:definition "A doctrinal product that is the air component's prioritized list of collection and exploitation requirements, forwarded for inclusion in the JIPCL."@en ;
+    skos:scopeNote "CCO category: Designates, in priority order, the component's collection requirements."@en ;
+    dfo:isInformationArtifactType true .
 
 dfo:ExecutionPlanningAndForceExecutionStage a owl:Class ;
     rdfs:label "stage 5: execution planning and force execution"@en ;
@@ -2233,6 +2757,33 @@ dfo:JointAirComponentCoordinationElement a owl:Class ;
     skos:definition "A liaison element that the JFACC establishes with another commander's headquarters as the JFACC's direct representative, to integrate joint air operations with that commander's operations; it performs no C2 functions and has no command authority."@en ;
     skos:editorialNote "Three categories by source: JP 3-30 calls it a liaison element; AFDP 3-0.1 lists it among TACS ground elements; AFMAN 13-1AOC Vol 3 sources it from the AOC or AFFOR staff."@en .
 
+dfo:JointAirOperationsPlan a owl:Class ;
+    rdfs:label "joint air operations plan"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-1-objectives-effects-and-guidance-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.2>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#exsum-xvii>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#term-joint-air-operations-plan> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000974 ;
+    skos:altLabel "JAOP"@en ;
+    skos:definition "A doctrinal product that is a plan for a connected series of joint air operations to achieve the joint force commander's objectives within a given time and joint operational area."@en ;
+    skos:scopeNote "CCO category: Prescribes a connected series of intended air operations to achieve the JFC's objectives: a CCO Plan."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:MasterAirAttackPlan a owl:Class ;
+    rdfs:label "master air attack plan"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-3-weaponeering-and-allocation-p10>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-60-2018#term-master-air-attack-plan> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000974 ;
+    skos:altLabel "MAAP"@en ;
+    skos:definition "A doctrinal product that is the air component commander's time-phased scheme of maneuver for an ATO period, allocating friendly resources against approved targets; the foundation of the ATO."@en ;
+    skos:scopeNote "CCO category: Prescribes the time-phased scheme of maneuver for an ATO period, allocating resources against approved targets: a CCO Plan."@en ;
+    dfo:isInformationArtifactType true .
+
 dfo:MasterAirAttackPlanTeam a owl:Class ;
     rdfs:label "Master Air Attack Plan Team"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-4.1-transcribed>,
@@ -2245,6 +2796,20 @@ dfo:MasterAirAttackPlanTeam a owl:Class ;
     skos:altLabel "MAAP Team"@en ;
     skos:definition "An AOC team that is part of a Combat Plans Division."@en ;
     skos:editorialNote "Figure 4.1 labels it Master Air Attack Planning Team."@en .
+
+dfo:NoStrikeList a owl:Class ;
+    rdfs:label "no-strike list"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-60-2018#term-no-strike-list> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000553,
+        cco:ont00002007 ;
+    skos:altLabel "NSL"@en ;
+    skos:definition "A doctrinal product that is a list of objects or entities protected from the effects of military operations under international law or rules of engagement."@en ;
+    skos:editorialNote "AFDP 3-60: the NSL is not a target list."@en ;
+    skos:scopeNote "CCO category: Protects the entities it lists from the effects of military operations: it prohibits engaging them, so a CCO Process Prohibition (decided 2026-12-04, Amendment 007)."@en ;
+    dfo:isInformationArtifactType true .
 
 dfo:OperationalAssessmentTeam a owl:Class ;
     rdfs:label "Operational Assessment Team"@en ;
@@ -2391,6 +2956,33 @@ dfo:WeatherSpecialtyTeam a owl:Class ;
     skos:definition "An AOC team that is one of the AOC's specialty or support functions (AFMAN 13-1AOC Vol 3 chapter 8)."@en ;
     skos:editorialNote "Specialty/support function (8.1); administratively assigned to the COD."@en .
 
+dfo:AirspaceControlOrder a owl:Class ;
+    rdfs:label "airspace control order"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch2-airspace-control-mechanisms-p4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.4>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-3.a>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-3.d> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000965 ;
+    skos:altLabel "ACO"@en ;
+    skos:definition "A doctrinal product that implements the airspace control plan as specific control procedures for a defined period, defining and establishing airspace and coordination measures for military operations."@en ;
+    skos:scopeNote "CCO category: Implements the airspace control plan as specific control procedures for defined periods, which airspace users must follow."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:C2PlanningTeam a owl:Class ;
+    rdfs:label "C2 Planning Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-4.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.4> ;
+    rdfs:comment "CQ: CQ-D2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000176 ;
+            owl:someValuesFrom dfo:CombatPlansDivision ],
+        dfo:AOCTeam ;
+    skos:altLabel "C2 Plans Team"@en ;
+    skos:definition "An AOC team that is part of a Combat Plans Division."@en ;
+    skos:editorialNote "Figure 4.1 labels it C2 Plans Team."@en .
+
 dfo:DefensiveOperationsTeam a owl:Class ;
     rdfs:label "Defensive Operations Team"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-5.1-transcribed>,
@@ -2437,6 +3029,33 @@ dfo:MarineTacticalAirCommandCenter a owl:Class ;
     skos:definition "A component air C2 node that is the senior agency of the Marine air command and control system: the operational wing command post from which the aviation combat element commander plans, supervises, coordinates, and executes MAGTF air operations, including all ATOs."@en ;
     skos:editorialNote "JP 3-30 calls it similar to the Air Force AOC."@en .
 
+dfo:TargetNominationList a owl:Class ;
+    rdfs:label "target nomination list"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p2>,
+        <https://w3id.org/aoc-dfo/source/JP-3-60-2018#term-target-nomination-list> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000686,
+        cco:ont00002007 ;
+    skos:altLabel "TNL"@en ;
+    skos:definition "A doctrinal product that is a prioritized list of targets drawn from the joint or restricted target list and nominated for inclusion on the JIPTL."@en ;
+    skos:scopeNote "CCO category: Designates, in priority order, the targets a component nominates for the JIPTL."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:AirspaceControlPlan a owl:Class ;
+    rdfs:label "airspace control plan"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch2-airspace-control-mechanisms-p3>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch4-the-airspace-control-plan-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.5>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-3.a> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000974 ;
+    skos:altLabel "ACP"@en ;
+    skos:definition "A doctrinal product, approved by the JFC, that gives specific planning guidance and procedures for the airspace control system in the joint operations area."@en ;
+    skos:scopeNote "CCO category: Prescribes the planning guidance and procedures for the airspace control system: a CCO Plan."@en ;
+    dfo:isInformationArtifactType true .
+
 dfo:AnalysisCorrelationFusionTeam a owl:Class ;
     rdfs:label "Analysis, Correlation, and Fusion Team"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-6.1-transcribed>,
@@ -2459,6 +3078,32 @@ dfo:ISROperationsTeam a owl:Class ;
             owl:someValuesFrom dfo:ISRDivision ],
         dfo:AOCTeam ;
     skos:definition "An AOC team that is part of an Intelligence, Surveillance, and Reconnaissance Division."@en .
+
+dfo:JointForceCommanderRole a owl:Class ;
+    rdfs:label "Joint Force Commander role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#I-1.a>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-1.a>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-1.b> ;
+    rdfs:comment "CQ: CQ-D7"@en ;
+    rdfs:subClassOf cco:ont00000187 ;
+    skos:altLabel "JFC"@en ;
+    skos:definition "An authority role borne by a commander who exercises command authority over a joint force: organizing assigned and attached forces, establishing subordinate commands and command relationships, and choosing how joint air operations are commanded, for example by designating a JFACC."@en .
+
+dfo:JointIntegratedPrioritizedTargetList a owl:Class ;
+    rdfs:label "joint integrated prioritized target list"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p2>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.2>,
+        <https://w3id.org/aoc-dfo/source/JP-3-60-2018#term-joint-integrated-prioritized-target-list> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000686,
+        cco:ont00002007 ;
+    skos:altLabel "JIPTL"@en ;
+    skos:definition "A doctrinal product that is a prioritized list of targets approved by the joint force commander, which feeds the ATO process."@en ;
+    skos:editorialNote "The Targeting Effects Team produces the draft; the JFC approves the list."@en ;
+    skos:scopeNote "CCO category: Designates, in priority order, the targets the JFC has approved; the ATO, not the list, tasks forces against them."@en ;
+    dfo:isInformationArtifactType true .
 
 dfo:OffensiveOperationsTeam a owl:Class ;
     rdfs:label "Offensive Operations Team"@en ;
@@ -2495,6 +3140,19 @@ dfo:AOCDivision a owl:Class ;
     rdfs:comment "CQ: CQ-D1"@en ;
     rdfs:subClassOf dfo:C2Node ;
     skos:definition "A C2 node that is one of the divisions of an Air Operations Center."@en .
+
+dfo:JFACCRole a owl:Class ;
+    rdfs:label "Joint Force Air Component Commander role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch1-the-air-component-commander-p1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-2.a>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-2.b>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-2.c>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-2.d> ;
+    rdfs:comment "CQ: CQ-D7"@en ;
+    rdfs:subClassOf cco:ont00000187 ;
+    skos:altLabel "JFACC"@en ;
+    skos:definition "An authority role, delegated by a joint force commander, of establishing unity of command and effort for joint air operations: normally tactical control over forces made available for tasking, and responsibility for planning, coordinating, executing, and assessing joint air operations."@en ;
+    skos:editorialNote "The JFC normally designates the Service component commander with the preponderance of air forces; the JFACC then normally also holds the ACA and AADC roles and may hold the SCA role (JP 3-30 II-2.d.7-9)."@en .
 
 dfo:StrategyDivision a owl:Class ;
     rdfs:label "Strategy Division"@en ;
@@ -2644,6 +3302,20 @@ dfo:TaskingProcess a owl:Class ;
     rdfs:subClassOf dfo:DoctrineProcess ;
     skos:definition "A doctrine process that produces or disseminates orders assigning missions, assets or airspace to forces. ENSIM function Tasking."@en .
 
+dfo:AirOperationsDirective a owl:Class ;
+    rdfs:label "air operations directive"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch2-airspace-control-mechanisms-p2>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-1-objectives-effects-and-guidance-p6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.4.5>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-2.d.4> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf dfo:DoctrinalProduct,
+        cco:ont00000965 ;
+    skos:altLabel "AOD"@en ;
+    skos:definition "A doctrinal product that is the JFACC's written guidance for an ATO period: intent, concept of operations, the JFC's apportionment decision, prioritized objectives and tasks, and desired effects for targeting."@en ;
+    skos:scopeNote "CCO category: Conveys the JFACC's guidance, intent, priorities and tasks, which direct the planning and execution of an ATO period."@en ;
+    dfo:isInformationArtifactType true .
+
 dfo:LiaisonElement a owl:Class ;
     rdfs:label "liaison element"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p12>,
@@ -2718,6 +3390,16 @@ dfo:AOCCell a owl:Class ;
     rdfs:subClassOf dfo:C2Node ;
     skos:definition "A C2 node that is a cell or element of an Air Operations Center, within or beside a team."@en .
 
+dfo:Decision a owl:Class ;
+    rdfs:label "decision"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.4.2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.1.11>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1> ;
+    rdfs:comment "CQ: CQ-D11"@en ;
+    rdfs:subClassOf cco:ont00000228 ;
+    skos:definition "A Planned Act in which an agent with the authority to do so chooses or approves a course of action or a product, informed by the products that feed it. ENSIM name (Decision)."@en .
+
 dfo:AirOperationsCenter a owl:Class ;
     rdfs:label "Air Operations Center"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p1>,
@@ -2778,6 +3460,26 @@ dfo:AOCTeam a owl:Class ;
     rdfs:comment "CQ: CQ-D2"@en ;
     rdfs:subClassOf dfo:C2Node ;
     skos:definition "A C2 node that is a functional team of an Air Operations Center, within a division or as a specialty or support team."@en .
+
+dfo:DoctrinalProduct a owl:Class ;
+    rdfs:label "doctrinal product"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-aoc-organization-p6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.5>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1> ;
+    rdfs:comment "CQ: CQ-D9 CQ-D10"@en ;
+    rdfs:subClassOf cco:ont00000958 ;
+    skos:definition "An Information Content Entity that doctrine names as a product of air operations planning, execution or assessment, such as an order, plan, target list or report."@en .
+
+dfo:informedBy a owl:ObjectProperty ;
+    rdfs:label "informed by"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.1>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1> ;
+    rdfs:comment "CQ: CQ-D11"@en ;
+    rdfs:domain dfo:Decision ;
+    rdfs:range cco:ont00000958 ;
+    skos:definition "x informed by y: x is a decision and y is an information content entity that the decision's agent takes into account in making it. Mirrors ENSIM's informedBy, which lists participants."@en .
 
 dfo:PlanningProcess a owl:Class ;
     rdfs:label "planning process"@en ;

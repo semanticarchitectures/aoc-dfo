@@ -34,6 +34,10 @@ def test_blank_node_order_is_stable_across_parses():
     ex:Cycle rdfs:subClassOf """ + ", ".join(
         f"[ a owl:Restriction ; owl:onProperty ex:part ; owl:someValuesFrom ex:S{i} ]" for i in range(8)
     ) + " .\n ex:Other rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:part ; owl:someValuesFrom ex:S0 ] ."
+    # the same nested filler under restrictions on two classes (as decision agents are written)
+    ttl += "".join(
+        f"\n ex:D{i} rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:agent ; owl:someValuesFrom "
+        f"[ a owl:Restriction ; owl:onProperty ex:bearer ; owl:someValuesFrom ex:Role ] ] ." for i in range(3))
     outputs = {canonical_turtle(Graph().parse(data=ttl, format="turtle")) for _ in range(5)}
     assert len(outputs) == 1
     # the same restriction on two classes stays two blank nodes

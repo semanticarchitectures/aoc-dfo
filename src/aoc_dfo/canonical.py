@@ -18,8 +18,10 @@ def _relabel_bnodes(graph: Graph) -> Graph:
     serializer's order (it sorts blank nodes by label) is the same on every run and after a re-parse.
 
     A blank node's content signature is its outgoing triples, with blank objects replaced by their
-    own signatures (restrictions, unions and RDF lists nest without cycles). Two blank nodes with the
-    same content but different referrers (the same restriction on two classes) stay distinct.
+    own signatures (restrictions, unions and RDF lists nest without cycles). The label adds where the
+    node sits, following referrers up to named resources, so copies of one expression under different
+    classes (the same restriction on two classes, or the same nested filler under two restrictions)
+    stay distinct and are not merged.
     """
     bnodes = {n for t in graph for n in (t[0], t[2]) if isinstance(n, BNode)}
     if not bnodes:
@@ -36,11 +38,21 @@ def _relabel_bnodes(graph: Graph) -> Graph:
         content[b] = hashlib.sha1("\n".join(parts).encode()).hexdigest()
         return content[b]
 
-    label = {}
-    for b in bnodes:
-        refs = sorted(f"{content.get(s) or sig(s) if isinstance(s, BNode) else s.n3()} {p.n3()}"
+    ident: dict[BNode, str] = {}
+
+    def where(b: BNode, path: frozenset = frozenset()) -> str:
+        """Content plus where the node sits: its referrers, followed up to named resources, so two
+        copies of one expression under different classes keep different labels."""
+        if b in ident:
+            return ident[b]
+        if b in path:
+            return "cycle"
+        refs = sorted(f"{where(s, path | {b}) if isinstance(s, BNode) else s.n3()} {p.n3()}"
                       for s, p in graph.subject_predicates(b))
-        label[b] = BNode("b" + hashlib.sha1((sig(b) + "|" + "|".join(refs)).encode()).hexdigest()[:16])
+        ident[b] = hashlib.sha1((sig(b) + "|" + "|".join(refs)).encode()).hexdigest()
+        return ident[b]
+
+    label = {b: BNode("b" + where(b)[:16]) for b in bnodes}
     out = Graph()
     for prefix, ns in graph.namespaces():
         out.bind(prefix, ns, override=True)

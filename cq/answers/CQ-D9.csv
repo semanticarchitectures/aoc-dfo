@@ -1,0 +1,28 @@
+productLabel,categoryLabel,rationale
+battle damage assessment report,descriptive,"CCO category: Describes the damage or effects resulting from applying capabilities to a target: an account of observed results, so also a CCO Report."
+intelligence summary,descriptive,CCO category: Describes the intelligence situation for a period: a CCO Report.
+mission report,descriptive,CCO category: Describes the conduct and results of a mission: a CCO Report.
+operational assessment report,descriptive,CCO category: Describes the progress of operations toward objectives: a CCO Report.
+candidate target list,designative,CCO category: Designates entities submitted for further target development.
+component prioritized collection list,designative,"CCO category: Designates, in priority order, the component's collection requirements."
+joint integrated prioritized collection list,designative,"CCO category: Designates, in priority order, the joint force's collection and exploitation requirements."
+joint integrated prioritized target list,designative,"CCO category: Designates, in priority order, the targets the JFC has approved; the ATO, not the list, tasks forces against them."
+joint target list,designative,CCO category: Designates validated targets; it directs no action by itself.
+target nomination list,designative,"CCO category: Designates, in priority order, the targets a component nominates for the JIPTL."
+ISR synchronization matrix,prescriptive,"CCO category: Prescribes the intended scheduling and employment of ISR assets, which the ATO must reflect (AFMAN 13-1AOC Vol 3 para 6.6.2.3.7): a CCO Plan."
+air apportionment recommendation,prescriptive,"CCO category: Proposes the weight of effort to devote to air operations; once the JFC approves it, it directs allocation. Classed by what it is for, not by whether it has been approved yet."
+air operations directive,prescriptive,"CCO category: Conveys the JFACC's guidance, intent, priorities and tasks, which direct the planning and execution of an ATO period."
+air tasking order,prescriptive,"CCO category: Tasks components, units and C2 agencies with sorties, capabilities and forces against targets and missions: it directs action."
+airspace control order,prescriptive,"CCO category: Implements the airspace control plan as specific control procedures for defined periods, which airspace users must follow."
+airspace control plan,prescriptive,CCO category: Prescribes the planning guidance and procedures for the airspace control system: a CCO Plan.
+area air defense plan,prescriptive,CCO category: Prescribes how defensive counterair operations are integrated with other air operations: a CCO Plan.
+cyberspace tasking order,prescriptive,"CCO category: Tasks cyberspace operations, as the ATO tasks air operations."
+integrated tasking order,prescriptive,CCO category: Would task and synchronize capabilities across components and domains.
+joint air operations plan,prescriptive,CCO category: Prescribes a connected series of intended air operations to achieve the JFC's objectives: a CCO Plan.
+master air attack plan,prescriptive,"CCO category: Prescribes the time-phased scheme of maneuver for an ATO period, allocating resources against approved targets: a CCO Plan."
+no-strike list,prescriptive,"CCO category: Protects the entities it lists from the effects of military operations: it prohibits engaging them, so a CCO Process Prohibition (decided 2026-12-04, Amendment 007)."
+"reconnaissance, surveillance, and target acquisition annex",prescriptive,CCO category: Prescribes the ISR collection to be flown in an ATO period: a CCO Plan.
+restricted target list,prescriptive,"CCO category: Carries engagement restrictions on the targets it lists: it regulates engagement, so a CCO Process Regulation (decided 2026-12-04, Amendment 007)."
+rules of engagement,prescriptive,"CCO category: Delineate the circumstances and limitations under which forces may engage: they permit and restrict processes, so a CCO Process Regulation."
+special instructions,prescriptive,CCO category: Give airspace users operational and tactical direction at the level of detail needed.
+common tactical picture,representational,"CCO category: Represents the current, projected and planned disposition of forces as a fused track picture rather than stating facts in text."
