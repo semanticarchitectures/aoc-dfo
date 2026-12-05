@@ -1,18 +1,694 @@
 # AOC-DFO — public, unclassified content only (HANDLING.md).
 # Canonical Turtle: format with `uv run aoc-dfo fmt`; CI rejects other layouts.
 
+@prefix cco: <https://www.commoncoreontologies.org/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dfo: <https://w3id.org/aoc-dfo/ontology#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/aoc-dfo/aoc-messages> a owl:Ontology ;
     rdfs:label "AOC-DFO message types"@en ;
-    dcterms:description "Message types (IBE) and their content (ICE), generated from catalog/messages.csv (design §3.3)."@en ;
+    dcterms:description "Message types (IBE) and their content (ICE), generated from catalog/messages/messages.csv (design §3.3). Imports aoc-doctrine for the products messages convey (Amendment 008 C2)."@en ;
     dcterms:license <https://www.apache.org/licenses/LICENSE-2.0> ;
     dcterms:source <https://github.com/semanticarchitectures/aoc-dfo> ;
     dcterms:title "AOC-DFO message types"@en ;
     rdfs:comment "Public, unclassified content only (HANDLING.md). Upper ontologies at the AKS shared pin: BFO 2020 release-2024-01-29, CCO v2.2."@en ;
-    owl:imports <https://w3id.org/aoc-dfo/aoc-domain>,
+    owl:imports <https://w3id.org/aoc-dfo/aoc-doctrine>,
+        <https://w3id.org/aoc-dfo/aoc-domain>,
         <https://w3id.org/aoc-dfo/aoc-msgstruct> ;
     owl:versionIRI <https://w3id.org/aoc-dfo/0.1.0/aoc-messages> ;
     owl:versionInfo "0.1.0" .
+
+dfo:ATONEWSMessageCarrier a owl:Class ;
+    rdfs:label "ATO network enabled weapon supplement carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#front>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.5.11> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:ATONEWSMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries ATO network enabled weapon supplement content."@en .
+
+dfo:AirSupportRequestMessageCarrier a owl:Class ;
+    rdfs:label "air support request carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.2.8>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.3.3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.c.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.e.2.a> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:AirSupportRequestMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries air support request content."@en .
+
+dfo:AirTaskingOrderMessageCarrier a owl:Class ;
+    rdfs:label "ATO message carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.3.6>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#E-3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#I-3.c>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#exsum-xvii>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AirTaskingOrderNumberType> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:AirTaskingOrderMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries ATO message content."@en .
+
+dfo:AirspaceControlOrderMessageCarrier a owl:Class ;
+    rdfs:label "ACO message carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch2-airspace-control-mechanisms-p4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.5.2>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AreaOfValidityType> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:AirspaceControlOrderMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries ACO message content."@en .
+
+dfo:AirspaceCoordinatingMeasureRequestCarrier a owl:Class ;
+    rdfs:label "airspace coordinating measure request carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.5.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.5.2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.5.6.7> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:AirspaceCoordinatingMeasureRequest ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries airspace coordinating measure request content."@en .
+
+dfo:AllocationRequestMessageCarrier a owl:Class ;
+    rdfs:label "allocation request carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.2.7>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#fig-III-13> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:AllocationRequestMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries allocation request content."@en .
+
+dfo:ChatMessageCarrier a owl:Class ;
+    rdfs:label "chat message carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch4-communications-planning-p2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.1.7>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.3.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.5.2> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:ChatMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries chat message content."@en .
+
+dfo:EmailMessageCarrier a owl:Class ;
+    rdfs:label "email message carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8.7.3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-9.2> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:EmailMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries email message content."@en .
+
+dfo:InflightReportMessageCarrier a owl:Class ;
+    rdfs:label "in-flight report carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.7.6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.4.3.4> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:InflightReportMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries in-flight report content."@en .
+
+dfo:IntelligenceReportMessageCarrier a owl:Class ;
+    rdfs:label "intelligence report carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8.8> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:IntelligenceReportMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries intelligence report content."@en .
+
+dfo:IntelligenceSummaryMessageCarrier a owl:Class ;
+    rdfs:label "intelligence summary carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.4.2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.6> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:IntelligenceSummaryMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries intelligence summary content."@en .
+
+dfo:JointTacticalAirStrikeRequestCarrier a owl:Class ;
+    rdfs:label "joint tactical air strike request carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch4-close-air-support-requests-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-9.a.4.a.1.a> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:JointTacticalAirStrikeRequest ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries joint tactical air strike request content."@en .
+
+dfo:Link16JSeriesMessageCarrier a owl:Class ;
+    rdfs:label "Link 16 J-series message carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-key-networks-p4>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch6-digitally-aided-cas-considerations-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.5.2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#term-Link-16> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:Link16JSeriesMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries Link 16 J-series message content."@en .
+
+dfo:MAAPBriefingCarrier a owl:Class ;
+    rdfs:label "MAAP briefing carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.4-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.3.1> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:MAAPBriefing ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries MAAP briefing content."@en .
+
+dfo:MissionReportMessageCarrier a owl:Class ;
+    rdfs:label "mission report message carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8.8> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:MissionReportMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries mission report message content."@en .
+
+dfo:OperationalTaskingDataLinkMessageCarrier a owl:Class ;
+    rdfs:label "operational tasking data link message carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch6-digitally-aided-cas-considerations-p2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.1.10>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.3.6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.3.8>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#E-3>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:OperationalTaskingMessageNameType> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:OperationalTaskingDataLinkMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries operational tasking data link message content."@en .
+
+dfo:OperationalTaskingDataLinkNEWSMessageCarrier a owl:Class ;
+    rdfs:label "operational tasking data link network enabled weapons message carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.5.10>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:OperationalTaskingMessageNameType> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:OperationalTaskingDataLinkNEWSMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries operational tasking data link network enabled weapons message content."@en .
+
+dfo:PublishedDocumentCarrier a owl:Class ;
+    rdfs:label "published document carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#appA-dd-mmm-yyyy-p3>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch2-airspace-control-mechanisms-p3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.4.5> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:PublishedDocument ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries published document content."@en .
+
+dfo:SituationReportMessageCarrier a owl:Class ;
+    rdfs:label "situation report carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.3.1.15>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-9.6.7.4.1> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:SituationReportMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries situation report content."@en .
+
+dfo:SortieAllotmentMessageCarrier a owl:Class ;
+    rdfs:label "sortie allotment message carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.4-transcribed> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:SortieAllotmentMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries sortie allotment message content."@en .
+
+dfo:TacticalOperationsDataMessageCarrier a owl:Class ;
+    rdfs:label "tactical operations data message carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.3.6>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#E-3> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:TacticalOperationsDataMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries tactical operations data message content."@en .
+
+dfo:VMFKSeriesMessageCarrier a owl:Class ;
+    rdfs:label "VMF K-series message carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch6-digitally-aided-cas-considerations-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.1> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:VMFKSeriesMessage ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries VMF K-series message content."@en .
+
+dfo:VideoTeleconferenceCarrier a owl:Class ;
+    rdfs:label "video teleconference carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-9.2> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:VideoTeleconference ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries video teleconference content."@en .
+
+dfo:VoiceCommunicationCarrier a owl:Class ;
+    rdfs:label "voice communication carrier"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch6-digitally-aided-cas-considerations-p3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.4.6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.5.2> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000101 ;
+            owl:someValuesFrom dfo:VoiceCommunication ],
+        cco:ont00000253 ;
+    skos:definition "An Information Bearing Entity that carries voice communication content."@en .
+
+dfo:ATONEWSMessage a owl:Class ;
+    rdfs:label "ATO network enabled weapon supplement"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#front>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.5.11> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dfo:conveysProduct ;
+            owl:someValuesFrom dfo:AirTaskingOrder ],
+        cco:ont00002010 ;
+    skos:altLabel "ATONEWS"@en ;
+    skos:definition "Information content that supplements the ATO with the data needed to employ network-enabled weapons."@en ;
+    skos:editorialNote "Standard not stated in the ingested sources."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:AirSupportRequestMessage a owl:Class ;
+    rdfs:label "air support request"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.2.8>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.3.3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.c.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.e.2.a> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf cco:ont00002010 ;
+    skos:altLabel "AIRSUPREQ"@en ;
+    skos:definition "Information content that requests air support (preplanned or immediate) from a ground component through its air-ground system."@en ;
+    skos:editorialNote "Standard not stated in the ingested sources."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:AirTaskingOrderMessage a owl:Class ;
+    rdfs:label "ATO message"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.3.6>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#E-3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#I-3.c>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#exsum-xvii>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AirTaskingOrderNumberType> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue dfo:USMTF ;
+            owl:onProperty dfo:conformsToStandard ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:conveysProduct ;
+            owl:someValuesFrom dfo:RSTAAnnex ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:conveysProduct ;
+            owl:someValuesFrom dfo:AirTaskingOrder ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:conveysProduct ;
+            owl:someValuesFrom dfo:RulesOfEngagement ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:conveysProduct ;
+            owl:someValuesFrom dfo:SpecialInstructions ],
+        cco:ont00002010 ;
+    skos:altLabel "ATO"@en ;
+    skos:definition "Information content that disseminates the ATO, with its special instructions and annexes, to components, subordinate units and C2 agencies."@en ;
+    skos:editorialNote "JP 3-30 calls it 'the ATO message'; SPINS are 'located in the ATO' (I-3.c), and the ROE are restated in section five of the SPINS (AFDP 3-60). USMTF: NIEM's usmtf namespace defines the ATO number field."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:AirspaceControlOrderMessage a owl:Class ;
+    rdfs:label "ACO message"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch2-airspace-control-mechanisms-p4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.5.2>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AreaOfValidityType> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue dfo:USMTF ;
+            owl:onProperty dfo:conformsToStandard ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:conveysProduct ;
+            owl:someValuesFrom dfo:AirspaceControlOrder ],
+        cco:ont00002010 ;
+    skos:altLabel "ACO"@en ;
+    skos:definition "Information content that disseminates the airspace control order and its changes to airspace users."@en ;
+    skos:editorialNote "AFMAN 13-1AOC Vol 3: 'ACO and ACO changes, properly formatted IAW US Message Text Format (USMTF) requirements'."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:AirspaceCoordinatingMeasureRequest a owl:Class ;
+    rdfs:label "airspace coordinating measure request"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.5.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.5.2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.5.6.7> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf cco:ont00002010 ;
+    skos:altLabel "ACM request"@en ;
+    skos:definition "Information content that requests an airspace coordinating measure, which the Airspace Management Team evaluates against the ACP and AOD."@en ;
+    skos:editorialNote "Standard not stated in the ingested sources."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:AllocationRequestMessage a owl:Class ;
+    rdfs:label "allocation request"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.2.7>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#fig-III-13> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf cco:ont00002010 ;
+    skos:altLabel "ALLOREQ"@en ;
+    skos:definition "Information content that carries a component's allocation requests into the air tasking cycle."@en ;
+    skos:editorialNote "Standard not stated in the ingested sources."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:ChatMessage a owl:Class ;
+    rdfs:label "chat message"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch4-communications-planning-p2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.1.7>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.3.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.5.2> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue dfo:Unstructured ;
+            owl:onProperty dfo:conformsToStandard ],
+        cco:ont00002010 ;
+    skos:altLabel "chat"@en ;
+    skos:definition "Information content that exchanges text in real time between AOC positions and C2 nodes under the AOC chat plan."@en ;
+    skos:scopeNote "Medium: internet relay chat."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:EmailMessage a owl:Class ;
+    rdfs:label "email message"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8.7.3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-9.2> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue dfo:Unstructured ;
+            owl:onProperty dfo:conformsToStandard ],
+        cco:ont00002010 ;
+    skos:altLabel "email"@en ;
+    skos:definition "Information content that exchanges messages and files over AOC networks, including theater-wide intelligence dissemination."@en ;
+    skos:scopeNote "Medium: email."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:InflightReportMessage a owl:Class ;
+    rdfs:label "in-flight report"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.7.6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.4.3.4> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf cco:ont00002010 ;
+    skos:altLabel "INFLTREP"@en ;
+    skos:definition "Information content that reports threats, observations and results from an aircraft in flight, relayed to AOC teams."@en ;
+    skos:editorialNote "Standard not stated in the ingested sources."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:IntelligenceReportMessage a owl:Class ;
+    rdfs:label "intelligence report"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8.8> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf cco:ont00002010 ;
+    skos:altLabel "INTREP"@en ;
+    skos:definition "Information content that reports intelligence from units; the Unit Support Cell distributes INTREPs to AOC functions and outside agencies."@en ;
+    skos:editorialNote "Standard not stated in the ingested sources."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:IntelligenceSummaryMessage a owl:Class ;
+    rdfs:label "intelligence summary"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.4.2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.6> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dfo:conveysProduct ;
+            owl:someValuesFrom dfo:IntelligenceSummary ],
+        cco:ont00002010 ;
+    skos:altLabel "DISUM"@en,
+        "INTSUM"@en ;
+    skos:definition "Information content that summarizes the intelligence situation; the daily intelligence summary (DISUM) is its daily form."@en ;
+    skos:editorialNote "Standard not stated in the ingested sources."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:JointTacticalAirStrikeRequest a owl:Class ;
+    rdfs:label "joint tactical air strike request"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch4-close-air-support-requests-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-9.a.4.a.1.a> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf cco:ont00002044 ;
+    skos:altLabel "DD Form 1972"@en,
+        "JTAR"@en ;
+    skos:definition "Information content that requests preplanned close air support, submitted through the components' air-ground systems to the JFACC."@en ;
+    skos:editorialNote "A DoD form, not a message standard."@en ;
+    skos:scopeNote "Medium: DD Form 1972."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:Link16JSeriesMessage a owl:Class ;
+    rdfs:label "Link 16 J-series message"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-key-networks-p4>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch6-digitally-aided-cas-considerations-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.5.2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#term-Link-16> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dfo:conveysProduct ;
+            owl:someValuesFrom dfo:CommonTacticalPicture ],
+        [ a owl:Restriction ;
+            owl:hasValue dfo:Link16 ;
+            owl:onProperty dfo:conformsToStandard ],
+        cco:ont00002010 ;
+    skos:altLabel "J-series"@en ;
+    skos:definition "Information content that exchanges the tactical picture and digital control data in near-real time among aircraft, ships and ground forces."@en ;
+    skos:editorialNote "Named only as a family; individual J-series messages are defined in MIL-STD-6016, which is not public."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:MAAPBriefing a owl:Class ;
+    rdfs:label "MAAP briefing"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.4-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.3.1> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue dfo:Unstructured ;
+            owl:onProperty dfo:conformsToStandard ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:conveysProduct ;
+            owl:someValuesFrom dfo:MasterAirAttackPlan ],
+        cco:ont00002001 ;
+    skos:altLabel "MAAP brief"@en,
+        "MAAP decision brief"@en ;
+    skos:definition "Information content that presents the MAAP to the JFACC for approval before ATO production."@en ;
+    skos:scopeNote "Medium: briefing."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:MissionReportMessage a owl:Class ;
+    rdfs:label "mission report message"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8.8> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dfo:conveysProduct ;
+            owl:someValuesFrom dfo:MissionReport ],
+        cco:ont00002010 ;
+    skos:altLabel "MISREP"@en ;
+    skos:definition "Information content that reports a mission's conduct and results from the tasked unit."@en ;
+    skos:editorialNote "Standard not stated in the ingested sources."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:OperationalTaskingDataLinkMessage a owl:Class ;
+    rdfs:label "operational tasking data link message"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch6-digitally-aided-cas-considerations-p2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.1.10>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.3.6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.3.8>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#E-3>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:OperationalTaskingMessageNameType> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue dfo:USMTF ;
+            owl:onProperty dfo:conformsToStandard ],
+        cco:ont00002010 ;
+    skos:altLabel "OPTASKLINK"@en ;
+    skos:definition "Information content that publishes the data link architecture and parameters (networks, units, combat net radio segment) for an area of operations."@en ;
+    skos:editorialNote "USMTF: NIEM's usmtf namespace names the Operational Tasking (OPTASK) message family."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:OperationalTaskingDataLinkNEWSMessage a owl:Class ;
+    rdfs:label "operational tasking data link network enabled weapons message"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.5.10>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:OperationalTaskingMessageNameType> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue dfo:USMTF ;
+            owl:onProperty dfo:conformsToStandard ],
+        cco:ont00002010 ;
+    skos:altLabel "OPTASKLINK NEWS"@en ;
+    skos:definition "Information content that publishes the data link parameters for employing network-enabled weapons over Link 16 and VMF."@en ;
+    skos:editorialNote "USMTF: an OPTASK message (NIEM usmtf namespace)."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:PublishedDocument a owl:Class ;
+    rdfs:label "published document"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#appA-dd-mmm-yyyy-p3>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch2-airspace-control-mechanisms-p3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.4.5> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty dfo:conveysProduct ;
+            owl:someValuesFrom dfo:AirOperationsDirective ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:conveysProduct ;
+            owl:someValuesFrom dfo:AirspaceControlPlan ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:conveysProduct ;
+            owl:someValuesFrom dfo:JointAirOperationsPlan ],
+        [ a owl:Restriction ;
+            owl:hasValue dfo:Unstructured ;
+            owl:onProperty dfo:conformsToStandard ],
+        cco:ont00002039 ;
+    skos:definition "Information content that disseminates a plan or guidance as a document in its own right or as an annex to another."@en ;
+    skos:editorialNote "AFDP 3-52: the ACP may be distributed as a separate document or as an annex to the JAOP; AFMAN 13-1AOC Vol 3: the AOD is the JFACC's written guidance."@en ;
+    skos:scopeNote "Medium: document."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:SituationReportMessage a owl:Class ;
+    rdfs:label "situation report"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.3.1.15>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-9.6.7.4.1> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf cco:ont00002010 ;
+    skos:altLabel "SITREP"@en ;
+    skos:definition "Information content that informs higher headquarters of the situation and activity, for example air mobility activity in the theater."@en ;
+    skos:editorialNote "Standard not stated in the ingested sources."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:SortieAllotmentMessage a owl:Class ;
+    rdfs:label "sortie allotment message"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.4-transcribed> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf cco:ont00002010 ;
+    skos:altLabel "SORTIEALOT"@en ;
+    skos:definition "Information content that allots component sorties to the joint air effort; an input to weaponeering and allocation and ATO production."@en ;
+    skos:editorialNote "AFMAN 13-1AOC Vol 3 Figure 2.1 names it 'SORTIEALOT message'; standard not stated in the ingested sources."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:TacticalOperationsDataMessage a owl:Class ;
+    rdfs:label "tactical operations data message"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.3.6>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#E-3> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf cco:ont00002010 ;
+    skos:definition "Information content that publishes tactical operations data produced by the C2 Plans Team with the daily ACO."@en ;
+    skos:editorialNote "Purpose stated only in passing; standard not stated in the ingested sources."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:VMFKSeriesMessage a owl:Class ;
+    rdfs:label "VMF K-series message"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch6-digitally-aided-cas-considerations-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.1> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue dfo:VMF ;
+            owl:onProperty dfo:conformsToStandard ],
+        cco:ont00002010 ;
+    skos:altLabel "K-series"@en ;
+    skos:definition "Information content that exchanges digitally aided close air support and network-enabled weapon data over combat net radio."@en ;
+    skos:editorialNote "Named only as a family; individual K-series messages are defined in MIL-STD-6017, which is not public."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:VideoTeleconference a owl:Class ;
+    rdfs:label "video teleconference"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-9.2> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue dfo:Unstructured ;
+            owl:onProperty dfo:conformsToStandard ],
+        cco:ont00002001 ;
+    skos:altLabel "VTC"@en ;
+    skos:definition "Information content that exchanges audio and video between C2 nodes over AOC communications services."@en ;
+    skos:scopeNote "Medium: video teleconference."@en ;
+    dfo:isInformationArtifactType true .
+
+dfo:VoiceCommunication a owl:Class ;
+    rdfs:label "voice communication"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch6-digitally-aided-cas-considerations-p3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.4.6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.5.2> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M2"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue dfo:Unstructured ;
+            owl:onProperty dfo:conformsToStandard ],
+        cco:ont00002010 ;
+    skos:altLabel "voice"@en ;
+    skos:definition "Information content that exchanges spoken information; the principal means of communication during close air support, and used for warning nets."@en ;
+    skos:scopeNote "Medium: voice radio and telephone."@en ;
+    dfo:isInformationArtifactType true .

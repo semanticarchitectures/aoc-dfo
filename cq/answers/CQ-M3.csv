@@ -1,0 +1,25 @@
+standardLabel,messageLabel,medium
+,ATO network enabled weapon supplement,
+,air support request,
+,airspace coordinating measure request,
+,allocation request,
+,in-flight report,
+,intelligence report,
+,intelligence summary,
+,joint tactical air strike request,Medium: DD Form 1972.
+,mission report message,
+,situation report,
+,sortie allotment message,
+,tactical operations data message,
+Link 16,Link 16 J-series message,
+US Message Text Format,ACO message,
+US Message Text Format,ATO message,
+US Message Text Format,operational tasking data link message,
+US Message Text Format,operational tasking data link network enabled weapons message,
+Variable Message Format,VMF K-series message,
+unstructured,MAAP briefing,Medium: briefing.
+unstructured,chat message,Medium: internet relay chat.
+unstructured,email message,Medium: email.
+unstructured,published document,Medium: document.
+unstructured,video teleconference,Medium: video teleconference.
+unstructured,voice communication,Medium: voice radio and telephone.

@@ -45,13 +45,13 @@ Tasks changed or added by Amendment 001 are marked *(A001)*.
 
 ## Phase 3 — Message structure and catalog
 
-- [ ] **3.1** Author `aoc-msgstruct.ttl`: set/segment/field/group classes, format-standard instances (under Prescriptive ICE), structural properties. _Requirements: R6.5_ *(A001)*
-- [ ] **3.2** Define `catalog/messages.csv` schema (id, standard, version, conveyed products, tier, notes). _Requirements: R4.1_
-- [ ] **3.3** Extract message types associated with AOC functions from public doctrine and system documentation: USMTF sets, J-series, VMF K-series, MTF-XML, NIEM-MilOps exchanges (names and purposes only). _Requirements: R4.3_ *(A001)*
-- [ ] **3.4** Identify unstructured flows (chat, briefings, voice) from doctrine and catalog them with the medium named. _Requirements: R4.2_
-- [ ] **3.5** Map each doctrinal product and inter-node exchange to at least one catalog entry; log unmapped flows. _Requirements: R4.2_
-- [ ] **3.6** Build the `build-messages` generator: `messages.csv` → `aoc-messages.ttl` (IBE + ICE per type, `conveysProduct`, `conformsToStandard`, artifact-type flag). _Requirements: R4.4, R13.2_ *(A001)*
-- [ ] **3.7** Review gate: catalog completeness against Phase 2 products and flows.
+- [x] **3.1** Author `aoc-msgstruct.ttl`: set/segment/field/group classes, format-standard instances (under Prescriptive ICE), structural properties. _Requirements: R6.5_ *(A001, A008)* — done 2026-12-05: structural classes under Media Content Entity (A008 C1), six format-standard individuals, structural properties.
+- [x] **3.2** Define `catalog/messages.csv` schema (id, standard, version, conveyed products, tier, notes). _Requirements: R4.1_ — done 2026-12-05 at `catalog/messages/messages.csv` (A008 C6).
+- [x] **3.3** Extract message types associated with AOC functions from public doctrine and system documentation: USMTF sets, J-series, VMF K-series, MTF-XML, NIEM-MilOps exchanges (names and purposes only). _Requirements: R4.3_ *(A001, A008)* — done 2026-12-05: 24 message types named in the ingested doctrine; standard stated only where a public source states it (A008 C3).
+- [x] **3.4** Identify unstructured flows (chat, briefings, voice) from doctrine and catalog them with the medium named. _Requirements: R4.2_ — done 2026-12-05: chat, voice, MAAP briefing, VTC, email, published document, each with its medium (A008 C4).
+- [x] **3.5** Map each doctrinal product and inter-node exchange to at least one catalog entry; log unmapped flows. _Requirements: R4.2_ — done 2026-12-05 for products: 12 conveyed, 15 logged in `catalog/messages/unmapped-products.csv`; inter-node exchanges map with tasks 7.x (A008 C7).
+- [x] **3.6** Build the `build-messages` generator: `messages.csv` → `aoc-messages.ttl` (IBE + ICE per type, `conveysProduct`, `conformsToStandard`, artifact-type flag). _Requirements: R4.4, R13.2_ *(A001, A008)* — done 2026-12-05: `uv run aoc-dfo messages`; CQ-M1 to CQ-M3.
+- [ ] **3.7** Review gate: catalog completeness against Phase 2 products and flows. — review packet: `docs/reviews/3.7-message-catalog-review.md` (2026-12-05).
 
 ## Phase 4 — Element extraction and canonical vocabulary
 

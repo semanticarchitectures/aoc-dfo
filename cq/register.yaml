@@ -150,3 +150,38 @@ questions:
         ?product rdfs:label ?productLabel .
       } ORDER BY ?deciderLabel ?decisionLabel ?productLabel
 
+  - id: CQ-M1
+    question: Which message types convey each doctrinal product, and under which format standard?
+    layer: messages
+    sparql: |
+      SELECT ?productLabel ?messageLabel ?standardLabel WHERE {
+        ?message rdfs:subClassOf ?c ; rdfs:label ?messageLabel .
+        ?c owl:onProperty dfo:conveysProduct ; owl:someValuesFrom ?product .
+        ?product rdfs:label ?productLabel .
+        OPTIONAL { ?message rdfs:subClassOf ?s . ?s owl:onProperty dfo:conformsToStandard ;
+                   owl:hasValue ?standard . ?standard rdfs:label ?standardLabel }
+      } ORDER BY ?productLabel ?messageLabel
+
+  - id: CQ-M2
+    question: Which doctrinal products does no catalogued message type convey?
+    layer: messages
+    sparql: |
+      SELECT ?productLabel WHERE {
+        ?product rdfs:subClassOf dfo:DoctrinalProduct ; rdfs:label ?productLabel .
+        FILTER NOT EXISTS { ?r owl:onProperty dfo:conveysProduct ; owl:someValuesFrom ?product }
+      } ORDER BY ?productLabel
+
+  - id: CQ-M3
+    question: Which message types conform to each format standard, and which have no standard stated in the public sources?
+    layer: messages
+    sparql: |
+      PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+      SELECT ?standardLabel ?messageLabel ?medium WHERE {
+        ?message rdfs:subClassOf ?a ; rdfs:label ?messageLabel .
+        ?carrier rdfs:subClassOf ?b . ?b owl:onProperty obo:BFO_0000101 ; owl:someValuesFrom ?message .
+        OPTIONAL { ?message rdfs:subClassOf ?s . ?s owl:onProperty dfo:conformsToStandard ;
+                   owl:hasValue ?standard . ?standard rdfs:label ?standardLabel }
+        OPTIONAL { ?message skos:scopeNote ?medium }
+        FILTER(?a = cco:ont00002010 || ?a = cco:ont00002039 || ?a = cco:ont00002044 || ?a = cco:ont00002001)
+      } ORDER BY ?standardLabel ?messageLabel
+

@@ -1,0 +1,14 @@
+productLabel,messageLabel,standardLabel
+air operations directive,published document,unstructured
+air tasking order,ATO message,US Message Text Format
+air tasking order,ATO network enabled weapon supplement,
+airspace control order,ACO message,US Message Text Format
+airspace control plan,published document,unstructured
+common tactical picture,Link 16 J-series message,Link 16
+intelligence summary,intelligence summary,
+joint air operations plan,published document,unstructured
+master air attack plan,MAAP briefing,unstructured
+mission report,mission report message,
+"reconnaissance, surveillance, and target acquisition annex",ATO message,US Message Text Format
+rules of engagement,ATO message,US Message Text Format
+special instructions,ATO message,US Message Text Format
