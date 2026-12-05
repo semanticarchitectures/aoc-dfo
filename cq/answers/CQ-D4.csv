@@ -1,0 +1,42 @@
+category,node,label
+dfo:AirComponentStaffElement,dfo:AFFORA6Directorate,AFFOR Communications Directorate
+dfo:AirComponentStaffElement,dfo:AFFORA2Directorate,"AFFOR Intelligence, Surveillance, and Reconnaissance Directorate"
+dfo:AirComponentStaffElement,dfo:AFFORA4Directorate,AFFOR Logistics Directorate
+dfo:AirComponentStaffElement,dfo:AFFORA1Directorate,"AFFOR Manpower, Personnel, and Services Directorate"
+dfo:AirComponentStaffElement,dfo:AFFORA3Directorate,AFFOR Operations Directorate
+dfo:AirComponentStaffElement,dfo:AFFORA5Directorate,AFFOR Plans and Requirements Directorate
+dfo:AirComponentStaffElement,dfo:AFFORStaff,AFFOR Staff
+dfo:AirComponentStaffElement,dfo:AFFORA10Directorate,AFFOR Strategic Deterrence and Nuclear Integration Directorate
+dfo:AirComponentStaffElement,dfo:AFFORA8Directorate,AFFOR Strategic Plans and Programs Directorate
+dfo:AirComponentStaffElement,dfo:AFFORA9Directorate,"AFFOR Studies, Analyses, Assessments, and Lessons Learned Directorate"
+dfo:AirComponentStaffElement,dfo:JointAirComponentCoordinationElement,Joint Air Component Coordination Element
+dfo:ComponentAirC2Node,dfo:DirectAirSupportCenter,Direct Air Support Center
+dfo:ComponentAirC2Node,dfo:MarineTacticalAirCommandCenter,Marine Tactical Air Command Center
+dfo:ComponentAirC2Node,dfo:MaritimeOperationsCenter,Maritime Operations Center
+dfo:ComponentAirC2Node,dfo:NavyTacticalAirControlCenter,Navy Tactical Air Control Center
+dfo:ComponentAirC2Node,dfo:TacticalAirDirectionCenter,Tactical Air Direction Center
+dfo:ComponentAirC2Node,dfo:TacticalAirOperationsCenter,Tactical Air Operations Center
+dfo:ISRNode,dfo:DCGSUnit,Distributed Common Ground System Unit
+dfo:ISRNode,dfo:JointIntelligenceOperationsCenter,Joint Intelligence Operations Center
+dfo:ISRNode,dfo:PEDUnit,"Processing, Exploitation, and Dissemination Unit"
+dfo:JointForceC2Node,dfo:JointForceStaff,Joint Force Staff
+dfo:JointForceC2Node,dfo:JointIntelligenceOperationsCenter,Joint Intelligence Operations Center
+dfo:JointForceC2Node,dfo:JointOperationsCenter,Joint Operations Center
+dfo:LiaisonElement,dfo:AirForceLiaisonElement,Air Force Liaison Element
+dfo:LiaisonElement,dfo:AAMDCLiaisonTeam,Army Air and Missile Defense Command Liaison Team
+dfo:LiaisonElement,dfo:BattlefieldCoordinationDetachment,Battlefield Coordination Detachment
+dfo:LiaisonElement,dfo:CyberspaceOperationsIntegratedPlanningElement,Cyberspace Operations-Integrated Planning Element
+dfo:LiaisonElement,dfo:JointAirComponentCoordinationElement,Joint Air Component Coordination Element
+dfo:LiaisonElement,dfo:MarineLiaisonElement,Marine Liaison Element
+dfo:LiaisonElement,dfo:NavalAmphibiousLiaisonElement,Naval and Amphibious Liaison Element
+dfo:LiaisonElement,dfo:SpaceLiaisonElement,Space Liaison Element
+dfo:LiaisonElement,dfo:SpecialOperationsLiaisonElement,Special Operations Liaison Element
+dfo:TACSElement,dfo:AgileControlIntegrationTeam,Agile Control and Integration Team
+dfo:TACSElement,dfo:AirOperationsCenter,Air Operations Center
+dfo:TACSElement,dfo:AirSupportOperationsCenter,Air Support Operations Center
+dfo:TACSElement,dfo:AirborneWarningAndControlSystem,Airborne Warning and Control System
+dfo:TACSElement,dfo:BattleControlCenter,Battle Control Center
+dfo:TACSElement,dfo:ControlAndReportingCenter,Control and Reporting Center
+dfo:TACSElement,dfo:IntegratedSensingEffectsTeam,Integrated Sensing and Effects Team
+dfo:TACSElement,dfo:JointAirComponentCoordinationElement,Joint Air Component Coordination Element
+dfo:TACSElement,dfo:TacticalAirControlParty,Tactical Air Control Party
