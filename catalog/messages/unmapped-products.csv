@@ -1,0 +1,16 @@
+product,reason
+AirApportionmentRecommendation,Submitted by the JFACC to the JFC; the ingested sources name no message or medium for it.
+CyberspaceTaskingOrder,Published by the 616th Operations Center; the ingested sources name no message format for it.
+IntegratedTaskingOrder,A future product (AFDP 3-0.1); no message exists yet.
+AreaAirDefensePlan,JFC-approved plan; the ingested sources name no message or medium for it.
+ISRSynchronizationMatrix,Developed and published by the ISR Operations Team; the ingested sources name no message or medium for it.
+JointTargetList,Target lists move through targeting databases and the JTCB; the ingested sources name no message for them.
+CandidateTargetList,As for the joint target list.
+TargetNominationList,As for the joint target list.
+JointIntegratedPrioritizedTargetList,"As for the joint target list; JP 3-30 E-3 has it loaded into TBMCS, a system, not a message."
+RestrictedTargetList,As for the joint target list.
+NoStrikeList,As for the joint target list.
+ComponentPrioritizedCollectionList,Collection lists go to the JCMB; the ingested sources name no message for them.
+JointIntegratedPrioritizedCollectionList,As for the component prioritized collection list.
+BattleDamageAssessmentReport,"BDA is relayed in in-flight reports and MISREPs, but the ingested sources name no message for the BDA report itself."
+OperationalAssessmentReport,Assessment products are standardized but tailored (AFDP 3-60); the ingested sources name no message or medium.

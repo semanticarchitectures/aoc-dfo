@@ -53,9 +53,10 @@ MODULES: tuple[Module, ...] = (
            "No domain semantics (design §3.2, MR-6).",
            (BFO, CCO)),
     Module("aoc-messages", "AOC-DFO message types",
-           "Message types (IBE) and their content (ICE), generated from catalog/messages.csv "
-           "(design §3.3).",
-           ("aoc-msgstruct", "aoc-domain")),
+           "Message types (IBE) and their content (ICE), generated from "
+           "catalog/messages/messages.csv (design §3.3). Imports aoc-doctrine for the products "
+           "messages convey (Amendment 008 C2).",
+           ("aoc-msgstruct", "aoc-domain", "aoc-doctrine")),
     Module("aoc-doctrine", "AOC-DFO doctrine layer",
            "C2 nodes, doctrine processes, decisions, the air tasking cycle and doctrinal "
            "products (design §3.1). ENSIM names reused.",

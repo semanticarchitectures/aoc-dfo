@@ -81,6 +81,22 @@ def cmd_doctrine(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_messages(args: argparse.Namespace) -> int:
+    """Regenerate ontology/aoc-msgstruct.ttl and aoc-messages.ttl from catalog/messages/*.csv."""
+    from .messages import messages_graph, msgstruct_graph
+    from .modules import BY_NAME
+
+    for name, build in (("aoc-msgstruct", msgstruct_graph), ("aoc-messages", messages_graph)):
+        m = BY_NAME[name]
+        body = build()
+        g = header_graph(m) + body
+        for prefix, ns in body.namespaces():
+            g.bind(prefix, ns)
+        m.path.write_text(canonical_turtle(g), encoding="utf-8")
+        print(f"wrote {m.path.relative_to(REPO_ROOT)}")
+    return 0
+
+
 def cmd_cq(args: argparse.Namespace) -> int:
     from .cq import run
 
@@ -167,6 +183,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("prov", help="regenerate aoc-prov.ttl and provenance/sources.trig").set_defaults(func=cmd_prov)
     sub.add_parser("validate", help="run SHACL provenance shapes").set_defaults(func=cmd_validate)
     sub.add_parser("doctrine", help="regenerate aoc-doctrine.ttl from catalog/doctrine").set_defaults(func=cmd_doctrine)
+    sub.add_parser("messages", help="regenerate aoc-msgstruct.ttl and aoc-messages.ttl from catalog/messages").set_defaults(func=cmd_messages)
     q = sub.add_parser("cq", help="run the competency questions against their golden answers")
     q.add_argument("--update", action="store_true", help="rewrite the golden answers")
     q.set_defaults(func=cmd_cq)

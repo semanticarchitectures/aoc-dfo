@@ -1,9 +1,15 @@
 # AOC-DFO — public, unclassified content only (HANDLING.md).
 # Canonical Turtle: format with `uv run aoc-dfo fmt`; CI rejects other layouts.
 
+@prefix cco: <https://www.commoncoreontologies.org/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dfo: <https://w3id.org/aoc-dfo/ontology#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/aoc-dfo/aoc-msgstruct> a owl:Ontology ;
     rdfs:label "AOC-DFO message structure"@en ;
@@ -16,3 +22,140 @@
         <https://www.commoncoreontologies.org/2026-08-13/CommonCoreOntologiesMerged> ;
     owl:versionIRI <https://w3id.org/aoc-dfo/0.1.0/aoc-msgstruct> ;
     owl:versionInfo "0.1.0" .
+
+dfo:Link16 a owl:NamedIndividual,
+        dfo:FormatStandard ;
+    rdfs:label "Link 16"@en ;
+    skos:definition "The format standard for the Link 16 tactical data link (MIL-STD-6016), whose J-series messages exchange the tactical picture in near-real time."@en ;
+    prov:wasDerivedFrom <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-key-networks-p4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#term-Link-16>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.2> .
+
+dfo:MTFXML a owl:NamedIndividual,
+        dfo:FormatStandard ;
+    rdfs:label "MTF XML"@en ;
+    skos:definition "The XML representation of US Message Text Format messages. Named in design §3.2; not mentioned in the ingested doctrine."@en ;
+    prov:wasDerivedFrom <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.2> .
+
+dfo:NIEMMilOps a owl:NamedIndividual,
+        dfo:FormatStandard ;
+    rdfs:label "NIEM Military Operations"@en ;
+    skos:definition "The NIEM 6.0 Military Operations domain, a public XML vocabulary for military information exchange, including the USMTF-based subdomain."@en ;
+    prov:wasDerivedFrom <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.2>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:MessageTextFormatIDType> .
+
+dfo:RepeatableGroup a owl:Class ;
+    rdfs:label "repeatable group"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.2> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M3"@en ;
+    rdfs:subClassOf cco:ont00002001 ;
+    skos:definition "A Media Content Entity that is a group of segments or fields that may occur more than once in a message set."@en .
+
+dfo:USMTF a owl:NamedIndividual,
+        dfo:FormatStandard ;
+    rdfs:label "US Message Text Format"@en ;
+    skos:definition "The format standard for character-oriented military messages (MIL-STD-6040 series), in which orders such as the ATO and ACO are formatted."@en ;
+    prov:wasDerivedFrom <https://w3id.org/aoc-dfo/source/AFDP-3-52#appA-section-hotel-coordination-measures-p5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.5.2>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.2>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:MessageTextFormatVersionType> .
+
+dfo:Unstructured a owl:NamedIndividual,
+        dfo:FormatStandard ;
+    rdfs:label "unstructured"@en ;
+    skos:definition "No format standard: content exchanged as free text, speech, presentation or document, such as chat, voice, briefings and email. The medium is named on each message type."@en ;
+    prov:wasDerivedFrom <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch4-communications-planning-p2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.1.7>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.2> .
+
+dfo:VMF a owl:NamedIndividual,
+        dfo:FormatStandard ;
+    rdfs:label "Variable Message Format"@en ;
+    skos:definition "The format standard for variable-format bit-oriented messages (K-series), used over combat net radio for digitally aided close air support."@en ;
+    prov:wasDerivedFrom <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch6-digitally-aided-cas-considerations-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.1>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.2> .
+
+dfo:conformsToStandard a owl:ObjectProperty ;
+    rdfs:label "conforms to standard"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.2> ;
+    rdfs:comment "CQ: CQ-M3"@en ;
+    rdfs:domain cco:ont00000958 ;
+    rdfs:range dfo:FormatStandard ;
+    skos:definition "x conforms to standard y: x is information content formed according to the format standard y."@en .
+
+dfo:conveysProduct a owl:ObjectProperty ;
+    rdfs:label "conveys product"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.3> ;
+    rdfs:comment "CQ: CQ-M1"@en ;
+    rdfs:domain cco:ont00000958 ;
+    rdfs:range dfo:DoctrinalProduct ;
+    skos:definition "x conveys product y: x is message content that carries the doctrinal product y, in whole or in part."@en .
+
+dfo:fieldOrder a owl:AnnotationProperty ;
+    rdfs:label "field order"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.2> ;
+    rdfs:comment "CQ: CQ-M3"@en ;
+    rdfs:range xsd:positiveInteger ;
+    skos:definition "The position of a field or segment within its message, counting from 1, as the format standard gives it. An annotation, because message types are classes (Amendment 008 C5)."@en .
+
+dfo:hasField a owl:ObjectProperty ;
+    rdfs:label "has field"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.2> ;
+    rdfs:comment "CQ: CQ-M3"@en ;
+    rdfs:domain cco:ont00002001 ;
+    rdfs:range dfo:MessageField ;
+    rdfs:subPropertyOf obo:BFO_0000178 ;
+    skos:definition "x has field y: y is a message field that is part of message or segment x."@en .
+
+dfo:hasSegment a owl:ObjectProperty ;
+    rdfs:label "has segment"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.2> ;
+    rdfs:comment "CQ: CQ-M3"@en ;
+    rdfs:domain dfo:MessageSet ;
+    rdfs:range dfo:MessageSegment ;
+    rdfs:subPropertyOf obo:BFO_0000178 ;
+    skos:definition "x has segment y: y is a message segment that is part of message x."@en .
+
+dfo:maxOccurs a owl:AnnotationProperty ;
+    rdfs:label "maximum occurrences"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.2> ;
+    rdfs:comment "CQ: CQ-M3"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "The most times a field, segment or group may occur in its message, as the format standard gives it; the string 'unbounded' for no limit."@en .
+
+dfo:minOccurs a owl:AnnotationProperty ;
+    rdfs:label "minimum occurrences"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.2> ;
+    rdfs:comment "CQ: CQ-M3"@en ;
+    rdfs:range xsd:nonNegativeInteger ;
+    skos:definition "The fewest times a field, segment or group may occur in its message, as the format standard gives it."@en .
+
+dfo:MessageField a owl:Class ;
+    rdfs:label "message field"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.2> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M3"@en ;
+    rdfs:subClassOf cco:ont00002001 ;
+    skos:definition "A Media Content Entity that is the smallest named part of a message that carries one value."@en .
+
+dfo:MessageSegment a owl:Class ;
+    rdfs:label "message segment"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.2> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M3"@en ;
+    rdfs:subClassOf cco:ont00002001 ;
+    skos:definition "A Media Content Entity that is an ordered part of a message set, grouping fields (in USMTF, a set or segment; in a data link, a word)."@en .
+
+dfo:MessageSet a owl:Class ;
+    rdfs:label "message set"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.2> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M3"@en ;
+    rdfs:subClassOf cco:ont00002001 ;
+    skos:definition "A Media Content Entity that is a whole message as structured by a format standard: the top-level unit that has segments and fields as parts."@en .
+
+dfo:FormatStandard a owl:Class ;
+    rdfs:label "format standard"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.2> ;
+    rdfs:comment "CQ: CQ-M1 CQ-M3"@en ;
+    rdfs:subClassOf cco:ont00000965 ;
+    skos:definition "A Prescriptive Information Content Entity that prescribes how messages are to be formed: their structure, fields and permitted values."@en .
