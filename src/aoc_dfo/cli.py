@@ -82,15 +82,16 @@ def cmd_doctrine(args: argparse.Namespace) -> int:
 
 
 def cmd_messages(args: argparse.Namespace) -> int:
-    """Regenerate ontology/aoc-domain.ttl, aoc-msgstruct.ttl and aoc-messages.ttl (catalog/messages,
-    catalog/elements)."""
+    """Regenerate ontology/aoc-domain.ttl, aoc-msgstruct.ttl, aoc-messages.ttl (catalog/messages,
+    catalog/elements) and aoc-align.ttl (the ENSIM alignment)."""
     from .messages import messages_graph, msgstruct_graph
     from .modules import BY_NAME
 
+    from .align import align_graph
     from .domain import domain_graph
 
     for name, build in (("aoc-domain", domain_graph), ("aoc-msgstruct", msgstruct_graph),
-                        ("aoc-messages", messages_graph)):
+                        ("aoc-messages", messages_graph), ("aoc-align", align_graph)):
         m = BY_NAME[name]
         body = build()
         g = header_graph(m) + body
