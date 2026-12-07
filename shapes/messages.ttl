@@ -1,0 +1,671 @@
+# AOC-DFO — public, unclassified content only (HANDLING.md).
+# Canonical Turtle: format with `uv run aoc-dfo fmt`; CI rejects other layouts.
+
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dfo: <https://w3id.org/aoc-dfo/ontology#> .
+@prefix dfosh: <https://w3id.org/aoc-dfo/shapes/messages#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dfosh:ATONEWSMessageShape a sh:NodeShape ;
+    rdfs:label "ATO network enabled weapon supplement shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#front>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.5.11>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. No field is named in public sources, so no field is checked. No public source names its format standard, so none is enforced."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ] ;
+    sh:targetClass dfo:ATONEWSMessage .
+
+dfosh:AirSupportRequestMessageShape a sh:NodeShape ;
+    rdfs:label "air support request shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.2.8>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.3.3>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.c.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-5.e.2.a>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#term-air-support-request> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. No field is named in public sources, so no field is checked. No public source names its format standard, so none is enforced."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ] ;
+    sh:targetClass dfo:AirSupportRequestMessage .
+
+dfosh:AirTaskingOrderMessageATONumberShape a sh:NodeShape ;
+    rdfs:label "ATO message: ATO number: value shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AirTaskingOrderNumberSimpleType>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AirTaskingOrderNumberType> ;
+    sh:description "Enforces the XSD base of NIEM usmtf:AirTaskingOrderNumberType (xs:string); NIEM publishes no facet for it, so no range, length or code list is enforced."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "Value of ATO message: ATO number does not match NIEM usmtf:AirTaskingOrderNumberType."@en ;
+            sh:name "ATO message: ATO number value"@en ;
+            sh:path ( [ sh:inversePath obo:BFO_0000101 ] cco:ont00001765 ) ] ;
+    sh:targetClass dfo:AirTaskingOrderMessageATONumber .
+
+dfosh:AirTaskingOrderMessageScheduledAndProspectiveAircraftShape a sh:NodeShape ;
+    rdfs:label "ATO message: scheduled and prospective aircraft: value shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AircraftCodeSimpleType>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AircraftCodeType> ;
+    sh:description "Enforces the XSD base of NIEM usmtf:AircraftCodeType (xs:string) and its published facets: enumeration."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:in ( "101150" "1049" "1124SS" "1150AT" "200" "200B" "200C" "200D" "200E" "200F" "200H" "200K" "200M" "201A" "206B" "269A" "280L" "28PBRE" "28RBRD" "28UBRD" "28UBRE" "300C" "35XD" "369OHJ" "414A" "500MD" "698V" "707" "707131" "707320" "717" "720B" "727" "727100" "727200" "737" "737100" "737123" "737200" "737300" "737400" "737700" "747" "747100" "747200" "747300" "747400" "747SP" "757" "757200" "767" "767100" "767200" "767300" "767TC" "777" "787" "A1" "A10" "A100" "A103" "A109A" "A109E" "A109K" "A109KN" "A10A" "A10B" "A10C" "A122" "A129" "A12919" "A132" "A18" "A1D" "A200" "A200BS" "A212A" "A3" "A300" "A310" "A31020" "A31030" "A32" "A320" "A32A" "A330" "A340" "A350" "A36" "A36H" "A37" "A37A" "A37B" "A380" "A3A" "A3B" "A4" "A4A" "A4B" "A4C" "A4D" "A4E" "A4F" "A4G" "A4H" "A4J" "A4K" "A4KU" "A4L" "A4M" "A4N" "A4P" "A4Q" "A4S" "A5" "A6" "A6A" "A6B" "A6C" "A6E" "A7" "A7A" "A7B" "A7C" "A7D" "A7E" "A7G" "A7H" "A7K" "A7P" "AB204" "AB204A" "AB204B" "AB205" "AB205A" "AB206" "AB206A" "AB206B" "AB209" "AB212" "AB212A" "AB212C" "AB212M" "AB212O" "AB214" "AB214A" "AB214B" "AB214C" "AB214S" "AB222" "AB406" "AB412" "AB47" "AB47G" "AB47J" "AB47SX" "ABH76N" "AC119" "AC130" "AC130A" "AC130H" "AC130U" "AC47" "ACMD" "ACOCK" "ACOCKA" "ACOCKB" "AEW2" "AFX" "AGSYE1" "AH1" "AH12" "AH12A" "AH1E" "AH1F" "AH1G" "AH1J" "AH1LX" "AH1Q" "AH1R" "AH1S" "AH1T" "AH1TSC" "AH1W" "AH1WSC" "AH58D" "AH6" "AH64" "AH64A" "AH64C" "AH7" "AH70" "AHMK1" "AHMK5" "AHMK7" "AHMK9" "AJ37" "AL1" "AL60" "AL60B" "ALIZE" "ALIZM" "ALOSA" "ALOSEI" "ALPHA" "ALPHA1" "ALPHA2" "ALPHAT" "AM3C" "AN10" "AN114" "AN12" "AN124" "AN14" "AN2" "AN22" "AN225" "AN24" "AN26" "AN26A" "AN26B" "AN28" "AN30" "AN40" "AN70" "AN72" "AN72S" "AN74" "AN74AB" "AN74AC" "AN74C" "AN74MC" "AN74SB" "AN74TB" "AN74TC" "AN8" "ANC1" "ANC2" "ANCC2" "ANDCC2" "ANDE3A" "ANE3" "AP3C" "ARGOSY" "ARH" "ARL24" "AS202" "AS332" "AS332B" "AS332C" "AS332F" "AS332L" "AS332M" "AS332S" "AS350" "AS350B" "AS350BA" "AS350C" "AS350D" "AS350E" "AS350L" "AS355" "AS355B" "AS355F" "AS355M" "AS366G" "AS532" "AS5322" "AS532C" "AS555" "AS565" "AS565A" "AS565C" "AS565U" "AS61" "AS61A" "AS61N1" "AS61SK" "AS61TS" "ASTART" "AT1150" "AT26" "AT28" "AT33" "AT38B" "AT6G" "ATL2" "ATLA" "ATLANG" "ATLNG" "ATR42" "ATR421" "ATR422" "ATR423" "ATTC3" "ATTC3C" "AU23" "AU23A" "AU24" "AU24A" "AUH76" "AUR" "AV8A" "AV8AA" "AV8B" "AV8C" "AV8S" "AV8T4" "AW1" "AW2" "AZTEC" "B1" "B100" "B111" "B1B" "B2" "B214ST" "B2A" "B2SM" "B3LA" "B429" "B47" "B5" "B52" "B52G" "B52H" "B57" "B5BGL" "B720" "B737" "BA1257" "BA125S" "BA1462" "BA146Q" "BA2400" "BA2500" "BAC111" "BAC145" "BAC167" "BACN" "BAE125" "BAE146" "BAE748" "BAETRI" "BAEVIC" "BAND" "BBJ737" "BE12" "BE30" "BE30A" "BE42" "BE45" "BE58" "BE6" "BE65" "BE80" "BE9" "BE99" "BELL" "BER" "BERA" "BERB" "BERC" "BERD" "BERE" "BERF" "BERG" "BERH" "BERJ" "BGCMOD" "BGL" "BGR" "BGRA" "BGRB" "BGRC" "BGRCMO" "BGRD" "BGRE" "BGRF" "BGRG" "BGRH" "BGRJ" "BGRK" "BGRL" "BK117" "BK117M" "BKF" "BKFA" "BKFB" "BKFC" "BLK" "BLN" "BLNA" "BLNB" "BLNC" "BLND" "BLNE" "BN2" "BN2A" "BN2A3" "BN2AEW" "BN2ASW" "BN2B" "BN2BI" "BN2BM" "BN2T" "BN2TAL" "BN2TED" "BN2TI" "BN2TIS" "BN3" "BN4000" "BO105" "BO105C" "BO105D" "BO105M" "BO105P" "BO106" "BO108" "BO115" "BOP" "BOPAH" "BR1050" "BR1150" "BRE" "BREA" "BREB" "BREC" "BRED" "BREE" "BRNG" "BSN" "BSNA" "BSNB" "BSNC" "BUC" "BUCMK2" "BULLAC" "BULMK1" "BULMK2" "BV234" "C1" "C101" "C101BB" "C101CC" "C101DD" "C101EB" "C118" "C118A" "C118B" "C119" "C119G" "C119J" "C12" "C121" "C121G" "C123" "C123B" "C123H" "C123J" "C123K" "C123L" "C123T" "C124" "C12A" "C12AHU" "C12F" "C12FT" "C12HUR" "C12J" "C130" "C130A" "C130B" "C130C" "C130D" "C130E" "C130F" "C130G" "C130H" "C130H3" "C130J" "C130JC" "C130K" "C130M" "C130MP" "C130NC" "C130TC" "C131" "C131CO" "C131F" "C131G" "C131H" "C133" "C133A" "C135" "C135A" "C135B" "C135C" "C135E" "C135F" "C139A" "C14" "C140" "C140A" "C141" "C141B" "C141C" "C160" "C160NG" "C17" "C17A" "C18" "C180" "C19" "C19A" "C1A" "C1K" "C1KAW" "C1PR" "C1S" "C1T" "C2" "C20" "C207" "C207A" "C208" "C20A" "C20B" "C20C" "C20D" "C20H" "C20S" "C21" "C212" "C212A" "C212C" "C212M" "C212P" "C21A" "C22" "C23" "C233" "C233FL" "C23A" "C23ASU" "C23SUN" "C26" "C26A" "C27J" "C29A" "C2A" "C3" "C32" "C32A" "C337" "C337G" "C3605" "C37" "C37A" "C38" "C38A" "C404" "C42" "C42R" "C45" "C46" "C461" "C46A" "C46FW" "C47" "C47A" "C47DC3" "C4M" "C5" "C501" "C54" "C54B" "C54D" "C550" "C5A" "C5B" "C5C" "C7" "C7A" "C7DASH" "C7KFIR" "C8" "C9" "C91" "C95" "C95A" "C95MAR" "C97" "C99" "C9A" "C9B" "C9C" "CA25" "CAL" "CALA" "CAM" "CAN215" "CANB2" "CANBER" "CANE13" "CANPR7" "CANPR9" "CANT17" "CANT18" "CANT4" "CAP10" "CAP10B" "CASHA" "CAT" "CAYDEF" "CAYU" "CC108C" "CC109" "CC115" "CC117" "CC132D" "CC138" "CC142" "CC144" "CC3" "CCH" "CDR" "CDRA" "CE144A" "CF101" "CF104" "CF18" "CF18A" "CF18B" "CF5" "CF5A" "CF5D" "CF5F" "CG" "CH113" "CH113A" "CH118" "CH124" "CH135" "CH135A" "CH135I" "CH136" "CH136J" "CH147" "CH3" "CH34" "CH34A" "CH34D" "CH34SP" "CH37" "CH3E" "CH46" "CH46A" "CH46D" "CH46E" "CH46F" "CH47" "CH47A" "CH47B" "CH47C" "CH47D" "CH47J" "CH50" "CH53" "CH53A" "CH53B" "CH53C" "CH53D" "CH53DG" "CH53E" "CH53ES" "CH53G" "CH54" "CH54A" "CH54B" "CH54LS" "CH54SC" "CH55" "CHALC" "CHEROK" "CHETA" "CHEY" "CHGZ8" "CHIEF" "CHIII" "CHIP" "CHKII" "CHKIII" "CHM1" "CJ5" "CKP" "CL214" "CL215" "CL41" "CL41G" "CL44" "CL600" "CL600C" "CL601" "CL601C" "CL604" "CLD" "CLK" "CLKA" "CLN" "CLNA" "CLO" "CLR" "CLRA" "CLRB" "CLRC" "CLT" "CM170" "CM175" "CMAU" "CMK1" "CMK3" "CMMK1" "CMMK2" "CMMK2E" "CMMK3" "CMMK4" "CMP" "CMV22B" "CN235" "CND" "CNDA" "CNDB" "COC" "COCA" "COCB" "COCH" "COD" "COK" "COM500" "COM560" "COM600" "COMAN" "COMM1" "COMM2A" "COMM3" "COT" "COTA" "COTB" "CP107" "CP121" "CP140" "CRT" "CRU" "CS2FA" "CSH" "CSHA" "CT114" "CT133" "CT134" "CT33" "CT39" "CT39A" "CT39E" "CT39F" "CT39G" "CT4A" "CUB" "CUBA" "CUBB" "CUBC" "CUBD" "CUR" "CURB" "CURLA" "CV22" "CV22A" "CV34" "CV440" "CV580" "CV880" "CX3" "CX3B" "CX3C" "CXX1" "DA10" "DA20" "DA21" "DA50" "DAUPH" "DC10" "DC1010" "DC1015" "DC1030" "DC1040" "DC10CF" "DC114" "DC130" "DC130A" "DC130H" "DC3" "DC4" "DC6" "DC6B" "DC6C" "DC7" "DC7B" "DC8" "DC810" "DC820" "DC830" "DC850" "DC854" "DC855" "DC860" "DC861" "DC862" "DC863" "DC870" "DC871" "DC873" "DC8F" "DC8SAR" "DC9" "DC910" "DC910M" "DC920" "DC930" "DC932" "DC940" "DC950" "DC951" "DC9F30" "DC9M" "DELFIN" "DH114A" "DH114B" "DHC1" "DHC2" "DHC3" "DHC3U1" "DHC4" "DHC4A" "DHC5" "DHC5D" "DHC6" "DHC7" "DHC8" "DHCAL2" "DHCCSR" "DHCT10" "DHCT30" "DO128" "DO1282" "DO1286" "DO228" "DO2281" "DO228A" "DO228B" "DO228C" "DO228D" "DO228M" "DO228P" "DO27" "DO28" "DO28DT" "DO328" "DOAJ" "DOM" "DOMIN" "DPN" "E1" "E10" "E10A" "E1S" "E2" "E25" "E2A" "E2B" "E2C" "E2D" "E3" "E326GB" "E3A" "E3B" "E3C" "E3D" "E3DMK1" "E3F" "E3INT" "E3NTC" "E3SEN" "E4" "E4A" "E4AN" "E4B" "E4BN" "E4TN" "E6" "E6A" "E7A" "E8" "E8A" "E8C" "E8D" "E9A" "EA18G" "EA3B" "EA4F" "EA4J" "EA6" "EA6A" "EA6B" "EA6I" "EA7L" "EB57B" "EB66" "EC1" "EC121" "EC121K" "EC130" "EC130B" "EC130C" "EC130E" "EC130G" "EC130H" "EC130J" "EC130L" "EC130Q" "EC130V" "EC135" "EC135A" "EC135C" "EC135E" "EC135G" "EC135H" "EC135J" "EC135K" "EC135L" "EC135P" "EC135T2" "EC137D" "EC18" "EC18B" "EC95" "ECURE" "EF111" "EF111A" "EF111G" "EF18A" "EF4" "EF4B" "EF4J" "EH1" "EH101" "EH1H" "EH1X" "EH60" "EH60A" "EH60C" "EH60QF" "EKA3B" "EM110C" "EM111A" "EM121A" "EM810C" "EM810D" "EMB100" "EMB110" "EMB120" "EMB121" "EMB212" "EMB312" "EMB326" "EMB810" "EMBRAC" "EP2J" "EP3" "EP3A" "EP3B" "EP3E" "EP3J" "ERA3B" "ES2D" "ES3A" "ESQ" "ETEN4" "ETEN4M" "ETEN4P" "ETEND" "ETENDH" "ETENSU" "F100" "F100A" "F100D" "F100F" "F101G" "F102" "F104" "F104A" "F104B" "F104C" "F104CF" "F104D" "F104DJ" "F104F" "F104G" "F104J" "F104S" "F105G" "F106" "F106A" "F111" "F111A" "F111B" "F111C" "F111D" "F111E" "F111F" "F111G" "F111K" "F117" "F117A" "F12" "F14" "F14A" "F14AP" "F14B" "F14D" "F14MOD" "F15" "F15A" "F15B" "F15C" "F15D" "F15DJ" "F15E" "F15F" "F15J" "F15S" "F16" "F16A" "F16B" "F16C" "F16CJ" "F16D" "F16G" "F16N" "F18" "F18A" "F18B" "F18F" "F18L" "F1C200" "F1HNTR" "F1MSI" "F2" "F21" "F22" "F222" "F27" "F27100" "F27200" "F27300" "F27400" "F27500" "F27600" "F27A" "F27AV" "F27M" "F27M4M" "F28" "F2A" "F2LTNG" "F3" "F33" "F337" "F337F" "F33A" "F33C" "F35" "F35A" "F35B" "F35C" "F35DKN" "F4" "F45A" "F45B" "F4A" "F4B" "F4C" "F4D" "F4E" "F4EJ" "F4F" "F4G" "F4J" "F4K" "F4M" "F4N" "F4S" "F4X20" "F5" "F50" "F5A" "F5B" "F5C" "F5D" "F5E" "F5F" "F6" "F6FARM" "F7" "F7A" "F7C" "F7M" "F8" "F86F" "F86M32" "F8A" "F8CRUS" "F8E" "F8F" "F8FISH" "F8H" "F9" "F9A" "FA18" "FA18A" "FA18B" "FA18C" "FA18D" "FA18E" "FA18F" "FA18L" "FA2050" "FA22" "FAG" "FAL100" "FAL10M" "FAL200" "FALCN" "FALCN1" "FALCN2" "FALCN5" "FALMYS" "FB111" "FB111A" "FB111G" "FBD" "FBDA" "FBDB" "FBDC" "FBDD" "FBDE" "FBDF" "FBDH" "FBDJ" "FBDK" "FBDL" "FBDN" "FBR" "FBRA" "FBRB" "FCM" "FCMA" "FCMB" "FCMBAZ" "FCMC" "FCMD" "FDL" "FDLB" "FDLC" "FEN" "FENA" "FENB" "FENC" "FENCEF" "FEND" "FENE" "FG1" "FG1A" "FGA5" "FGA6" "FGA7A" "FGR2" "FH1100" "FH227" "FICR" "FIREB" "FISHJX" "FIT" "FITA" "FITB" "FITC" "FITD" "FITE" "FITF" "FITG" "FITH" "FITJ" "FITK" "FLANKK" "FLG" "FLGA" "FLGC" "FLGD" "FLGE" "FLGF" "FLGG" "FLK" "FLKA" "FLKB" "FLKC" "FLO" "FLOA" "FLOB" "FLOC" "FLOD" "FLOE" "FLOF" "FLOG" "FLOGA" "FLOGD" "FLOGJ" "FLOGJ2" "FLOH" "FLOJ" "FLOK" "FLT" "FLTMAS" "FMK2" "FMK3" "FMR" "FMRA" "FMRB" "FMRC" "FMRD" "FMRE" "FMRF" "FOKER" "FOR" "FORA" "FORB" "FOX" "FOXA" "FOXB" "FOXC" "FOXD" "FOXE" "FOXF" "FPT" "FR74S" "FRE" "FREA" "FREB" "FREC" "FRED" "FREE" "FREEFI" "FREEST" "FRELON" "FRF" "FRFA" "FRFB" "FS1000" "FS3000" "FS4000" "FT337" "FTB337" "FUJI" "FXH" "FXHA" "FXHB" "G222" "G22228" "G222AL" "G222EC" "G222GE" "G222R" "G222RM" "G222SA" "G222T" "G222VA" "G2A" "G4" "G5" "G91" "G91R1" "G91R3" "G91R4" "G91SM" "G91T1" "G91T3" "G91Y" "G91YEH" "GABR" "GAJ" "GARD2" "GAT" "GAT24A" "GAT25" "GAT35" "GAT35A" "GAT36" "GAT55" "GATT1" "GATT1D" "GAV" "GEN" "GF1" "GHMC4" "GLB" "GNAT" "GOM" "GR1" "GR1A" "GR1J" "GR3" "GR5" "GR7" "GRMK1" "GULI" "GULII" "GULIII" "H13" "H16M1" "H19" "H23A" "H3" "H34" "H36" "H37" "H5" "H500" "H500C" "H500D" "H500E" "H500M" "H500MD" "H500ME" "H57" "H5BGL" "H5HAR" "H6" "H74B" "H76" "H76N" "H76SIK" "HA200" "HAB205" "HANSA3" "HAR" "HAR10" "HAR3" "HARBH5" "HARBZ5" "HARGM3" "HARGM4" "HARII" "HARIIP" "HARKEB" "HARMK3" "HARTM6" "HARV" "HAS1" "HAS2" "HAS3" "HAS31B" "HAS3L" "HAS4L" "HASMK2" "HASMK3" "HASMK4" "HASMK5" "HASMK6" "HASMK8" "HAZ" "HAZA" "HAZAPL" "HAZB" "HAZBBT" "HAZCPS" "HB315B" "HB315G" "HB315L" "HB350" "HB350B" "HC1" "HC130" "HC130B" "HC130E" "HC130H" "HC130N" "HC130P" "HC131A" "HC2" "HCC2" "HCC412" "HCM3" "HCMK4" "HD21" "HEB320" "HERON" "HF24" "HF241T" "HFB320" "HH1" "HH1H" "HH1K" "HH1SAR" "HH2" "HH25A" "HH2D" "HH3" "HH3A" "HH3APL" "HH3ASR" "HH3E" "HH3F" "HH3SAR" "HH42" "HH42B" "HH43F" "HH46" "HH46A" "HH52" "HH52A" "HH52AS" "HH52S" "HH53" "HH53A" "HH53B" "HH53C" "HH53E" "HH53H" "HH60" "HH60A" "HH60G" "HH60J" "HH60JA" "HH65" "HH65A" "HH65II" "HIN" "HIN25" "HINA" "HINB" "HINC" "HIND" "HINE" "HINF" "HING2" "HINR" "HINW" "HIP" "HIP9G" "HIPA" "HIPB" "HIPC" "HIPD" "HIPE" "HIPF" "HIPG" "HIPH" "HIPJ" "HIPJ1" "HIPK" "HIPK1" "HIPK17" "HJT161" "HJT162" "HKM" "HKMA" "HKP10" "HKP2" "HKP2II" "HKP3" "HKP4" "HKP5" "HLO" "HLX" "HLXA" "HLXB" "HLXC" "HLXD" "HN32" "HND" "HNDA" "HNDB" "HNDC" "HNDP" "HOD" "HODA" "HODB" "HOK" "HOKA" "HOKB" "HOKC" "HOP" "HOR" "HORA" "HORB" "HORC" "HP" "HPT32" "HRK" "HRKA" "HRKB" "HRKKB" "HS1182" "HS125" "HS1254" "HS1257" "HS146" "HS1462" "HS650" "HS748" "HS7481" "HS7482" "HS7483" "HS748C" "HS801M" "HTM1" "HTMK2" "HTMK3" "HU16" "HU16B" "HU16C" "HU16E" "HU25" "HU25A" "HU25B" "HU25C" "HU5" "HUG269" "HUG300" "HUG369" "HUG500" "HUNT8M" "HUNTER" "HVC" "HVCA" "HWK127" "I1123" "I1124" "I22" "IA101" "IA1123" "IA1124" "IA1125" "IA202" "IA316B" "IA330" "IA35" "IA50" "IA58" "IA58A" "IA58B" "IA63" "IA66" "IAI" "IAI201" "IAR317" "IAR823" "IAR93" "IAR93O" "IAR99" "IL12" "IL14" "IL14P" "IL18" "IL18A" "IL20" "IL22" "IL28" "IL28B" "IL28R" "IL28U" "IL38" "IL62M" "IL62MK" "IL76" "IL76T" "IL78" "IL781" "IL86" "ILA50" "IMPM2" "IMPX" "IP6201" "ISK" "J1" "J1EJ" "J1J" "J2" "J32" "J32D" "J35" "J35A" "J35B" "J35D" "J35F" "J35F1" "J35F2" "J35S" "J35X" "J37" "J39" "J4" "J5" "J6" "J6SHEN" "J7" "JAG" "JAGA" "JAGB" "JAGE" "JAGGR1" "JAGINT" "JAGM" "JAGS" "JAGSC" "JAGT2" "JAH1T" "JAS39" "JC130" "JC130H" "JET31" "JH46E" "JSB" "JSTARS" "JU200" "K18" "K2" "K25B" "KA126B" "KA15" "KA25" "KA27PS" "KA29A" "KA29B" "KA32" "KA350" "KA3B" "KA50" "KA50A" "KA50B" "KA6" "KA6A" "KA6D" "KA6H" "KA7" "KA840" "KANMI2" "KAXX" "KBMK2" "KC10" "KC10A" "KC130" "KC130F" "KC130H" "KC130Q" "KC130R" "KC130T" "KC135" "KC135A" "KC135E" "KC135Q" "KC135R" "KC135T" "KC137" "KC30A" "KC707" "KC747" "KC8" "KC97" "KFIR" "KFIRC2" "KFIRC7" "KFIRLC" "KFIRR2" "KFIRT2" "KH4" "KIOWA" "KIRM11" "KORVET" "KS3A" "KUDU" "KV107" "KV107A" "KV107S" "KV107T" "L100" "L10020" "L10030" "L100HS" "L1011" "L10111" "L10112" "L10115" "L1011K" "L1049" "L188" "L188A" "L188C" "L19" "L20" "L21" "L29" "L29CZ" "L29DEL" "L382G" "L39" "L39D" "L39T" "L39Z" "L410" "L450" "L70" "L70VIN" "LAMII" "LAMIII" "LAR" "LC130" "LC130F" "LC130H" "LC130R" "LGTT5" "LHM2" "LHM53" "LI2" "LIGHT" "LIM1" "LIM6" "LONGRG" "LR1" "M15UTI" "M2000" "M2000B" "M2000C" "M2000E" "M2000N" "M2000R" "M21B1" "M21BIS" "M21R" "M21U" "M21UM" "M21US" "M262" "M3B" "M3BE" "M3R" "M3RD" "M4" "M4000" "M50" "M5000" "M5F" "MAA" "MADCAP" "MAI" "MAIN" "MAR" "MARMK" "MARMK2" "MARUT" "MARWND" "MAS" "MASCOT" "MASH" "MATAD" "MAX" "MAY" "MB312" "MB326" "MB326A" "MB326B" "MB326D" "MB326G" "MB326H" "MB326K" "MB326X" "MB339" "MB339A" "MB339V" "MBB223" "MC130" "MC130E" "MC130H" "MC130P" "MD11" "MD530F" "MD80" "MD81" "MD82" "MD83" "MD87" "MD88" "MDG" "MDN" "MDS" "MER2" "MER3B" "MERLIN" "MET2" "MET2A" "MET3" "MF1CR" "MF1R" "MFI15" "MFI17" "MH1521" "MH53" "MH53E" "MH53ED" "MH53EP" "MH53ES" "MH53H" "MH53J" "MH6" "MH60" "MH60G" "MH60K" "MH60R" "MI1" "MI10" "MI10K" "MI12" "MI14" "MI17" "MI2" "MI24" "MI26" "MI28" "MI34" "MI38" "MI6" "MI6A" "MI8" "MI8T" "MID" "MIDFAG" "MIG15" "MIG15U" "MIG17" "MIG19" "MIG21" "MIG23" "MIG23S" "MIG25" "MIG27" "MIG29" "MIG31" "MIIIR" "MILL" "MILTR" "MIR3" "MIR3A" "MIR3AD" "MIR3BS" "MIR3BZ" "MIR3C" "MIR3CJ" "MIR3CZ" "MIR3D" "MIR3D2" "MIR3DO" "MIR3DZ" "MIR3E" "MIR3EA" "MIR3EB" "MIR3EE" "MIR3EL" "MIR3EP" "MIR3EV" "MIR3EZ" "MIR3O" "MIR3R2" "MIR3RP" "MIR3RS" "MIR3S" "MIR4P" "MIR5" "MIR5BA" "MIR5BD" "MIR5BR" "MIR5CA" "MIR5CD" "MIR5CR" "MIR5D" "MIR5DA" "MIR5DD" "MIR5DE" "MIR5DG" "MIR5DM" "MIR5DR" "MIR5DV" "MIR5E" "MIR5F" "MIR5M" "MIR5P" "MIR5PA" "MIR5R" "MIR5RA" "MIR5SD" "MIR5V" "MIREAD" "MIRF1" "MIRF1A" "MIRF1B" "MIRF1C" "MIRF1D" "MIRF1E" "MIRF1R" "MISSM" "MIST10" "MIST20" "MIST50" "MIV" "MK1" "MK1NIM" "MK2" "MK21" "MK23" "MK25" "MK27" "MK2A" "MK2ACM" "MK2C" "MK2GNT" "MK3" "MK4" "MK41" "MK42" "MK42A" "MK42B" "MK43B" "MK45" "MK47" "MK48" "MK50" "MK8" "MK80" "MK80LX" "MK81" "MK86" "MK86LX" "MK88" "MK88LX" "MK89" "MKADV" "MNG" "MOG" "MOGA" "MOGB" "MOGC" "MONGOL" "MONGOS" "MOO" "MOSS" "MOU" "MOUJIK" "MQ1" "MQ1C" "MQ25A" "MQ4" "MQ8C" "MQ9" "MR1" "MR1A" "MR2" "MR3" "MRC" "MRCAN" "MRH90" "MS1" "MS2" "MS760" "MU2" "MU2J" "MU2JMQ" "MU2S" "MUSH" "MV22" "MX1" "MX2" "MYSTB2" "MYSTF" "MYSTS" "N22" "N22A" "N22B" "N22BMI" "N22MIS" "N24" "N2501F" "N262" "N621" "NAS332" "NBO105" "NC130" "NC130H" "NC212" "NCH46" "ND2501" "ND2504" "ND262C" "ND3202" "ND3400" "NEACP" "NEIVAR" "NEIVAU" "NESHD" "NF4J" "NF5" "NF5A" "NF5B" "NHH2D" "NIM" "NIM1" "NIM2" "NIMA3" "NIMMR1" "NIMMR2" "NIMR1" "NKC135" "NORD" "NP3A" "NRD626" "NU1B" "NUH1E" "O1" "O14" "O1A" "O1B" "O1C" "O1E" "O1G" "O2" "O29" "O2A" "OA10" "OA37" "OA4" "OH13" "OH13G" "OH13H" "OH13J" "OH13K" "OH13S" "OH23" "OH23A" "OH23B" "OH23C" "OH23D" "OH23F" "OH23G" "OH23HL" "OH5" "OH58" "OH58A" "OH58B" "OH58C" "OH58D" "OH58DC" "OH58JT" "OH5A" "OH6" "OH6A" "OH6B" "OH6D" "OH6J" "ORAO1" "OTR" "OUR" "OV1" "OV10" "OV10A" "OV10B" "OV10C" "OV10D" "OV10E" "OV10F" "OV1A" "OV1B" "OV1C" "OV1D" "P148" "P149" "P149D" "P166" "P166D" "P166M" "P2" "P2E" "P2F" "P2H" "P2J" "P3" "P3A" "P3B" "P3C" "P3C1" "P3C2" "P3C3" "P3CJ" "P3F" "P3K" "P51" "P55A" "P8A" "P95" "P95BAN" "P95MAR" "PA18" "PA200A" "PA200E" "PA200I" "PA22" "PA23" "PA24" "PA28" "PA30" "PA31" "PA3131" "PA3135" "PA31T" "PA32" "PA34" "PA3422" "PA34II" "PA38" "PACK" "PAH2" "PC21" "PC6" "PC6A" "PC6B" "PC6CHR" "PC7" "PC8" "PC9" "PCHEL" "PD808" "PD808A" "PD808E" "PD808F" "PD808P" "PD808R" "PILL" "PIPER" "PIR2C" "PIR2D" "PIR4" "PIR5" "PN200A" "PN200E" "PN200I" "PO2A" "PS1" "PS1SHM" "PT6" "PZL104" "Q5" "QU22" "QU80" "R1" "R95" "RA5" "RA7E" "RAH66" "RAL235" "RANGER" "RB57" "RC12" "RC121" "RC12D" "RC12DG" "RC12DS" "RC12F" "RC12H" "RC12HG" "RC12HS" "RC12K" "RC12KG" "RC12KS" "RC12M" "RC130" "RC130A" "RC130E" "RC130H" "RC130S" "RC135" "RC135A" "RC135C" "RC135D" "RC135M" "RC135S" "RC135T" "RC135U" "RC135V" "RC707" "RCOBRA" "RF104G" "RF111A" "RF111C" "RF18" "RF35" "RF35XD" "RF4" "RF400" "RF4B" "RF4C" "RF4E" "RF4K" "RF5" "RF5A" "RF5E" "RF5T" "RF600" "RF8" "RF84F" "RF8A" "RF8G" "RH53" "RH53D" "RJ1" "RJ1HK" "RP3A" "RP3D" "RQ1" "RQ1A" "RQ2" "RQ2B" "RQ4" "RQ41" "RQ42" "RQ4A" "RQ4B" "RQ7" "RT26" "RT33A" "RU21" "RU21J" "RV1" "S11" "S11M" "S19" "S208" "S210" "S211" "S22C" "S235" "S235E" "S2A" "S2BUC" "S2C" "S2E" "S2G" "S2N" "S2T" "S2TRK" "S3" "S312" "S32C" "S35" "S35E" "S3A" "S3B" "S51" "S55" "S55CHK" "S58" "S58LOG" "S58T" "S58TLG" "S60" "S61" "S61A" "S61AN" "S61LOG" "S61N" "S61NLG" "S61R" "S61RLG" "S62" "S62B" "S64E" "S64ESY" "S65" "S65SEA" "S70" "S70A" "S70A1L" "S70B2" "S70BS" "S70C" "S70LOG" "S76" "S76K2" "S76LS" "S76MK2" "S7B" "S7BM" "S80E" "S80M" "S880" "S890" "S9" "SA2" "SA315" "SA315B" "SA316" "SA316A" "SA316B" "SA318" "SA318C" "SA319" "SA319A" "SA319B" "SA319W" "SA321" "SA321F" "SA321G" "SA321H" "SA321K" "SA321L" "SA321M" "SA330" "SA330J" "SA330L" "SA332" "SA341" "SA341B" "SA341C" "SA341D" "SA341F" "SA341G" "SA341H" "SA341M" "SA342" "SA342J" "SA342K" "SA342L" "SA342M" "SA350" "SA350E" "SA360" "SA360C" "SA361" "SA365" "SA365C" "SA365F" "SA365M" "SA365N" "SA366G" "SA37" "SA3BUL" "SAAB32" "SAAB35" "SAAB37" "SAAB91" "SASS" "SC3" "SC7" "SCOUT" "SE210" "SE313" "SE3130" "SE313B" "SEABAT" "SEACOB" "SEAGUL" "SEALYX" "SEARNG" "SEASPT" "SEATA" "SEMIN" "SEN" "SENMK2" "SF260" "SF260C" "SF260E" "SF260M" "SF260W" "SF260Z" "SF340" "SF37" "SF5" "SF5A" "SF5B" "SF600" "SGAL4" "SH14" "SH14B" "SH14C" "SH14D" "SH2" "SH2D" "SH2F" "SH2G" "SH3" "SH34" "SH34G" "SH34J" "SH37" "SH3A" "SH3D" "SH3DTS" "SH3G" "SH3H" "SH5" "SH5A" "SH60" "SH60B" "SH60D" "SH60F" "SHAEW2" "SHARF" "SHERPA" "SHF6" "SHM1" "SHM51" "SHT330" "SHTM4" "SHTSTR" "SK35C" "SK37" "SK50" "SK55" "SK56" "SK58" "SK60" "SK61" "SK70" "SK71" "SKA" "SKHRM3" "SKHSM1" "SKJ" "SKM43" "SKW" "SKY28" "SKY3M" "SKYCR" "SKYS" "SLVSTR" "SN601" "SOKOG" "SOKOJ" "SOKOK" "SOL47" "SOLMRQ" "SP2" "SP2H" "SPDFRT" "SPK" "SPKA" "SR71" "SR71B" "SRA1" "SRA4" "SSCA" "SST" "ST1700" "ST17MD" "STFORT" "STLNS" "STLTH" "SU15" "SU15U" "SU17" "SU17M" "SU17M1" "SU17M2" "SU17M3" "SU17M4" "SU17U" "SU17UM" "SU20" "SU20M" "SU22" "SU22G" "SU22H2" "SU22J2" "SU22M" "SU22M4" "SU22U" "SU24" "SU24MK" "SU24MP" "SU24MR" "SU25" "SU25BM" "SU25K" "SU25T" "SU25UB" "SU25UG" "SU25UK" "SU25UT" "SU27" "SU27K" "SU27UB" "SU28" "SU7" "SU7BMK" "SU7U" "SU7UM" "SU7UMK" "SUMSEN" "SW3" "SW3IV" "SWSFED" "T1" "T11" "T11A" "T12" "T134" "T17" "T1A" "T1AJAY" "T1B" "T2" "T23" "T25" "T25A" "T27" "T27T" "T28" "T28A" "T28B" "T28C" "T28D" "T29A" "T2A" "T2B" "T2C" "T2D" "T2E" "T2MIT" "T3" "T33" "T33A" "T33B" "T33N" "T34" "T34A" "T34B" "T34C" "T35" "T35C" "T36" "T37" "T37B" "T37C" "T37T" "T38" "T38A" "T38B" "T38D" "T39" "T39A" "T39B" "T39D" "T39F" "T4" "T41" "T41A" "T41B" "T41D" "T42" "T42A" "T42B" "T43" "T44" "T44K" "T45" "T45A" "T45B" "T47" "T47A" "T4KAWA" "T5" "T6" "T610" "T66" "T67M" "T6G" "T9" "TA3B" "TA4" "TA4B" "TA4F" "TA4G" "TA4H" "TA4J" "TA4K" "TA4KU" "TA4M" "TA7" "TA7C" "TA7H" "TA7P" "TAGM23" "TAP3" "TAV8" "TAV8A" "TAV8B" "TAV8S" "TB30" "TC130" "TC130G" "TC130Q" "TC18F" "TC3" "TC4B" "TC4C" "TC4CA" "TCH1" "TCHAI" "TE2" "TE2A" "TE2C" "TF102A" "TF104G" "TF15" "TF16N" "TF18" "TF18A" "TF35" "TF35XD" "TH1" "TH13" "TH13M" "TH13S" "TH13T" "TH1F" "TH1L" "TH55" "TH55A" "TH55J" "TH57" "TH57A" "TH57B" "TH57C" "THBOLT" "TIMIT" "TOAF2" "TOR" "TORF2" "TORF3" "TORG1" "TORNAD" "TOUCAN" "TP88" "TP883" "TP89" "TR1" "TR1A" "TR1ATR" "TR1B" "TR1DRA" "TR1REC" "TR1TRI" "TRAN" "TRDT2E" "TRDT3B" "TRI500" "TRID" "TRIK1" "TROOP" "TS11" "TS2A" "TS8" "TT300" "TU104" "TU104A" "TU114" "TU124" "TU126" "TU128" "TU134" "TU134A" "TU142" "TU142C" "TU142D" "TU142E" "TU142H" "TU144" "TU154" "TU154B" "TU154M" "TU154S" "TU154T" "TU16" "TU1610" "TU16KS" "TU16N" "TU16PH" "TU16PJ" "TU16RD" "TU16RF" "TU16RK" "TU16T" "TU20" "TU204" "TU2041" "TU2042" "TU22" "TU22D" "TU26" "TU28" "TU95" "TURBVR" "TURPOR" "TWINOT" "TWINSQ" "TWINST" "TZUG" "U1" "U10" "U11" "U11A" "U17" "U17A" "U17B" "U2" "U21" "U21F" "U25" "U27A" "U2R" "U2S" "U3" "U36" "U3A" "U3B" "U4" "U42" "U5" "U6" "U6A" "U7" "U7A" "U7B" "U7SC" "U8" "U8D" "U8F" "U8TB" "U9" "U93" "U9D" "U9X" "U9XI" "UC12B" "UC12B2" "UC12BH" "UC12F" "UC12M" "UC12M2" "UC45J" "UH1" "UH12" "UH12E" "UH14" "UH14A" "UH19" "UH19A" "UH19B" "UH19C" "UH19D" "UH19F" "UH1AB" "UH1B" "UH1C" "UH1D" "UH1E" "UH1F" "UH1H" "UH1L" "UH1M" "UH1N" "UH1NAB" "UH1NTH" "UH1P" "UH1T" "UH1V" "UH2" "UH2A" "UH2B" "UH34D" "UH3A" "UH46" "UH46A" "UH46C" "UH46D" "UH60" "UH60A" "UH60B" "UH60C" "UH60L" "UH60P" "UHMK88" "UNK" "UP2J" "US1" "US1SAR" "US2" "US2A" "US2B" "US2C" "US2D" "US3A" "UTV" "UV18" "UV18A" "UV18AC" "UV18B" "UV20" "UV20A" "V22" "V234" "VA3B" "VAR" "VC10" "VC10C1" "VC10K2" "VC10K3" "VC11" "VC118" "VC118A" "VC118B" "VC11A" "VC11AG" "VC11II" "VC130" "VC130H" "VC131" "VC131A" "VC131H" "VC135B" "VC137" "VC137C" "VC137G" "VC140" "VC140B" "VC25" "VC26" "VC6" "VC6B" "VC7" "VC9" "VC97" "VC9C" "VCONT" "VFW614" "VH3" "VH34D" "VH3A" "VH3D" "VH4" "VICTK2" "VICTOR" "VKVNGD" "VOY" "VP3A" "VRT44A" "VRT44B" "VTOUR2" "VU9" "W3" "WC130" "WC130B" "WC130E" "WC130H" "WC135" "WC135B" "WC135N" "WG13" "WG30" "WG34" "WSPRT" "WSX" "WW" "XC2" "XIANF7" "Y11" "Y11M" "Y11T" "Y12" "Y18MOO" "Y27" "Y36MP" "Y36MPA" "Y36MPB" "Y5" "Y7100" "Y7H500" "Y8" "YA27U" "YAK11" "YAK12" "YAK18" "YAK27" "YAK28" "YAK28P" "YAK30" "YAK32" "YAK38" "YAK40" "YAK41" "YAK42" "YAK42D" "YAK42E" "YAK42M" "YAKFBA" "YF11" "YS11" "YT25B" "YUN12" "Z326" "Z5" "Z6" "Z8" "Z9" "ZLNAER" "ZLNAIR" "ZLNATL" "ZLNBAL" "ZLNBAR" "ZLNCHI" "ZLNCON" "ZLNCOO" "ZLNDAS" "ZLNDOL" "ZLNHAR" "ZLNHDC" "ZLNHKB" "ZLNHKC" "ZLNHPD" "ZLNHPF" "ZLNHPH" "ZLNIDF" "ZLNQUE" "ZLNSEA" "ZLNSOK" ) ;
+            sh:message "Value of ATO message: scheduled and prospective aircraft does not match NIEM usmtf:AircraftCodeType."@en ;
+            sh:name "ATO message: scheduled and prospective aircraft value"@en ;
+            sh:path ( [ sh:inversePath obo:BFO_0000101 ] cco:ont00001765 ) ] ;
+    sh:targetClass dfo:AirTaskingOrderMessageScheduledAndProspectiveAircraft .
+
+dfosh:AirTaskingOrderMessageShape a sh:NodeShape ;
+    rdfs:label "ATO message shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.3.6>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#E-3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#I-3.c>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#exsum-xvii>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AirTaskingOrderNumberType> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. It checks for the 6 field(s) doctrine names as warnings only: no public source states their cardinality."@en ;
+    sh:property [ sh:message "Doctrine says the ATO message carries a field for time on target; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "time on target"@en ;
+            sh:path dfo:hasField ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:AirTaskingOrderMessageTimeOnTarget ] ;
+            sh:severity sh:Warning ],
+        [ sh:message "Doctrine says the ATO message carries a field for target or area; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "target or area"@en ;
+            sh:path dfo:hasField ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:AirTaskingOrderMessageTargetOrArea ] ;
+            sh:severity sh:Warning ],
+        [ sh:message "Doctrine says the ATO message carries a field for ATO number; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "ATO number"@en ;
+            sh:path dfo:hasField ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:AirTaskingOrderMessageATONumber ] ;
+            sh:severity sh:Warning ],
+        [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ],
+        [ sh:message "Doctrine says the ATO message carries a field for weapons load; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "weapons load"@en ;
+            sh:path dfo:hasField ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:AirTaskingOrderMessageWeaponsLoad ] ;
+            sh:severity sh:Warning ],
+        [ sh:message "Doctrine says the ATO message carries a field for scheduled and prospective aircraft; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "scheduled and prospective aircraft"@en ;
+            sh:path dfo:hasField ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:AirTaskingOrderMessageScheduledAndProspectiveAircraft ] ;
+            sh:severity sh:Warning ],
+        [ sh:message "Doctrine says the ATO message carries a field for ATO day; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "ATO day"@en ;
+            sh:path dfo:hasField ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:AirTaskingOrderMessageATODay ] ;
+            sh:severity sh:Warning ],
+        [ sh:hasValue dfo:USMTF ;
+            sh:message "The ATO message conforms to USMTF."@en ;
+            sh:path dfo:conformsToStandard ] ;
+    sh:targetClass dfo:AirTaskingOrderMessage .
+
+dfosh:AirTaskingOrderMessageTargetOrAreaShape a sh:NodeShape ;
+    rdfs:label "ATO message: target or area: value shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:TargetIDSimpleType>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:TargetIDType> ;
+    sh:description "Enforces the XSD base of NIEM usmtf:TargetIDType (xs:string) and its published facets: pattern."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "Value of ATO message: target or area does not match NIEM usmtf:TargetIDType."@en ;
+            sh:name "ATO message: target or area value"@en ;
+            sh:path ( [ sh:inversePath obo:BFO_0000101 ] cco:ont00001765 ) ;
+            sh:pattern "^(?:[\\-\\.,\\(\\)\\?A-Z0-9 ]{1,20})$" ] ;
+    sh:targetClass dfo:AirTaskingOrderMessageTargetOrArea .
+
+dfosh:AirTaskingOrderMessageTimeOnTargetShape a sh:NodeShape ;
+    rdfs:label "ATO message: time on target: value shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:NonDiscreteTime4OptionsCodeSimpleType>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:NonDiscreteTime4OptionsCodeType> ;
+    sh:description "Enforces the XSD base of NIEM usmtf:NonDiscreteTime4OptionsCodeType (xs:string) and its published facets: enumeration."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:in ( "ASAP" "CANCEL" "INDEF" "UNK" ) ;
+            sh:message "Value of ATO message: time on target does not match NIEM usmtf:NonDiscreteTime4OptionsCodeType."@en ;
+            sh:name "ATO message: time on target value"@en ;
+            sh:path ( [ sh:inversePath obo:BFO_0000101 ] cco:ont00001765 ) ] ;
+    sh:targetClass dfo:AirTaskingOrderMessageTimeOnTarget .
+
+dfosh:AirTaskingOrderMessageWeaponsLoadShape a sh:NodeShape ;
+    rdfs:label "ATO message: weapons load: value shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AircraftWeaponLoadSimpleType>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AircraftWeaponLoadType> ;
+    sh:description "Enforces the XSD base of NIEM usmtf:AircraftWeaponLoadType (xs:string); NIEM publishes no facet for it, so no range, length or code list is enforced."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "Value of ATO message: weapons load does not match NIEM usmtf:AircraftWeaponLoadType."@en ;
+            sh:name "ATO message: weapons load value"@en ;
+            sh:path ( [ sh:inversePath obo:BFO_0000101 ] cco:ont00001765 ) ] ;
+    sh:targetClass dfo:AirTaskingOrderMessageWeaponsLoad .
+
+dfosh:AirspaceControlOrderMessageACOSerialNumberShape a sh:NodeShape ;
+    rdfs:label "ACO message: ACO serial number: value shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:Integer01To31SimpleType>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:Integer01To31Type> ;
+    sh:description "Enforces the XSD base of NIEM usmtf:Integer01To31Type (xs:integer) and its published facets: pattern."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:message "Value of ACO message: ACO serial number does not match NIEM usmtf:Integer01To31Type."@en ;
+            sh:name "ACO message: ACO serial number value"@en ;
+            sh:path ( [ sh:inversePath obo:BFO_0000101 ] cco:ont00001773 ) ;
+            sh:pattern "^(?:[0-9]{2})$" ] ;
+    sh:targetClass dfo:AirspaceControlOrderMessageACOSerialNumber .
+
+dfosh:AirspaceControlOrderMessageApprovedCoordinationMeasuresShape a sh:NodeShape ;
+    rdfs:label "ACO message: approved coordination measures: value shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:CoordinationMeasureCodeSimpleType>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:CoordinationMeasureCodeType> ;
+    sh:description "Enforces the XSD base of NIEM usmtf:CoordinationMeasureCodeType (xs:string) and its published facets: enumeration."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:in ( "ACM" "ADM" "ARM" "ATCM" "FSCM" "MCM" "MDM" ) ;
+            sh:message "Value of ACO message: approved coordination measures does not match NIEM usmtf:CoordinationMeasureCodeType."@en ;
+            sh:name "ACO message: approved coordination measures value"@en ;
+            sh:path ( [ sh:inversePath obo:BFO_0000101 ] cco:ont00001765 ) ] ;
+    sh:targetClass dfo:AirspaceControlOrderMessageApprovedCoordinationMeasures .
+
+dfosh:AirspaceControlOrderMessageAreaOfValidityShape a sh:NodeShape ;
+    rdfs:label "ACO message: area of validity: value shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AreaOfValiditySimpleType>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AreaOfValidityType> ;
+    sh:description "Enforces the XSD base of NIEM usmtf:AreaOfValidityType (xs:string); NIEM publishes no facet for it, so no range, length or code list is enforced."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "Value of ACO message: area of validity does not match NIEM usmtf:AreaOfValidityType."@en ;
+            sh:name "ACO message: area of validity value"@en ;
+            sh:path ( [ sh:inversePath obo:BFO_0000101 ] cco:ont00001765 ) ] ;
+    sh:targetClass dfo:AirspaceControlOrderMessageAreaOfValidity .
+
+dfosh:AirspaceControlOrderMessageShape a sh:NodeShape ;
+    rdfs:label "ACO message shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch2-airspace-control-mechanisms-p4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.5.2>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AreaOfValidityType> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. It checks for the 4 field(s) doctrine names as warnings only: no public source states their cardinality."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ],
+        [ sh:message "Doctrine says the ACO message carries a field for approved coordination measures; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "approved coordination measures"@en ;
+            sh:path dfo:hasField ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:AirspaceControlOrderMessageApprovedCoordinationMeasures ] ;
+            sh:severity sh:Warning ],
+        [ sh:message "Doctrine says the ACO message carries a field for effective period; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "effective period"@en ;
+            sh:path dfo:hasField ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:AirspaceControlOrderMessageEffectivePeriod ] ;
+            sh:severity sh:Warning ],
+        [ sh:hasValue dfo:USMTF ;
+            sh:message "The ACO message conforms to USMTF."@en ;
+            sh:path dfo:conformsToStandard ],
+        [ sh:message "Doctrine says the ACO message carries a field for ACO serial number; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "ACO serial number"@en ;
+            sh:path dfo:hasField ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:AirspaceControlOrderMessageACOSerialNumber ] ;
+            sh:severity sh:Warning ],
+        [ sh:message "Doctrine says the ACO message carries a field for area of validity; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "area of validity"@en ;
+            sh:path dfo:hasField ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:AirspaceControlOrderMessageAreaOfValidity ] ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass dfo:AirspaceControlOrderMessage .
+
+dfosh:AirspaceCoordinatingMeasureRequestShape a sh:NodeShape ;
+    rdfs:label "airspace coordinating measure request shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.5.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.5.2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.5.6.7>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. No field is named in public sources, so no field is checked. No public source names its format standard, so none is enforced."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ] ;
+    sh:targetClass dfo:AirspaceCoordinatingMeasureRequest .
+
+dfosh:AllocationRequestMessageShape a sh:NodeShape ;
+    rdfs:label "allocation request shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.2.7>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#fig-III-13>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#term-allocation-request> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. No field is named in public sources, so no field is checked. No public source names its format standard, so none is enforced."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ] ;
+    sh:targetClass dfo:AllocationRequestMessage .
+
+dfosh:ChatMessageShape a sh:NodeShape ;
+    rdfs:label "chat message shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch4-communications-planning-p2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.1.7>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.3.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.5.2>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. No field is named in public sources, so no field is checked."@en ;
+    sh:property [ sh:hasValue dfo:Unstructured ;
+            sh:message "The chat message conforms to Unstructured."@en ;
+            sh:path dfo:conformsToStandard ],
+        [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ] ;
+    sh:targetClass dfo:ChatMessage .
+
+dfosh:EmailMessageShape a sh:NodeShape ;
+    rdfs:label "email message shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8.7.3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-9.2>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. No field is named in public sources, so no field is checked."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ],
+        [ sh:hasValue dfo:Unstructured ;
+            sh:message "The email message conforms to Unstructured."@en ;
+            sh:path dfo:conformsToStandard ] ;
+    sh:targetClass dfo:EmailMessage .
+
+dfosh:InflightReportMessageExecutedATOShape a sh:NodeShape ;
+    rdfs:label "in-flight report: executed ATO: value shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AirTaskingOrderNumberSimpleType>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AirTaskingOrderNumberType> ;
+    sh:description "Enforces the XSD base of NIEM usmtf:AirTaskingOrderNumberType (xs:string); NIEM publishes no facet for it, so no range, length or code list is enforced."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "Value of in-flight report: executed ATO does not match NIEM usmtf:AirTaskingOrderNumberType."@en ;
+            sh:name "in-flight report: executed ATO value"@en ;
+            sh:path ( [ sh:inversePath obo:BFO_0000101 ] cco:ont00001765 ) ] ;
+    sh:targetClass dfo:InflightReportMessageExecutedATO .
+
+dfosh:InflightReportMessagePilotBDAShape a sh:NodeShape ;
+    rdfs:label "in-flight report: pilot BDA: value shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:BDAResultsSimpleType>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:BDAResultsType> ;
+    sh:description "Enforces the XSD base of NIEM usmtf:BDAResultsType (xs:string); NIEM publishes no facet for it, so no range, length or code list is enforced."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "Value of in-flight report: pilot BDA does not match NIEM usmtf:BDAResultsType."@en ;
+            sh:name "in-flight report: pilot BDA value"@en ;
+            sh:path ( [ sh:inversePath obo:BFO_0000101 ] cco:ont00001765 ) ] ;
+    sh:targetClass dfo:InflightReportMessagePilotBDA .
+
+dfosh:InflightReportMessageShape a sh:NodeShape ;
+    rdfs:label "in-flight report shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.7.6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.4.3.4>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. It checks for the 2 field(s) doctrine names as warnings only: no public source states their cardinality. No public source names its format standard, so none is enforced."@en ;
+    sh:property [ sh:message "Doctrine says the in-flight report carries a field for executed ATO; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "executed ATO"@en ;
+            sh:path dfo:hasField ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:InflightReportMessageExecutedATO ] ;
+            sh:severity sh:Warning ],
+        [ sh:message "Doctrine says the in-flight report carries a field for pilot BDA; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "pilot BDA"@en ;
+            sh:path dfo:hasField ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:InflightReportMessagePilotBDA ] ;
+            sh:severity sh:Warning ],
+        [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ] ;
+    sh:targetClass dfo:InflightReportMessage .
+
+dfosh:IntelligenceReportMessageShape a sh:NodeShape ;
+    rdfs:label "intelligence report shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8.8>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. No field is named in public sources, so no field is checked. No public source names its format standard, so none is enforced."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ] ;
+    sh:targetClass dfo:IntelligenceReportMessage .
+
+dfosh:IntelligenceSummaryMessageShape a sh:NodeShape ;
+    rdfs:label "intelligence summary shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.4.2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.6>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. No field is named in public sources, so no field is checked. No public source names its format standard, so none is enforced."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ] ;
+    sh:targetClass dfo:IntelligenceSummaryMessage .
+
+dfosh:JointTacticalAirStrikeRequestShape a sh:NodeShape ;
+    rdfs:label "joint tactical air strike request shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch4-close-air-support-requests-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-9.a.4.a.1.a> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. It checks for the 1 field(s) doctrine names as warnings only: no public source states their cardinality. No public source names its format standard, so none is enforced."@en ;
+    sh:property [ sh:message "Doctrine says the joint tactical air strike request carries a field for desired effects; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "desired effects"@en ;
+            sh:path dfo:hasField ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:JointTacticalAirStrikeRequestDesiredEffects ] ;
+            sh:severity sh:Warning ],
+        [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ] ;
+    sh:targetClass dfo:JointTacticalAirStrikeRequest .
+
+dfosh:Link16JSeriesMessageShape a sh:NodeShape ;
+    rdfs:label "Link 16 J-series message shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-0.1#ch3-key-networks-p4>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch6-digitally-aided-cas-considerations-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.5.2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#term-Link-16>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. No field is named in public sources, so no field is checked."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ],
+        [ sh:hasValue dfo:Link16 ;
+            sh:message "The Link 16 J-series message conforms to Link16."@en ;
+            sh:path dfo:conformsToStandard ] ;
+    sh:targetClass dfo:Link16JSeriesMessage .
+
+dfosh:MAAPBriefingShape a sh:NodeShape ;
+    rdfs:label "MAAP briefing shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.4-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.3.1>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. No field is named in public sources, so no field is checked."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ],
+        [ sh:hasValue dfo:Unstructured ;
+            sh:message "The MAAP briefing conforms to Unstructured."@en ;
+            sh:path dfo:conformsToStandard ] ;
+    sh:targetClass dfo:MAAPBriefing .
+
+dfosh:MissionReportMessageExecutedATOShape a sh:NodeShape ;
+    rdfs:label "mission report message: executed ATO: value shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AirTaskingOrderNumberSimpleType>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:AirTaskingOrderNumberType> ;
+    sh:description "Enforces the XSD base of NIEM usmtf:AirTaskingOrderNumberType (xs:string); NIEM publishes no facet for it, so no range, length or code list is enforced."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "Value of mission report message: executed ATO does not match NIEM usmtf:AirTaskingOrderNumberType."@en ;
+            sh:name "mission report message: executed ATO value"@en ;
+            sh:path ( [ sh:inversePath obo:BFO_0000101 ] cco:ont00001765 ) ] ;
+    sh:targetClass dfo:MissionReportMessageExecutedATO .
+
+dfosh:MissionReportMessagePilotBDAShape a sh:NodeShape ;
+    rdfs:label "mission report message: pilot BDA: value shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:BDAResultsSimpleType>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:BDAResultsType> ;
+    sh:description "Enforces the XSD base of NIEM usmtf:BDAResultsType (xs:string); NIEM publishes no facet for it, so no range, length or code list is enforced."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "Value of mission report message: pilot BDA does not match NIEM usmtf:BDAResultsType."@en ;
+            sh:name "mission report message: pilot BDA value"@en ;
+            sh:path ( [ sh:inversePath obo:BFO_0000101 ] cco:ont00001765 ) ] ;
+    sh:targetClass dfo:MissionReportMessagePilotBDA .
+
+dfosh:MissionReportMessageShape a sh:NodeShape ;
+    rdfs:label "mission report message shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.2.8.8>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. It checks for the 2 field(s) doctrine names as warnings only: no public source states their cardinality. No public source names its format standard, so none is enforced."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ],
+        [ sh:message "Doctrine says the mission report message carries a field for executed ATO; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "executed ATO"@en ;
+            sh:path dfo:hasField ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:MissionReportMessageExecutedATO ] ;
+            sh:severity sh:Warning ],
+        [ sh:message "Doctrine says the mission report message carries a field for pilot BDA; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "pilot BDA"@en ;
+            sh:path dfo:hasField ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:MissionReportMessagePilotBDA ] ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass dfo:MissionReportMessage .
+
+dfosh:OperationalTaskingDataLinkMessageCNRModemIPAddressShape a sh:NodeShape ;
+    rdfs:label "operational tasking data link message: CNR modem IP address: value shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:InternetProtocolVersion4AddressSimpleType>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:InternetProtocolVersion4AddressType> ;
+    sh:description "Enforces the XSD base of NIEM usmtf:InternetProtocolVersion4AddressType (xs:string); NIEM publishes no facet for it, so no range, length or code list is enforced."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "Value of operational tasking data link message: CNR modem IP address does not match NIEM usmtf:InternetProtocolVersion4AddressType."@en ;
+            sh:name "operational tasking data link message: CNR modem IP address value"@en ;
+            sh:path ( [ sh:inversePath obo:BFO_0000101 ] cco:ont00001765 ) ] ;
+    sh:targetClass dfo:OperationalTaskingDataLinkMessageCNRModemIPAddress .
+
+dfosh:OperationalTaskingDataLinkMessageCallSignShape a sh:NodeShape ;
+    rdfs:label "operational tasking data link message: call sign: value shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:CallSign38CharMaxSimpleType>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:CallSign38CharMaxType> ;
+    sh:description "Enforces the XSD base of NIEM usmtf:CallSign38CharMaxType (xs:string); NIEM publishes no facet for it, so no range, length or code list is enforced."@en ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:message "Value of operational tasking data link message: call sign does not match NIEM usmtf:CallSign38CharMaxType."@en ;
+            sh:name "operational tasking data link message: call sign value"@en ;
+            sh:path ( [ sh:inversePath obo:BFO_0000101 ] cco:ont00001765 ) ] ;
+    sh:targetClass dfo:OperationalTaskingDataLinkMessageCallSign .
+
+dfosh:OperationalTaskingDataLinkMessagePrimaryControlFrequencyShape a sh:NodeShape ;
+    rdfs:label "operational tasking data link message: primary control frequency: value shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:Decimal.0000001To99999999SimpleType>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:Decimal.0000001To99999999Type> ;
+    sh:description "Enforces the XSD base of NIEM usmtf:Decimal.0000001To99999999Type (xs:decimal); NIEM publishes no facet for it, so no range, length or code list is enforced."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Value of operational tasking data link message: primary control frequency does not match NIEM usmtf:Decimal.0000001To99999999Type."@en ;
+            sh:name "operational tasking data link message: primary control frequency value"@en ;
+            sh:path ( [ sh:inversePath obo:BFO_0000101 ] cco:ont00001769 ) ] ;
+    sh:targetClass dfo:OperationalTaskingDataLinkMessagePrimaryControlFrequency .
+
+dfosh:OperationalTaskingDataLinkMessageSecondaryControlFrequencyShape a sh:NodeShape ;
+    rdfs:label "operational tasking data link message: secondary control frequency: value shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:Decimal.0000001To99999999SimpleType>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:Decimal.0000001To99999999Type> ;
+    sh:description "Enforces the XSD base of NIEM usmtf:Decimal.0000001To99999999Type (xs:decimal); NIEM publishes no facet for it, so no range, length or code list is enforced."@en ;
+    sh:property [ sh:datatype xsd:decimal ;
+            sh:message "Value of operational tasking data link message: secondary control frequency does not match NIEM usmtf:Decimal.0000001To99999999Type."@en ;
+            sh:name "operational tasking data link message: secondary control frequency value"@en ;
+            sh:path ( [ sh:inversePath obo:BFO_0000101 ] cco:ont00001769 ) ] ;
+    sh:targetClass dfo:OperationalTaskingDataLinkMessageSecondaryControlFrequency .
+
+dfosh:OperationalTaskingDataLinkMessageShape a sh:NodeShape ;
+    rdfs:label "operational tasking data link message shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch6-digitally-aided-cas-considerations-p2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.1.10>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.3.6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.3.8>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#E-3>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:OperationalTaskingMessageNameType> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. It checks for the 7 field(s) doctrine names as warnings only: no public source states their cardinality."@en ;
+    sh:property [ sh:message "Doctrine says the operational tasking data link message carries a field for unit reference number; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "unit reference number"@en ;
+            sh:path ( dfo:hasSegment dfo:hasField ) ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:OperationalTaskingDataLinkMessageUnitReferenceNumber ] ;
+            sh:severity sh:Warning ],
+        [ sh:message "Doctrine says the operational tasking data link message carries a field for voice frequency; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "voice frequency"@en ;
+            sh:path ( dfo:hasSegment dfo:hasField ) ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:OperationalTaskingDataLinkMessageVoiceFrequency ] ;
+            sh:severity sh:Warning ],
+        [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ],
+        [ sh:message "Doctrine says the operational tasking data link message carries a field for crypto setting; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "crypto setting"@en ;
+            sh:path ( dfo:hasSegment dfo:hasField ) ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:OperationalTaskingDataLinkMessageCryptoSetting ] ;
+            sh:severity sh:Warning ],
+        [ sh:message "Doctrine says the operational tasking data link message carries a field for CNR modem IP address; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "CNR modem IP address"@en ;
+            sh:path ( dfo:hasSegment dfo:hasField ) ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:OperationalTaskingDataLinkMessageCNRModemIPAddress ] ;
+            sh:severity sh:Warning ],
+        [ sh:message "Doctrine says the operational tasking data link message carries a field for primary control frequency; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "primary control frequency"@en ;
+            sh:path ( dfo:hasSegment dfo:hasField ) ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:OperationalTaskingDataLinkMessagePrimaryControlFrequency ] ;
+            sh:severity sh:Warning ],
+        [ sh:hasValue dfo:USMTF ;
+            sh:message "The operational tasking data link message conforms to USMTF."@en ;
+            sh:path dfo:conformsToStandard ],
+        [ sh:message "Doctrine says the operational tasking data link message carries a field for call sign; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "call sign"@en ;
+            sh:path ( dfo:hasSegment dfo:hasField ) ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:OperationalTaskingDataLinkMessageCallSign ] ;
+            sh:severity sh:Warning ],
+        [ sh:message "Doctrine says the operational tasking data link message carries a field for secondary control frequency; none is present. Its cardinality is not public, so this is a warning."@en ;
+            sh:name "secondary control frequency"@en ;
+            sh:path ( dfo:hasSegment dfo:hasField ) ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedValueShape [ sh:class dfo:OperationalTaskingDataLinkMessageSecondaryControlFrequency ] ;
+            sh:severity sh:Warning ] ;
+    sh:targetClass dfo:OperationalTaskingDataLinkMessage .
+
+dfosh:OperationalTaskingDataLinkMessageUnitReferenceNumberShape a sh:NodeShape ;
+    rdfs:label "operational tasking data link message: unit reference number: value shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:Integer0To16777215SimpleType>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:Integer0To16777215Type> ;
+    sh:description "Enforces the XSD base of NIEM usmtf:Integer0To16777215Type (xs:integer); NIEM publishes no facet for it, so no range, length or code list is enforced."@en ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:message "Value of operational tasking data link message: unit reference number does not match NIEM usmtf:Integer0To16777215Type."@en ;
+            sh:name "operational tasking data link message: unit reference number value"@en ;
+            sh:path ( [ sh:inversePath obo:BFO_0000101 ] cco:ont00001773 ) ] ;
+    sh:targetClass dfo:OperationalTaskingDataLinkMessageUnitReferenceNumber .
+
+dfosh:OperationalTaskingDataLinkNEWSMessageShape a sh:NodeShape ;
+    rdfs:label "operational tasking data link network enabled weapons message shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.5.10>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6>,
+        <https://w3id.org/aoc-dfo/source/NIEM-6.0#usmtf:OperationalTaskingMessageNameType> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. No field is named in public sources, so no field is checked."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ],
+        [ sh:hasValue dfo:USMTF ;
+            sh:message "The operational tasking data link network enabled weapons message conforms to USMTF."@en ;
+            sh:path dfo:conformsToStandard ] ;
+    sh:targetClass dfo:OperationalTaskingDataLinkNEWSMessage .
+
+dfosh:PublishedDocumentShape a sh:NodeShape ;
+    rdfs:label "published document shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#appA-dd-mmm-yyyy-p3>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch2-airspace-control-mechanisms-p3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.4.5>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. No field is named in public sources, so no field is checked."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ],
+        [ sh:hasValue dfo:Unstructured ;
+            sh:message "The published document conforms to Unstructured."@en ;
+            sh:path dfo:conformsToStandard ] ;
+    sh:targetClass dfo:PublishedDocument .
+
+dfosh:SituationReportMessageShape a sh:NodeShape ;
+    rdfs:label "situation report shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-7.6.3.1.15>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-9.6.7.4.1>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. No field is named in public sources, so no field is checked. No public source names its format standard, so none is enforced."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ] ;
+    sh:targetClass dfo:SituationReportMessage .
+
+dfosh:SortieAllotmentMessageShape a sh:NodeShape ;
+    rdfs:label "sortie allotment message shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.1-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#fig-2.4-transcribed>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#term-sortie-allotment-message> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. No field is named in public sources, so no field is checked. No public source names its format standard, so none is enforced."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ] ;
+    sh:targetClass dfo:SortieAllotmentMessage .
+
+dfosh:TacticalOperationsDataMessageShape a sh:NodeShape ;
+    rdfs:label "tactical operations data message shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.3.6>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#E-3> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. No field is named in public sources, so no field is checked. No public source names its format standard, so none is enforced."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ] ;
+    sh:targetClass dfo:TacticalOperationsDataMessage .
+
+dfosh:VMFKSeriesMessageShape a sh:NodeShape ;
+    rdfs:label "VMF K-series message shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch6-digitally-aided-cas-considerations-p1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.1>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. Its message-set structure is not public (Tier 2, unavailable), so field order, full field list, cardinality and most values cannot be checked. No field is named in public sources, so no field is checked."@en ;
+    sh:property [ sh:hasValue dfo:VMF ;
+            sh:message "The VMF K-series message conforms to VMF."@en ;
+            sh:path dfo:conformsToStandard ],
+        [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ] ;
+    sh:targetClass dfo:VMFKSeriesMessage .
+
+dfosh:VideoTeleconferenceShape a sh:NodeShape ;
+    rdfs:label "video teleconference shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-9.2>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. No field is named in public sources, so no field is checked."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ],
+        [ sh:hasValue dfo:Unstructured ;
+            sh:message "The video teleconference conforms to Unstructured."@en ;
+            sh:path dfo:conformsToStandard ] ;
+    sh:targetClass dfo:VideoTeleconference .
+
+dfosh:VoiceCommunicationShape a sh:NodeShape ;
+    rdfs:label "voice communication shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch6-digitally-aided-cas-considerations-p3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.3.4.6>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.5.2>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-6> ;
+    sh:description "Constrains only facts public (Tier 1a) sources support. No field is named in public sources, so no field is checked."@en ;
+    sh:property [ sh:class dfo:MessageField ;
+            sh:message "A message field is a dfo:MessageField."@en ;
+            sh:path dfo:hasField ],
+        [ sh:hasValue dfo:Unstructured ;
+            sh:message "The voice communication conforms to Unstructured."@en ;
+            sh:path dfo:conformsToStandard ] ;
+    sh:targetClass dfo:VoiceCommunication .

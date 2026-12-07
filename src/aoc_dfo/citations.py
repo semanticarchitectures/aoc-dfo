@@ -21,7 +21,7 @@ from . import ONTOLOGY_DIR, REPO_ROOT
 from . import corpus
 from .provenance import SOURCE_BASE, split_citation
 
-DATA_DIRS = (REPO_ROOT / "data",)
+DATA_DIRS = (REPO_ROOT / "data", REPO_ROOT / "shapes")
 CATALOG_DIR = REPO_ROOT / "catalog"
 CITING = (DCTERMS.source, PROV.wasDerivedFrom)
 
