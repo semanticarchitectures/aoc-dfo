@@ -9,6 +9,7 @@ prefixes: |
   PREFIX obo: <http://purl.obolibrary.org/obo/>
   PREFIX cco: <https://www.commoncoreontologies.org/>
   PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+  PREFIX dcterms: <http://purl.org/dc/terms/>
 
 questions:
   - id: CQ-D1
@@ -491,3 +492,86 @@ questions:
         ?type rdfs:subClassOf ?form ; dfo:isInformationArtifactType true ; rdfs:label ?typeLabel .
         ?m a ?type ; dfo:isSynthetic true .
       } GROUP BY ?typeLabel ORDER BY ?typeLabel
+
+  # --- Mission threads (task 9.4; design §5.1; R13.6; Amendment 014). Run over modules, data/ and the
+  # source registry. A step names its artifact type, channel type, decision and endpoint roles by class.
+
+  - id: CQ-T1
+    question: For each scenario, what are its steps in order, with artifact type, channel type, sender role and receiver role?
+    layer: thread
+    data: true
+    sparql: |
+      SELECT ?scenarioLabel ?order ?artifact ?channel ?sender ?receiver WHERE {
+        { ?step a dfo:TransmissionStep ; obo:BFO_0000176 ?scenario ; dfo:stepOrder ?order . ?scenario rdfs:label ?scenarioLabel . }
+        { ?step dfo:stepArtifactType/rdfs:label ?artifact ; dfo:stepChannelType/rdfs:label ?channel ;
+                dfo:stepSenderRole/rdfs:label ?sender ; dfo:stepReceiverRole/rdfs:label ?receiver . }
+      } ORDER BY ?scenarioLabel ?order
+
+  - id: CQ-T2
+    question: Which steps realize no doctrinal data flow (hops doctrine does not describe)?
+    layer: thread
+    data: true
+    sparql: |
+      SELECT ?stepLabel ?sender ?receiver WHERE {
+        ?step a dfo:TransmissionStep ; rdfs:label ?stepLabel ;
+              dfo:stepSenderRole/rdfs:label ?sender ; dfo:stepReceiverRole/rdfs:label ?receiver .
+        FILTER NOT EXISTS { ?step dfo:realizesFlow ?flow }
+      } ORDER BY ?stepLabel
+
+  - id: CQ-T3
+    question: Which steps in any scenario depend on a given channel type (here, the Link 16 network), and which have a fallback step?
+    layer: thread
+    data: true
+    sparql: |
+      SELECT ?stepLabel ?fallbackLabel ?fallbackChannel WHERE {
+        { ?step a dfo:TransmissionStep ; dfo:stepChannelType dfo:Link16Network ; rdfs:label ?stepLabel . }
+        OPTIONAL { ?fallback dfo:fallbackFor ?step ; rdfs:label ?fallbackLabel ;
+                   dfo:stepChannelType/rdfs:label ?fallbackChannel . }
+      } ORDER BY ?stepLabel
+
+  - id: CQ-T4
+    question: Starting from a decision (here, approving a dynamic target engagement), which artifact types and endpoint roles does it reach across steps, including roles that a reached role sends on to later in the same scenario?
+    layer: thread
+    data: true
+    sparql: |
+      SELECT DISTINCT ?artifact ?receiver WHERE {
+        { { ?step dfo:stepFromDecision dfo:ApproveDynamicTargetEngagement . }
+          UNION
+          { ?first dfo:stepFromDecision dfo:ApproveDynamicTargetEngagement ; dfo:stepReceiverRole ?r ;
+                   obo:BFO_0000176 ?s ; dfo:stepOrder ?n1 .
+            ?step dfo:stepSenderRole ?r ; obo:BFO_0000176 ?s ; dfo:stepOrder ?n2 . FILTER(?n2 > ?n1) } }
+        { ?step dfo:stepArtifactType/rdfs:label ?artifact ; dfo:stepReceiverRole/rdfs:label ?receiver . }
+      } ORDER BY ?artifact ?receiver
+
+  - id: CQ-T5
+    question: For each step, which source versions and anchors ground it (through the flow it realizes), and which steps rest only on superseded or unavailable sources, or on none?
+    layer: thread
+    data: true
+    sparql: |
+      SELECT ?stepLabel ?citation ?grounding WHERE {
+        ?step a dfo:TransmissionStep ; rdfs:label ?stepLabel .
+        OPTIONAL { ?step dfo:realizesFlow ?flow . ?flow dcterms:source ?citation .
+                   BIND(IRI(STRBEFORE(STR(?citation), "#")) AS ?src)
+                   OPTIONAL { ?src dfo:supersededBy ?newer }
+                   OPTIONAL { ?src dfo:availability ?availability } }
+        BIND(IF(!BOUND(?citation), "no doctrinal grounding",
+             IF(BOUND(?newer), "superseded edition",
+             IF(?availability = "unavailable", "unavailable source", "current public source"))) AS ?grounding)
+      } ORDER BY ?stepLabel ?citation
+
+  - id: CQ-T6
+    question: Which steps have an unmanned-platform endpoint role, and over which channel types? (A gap entry when none exists.)
+    layer: thread
+    data: true
+    sparql: |
+      SELECT ?stepLabel ?channel ?gap WHERE {
+        { ?step a dfo:TransmissionStep ; rdfs:label ?stepLabel ; dfo:stepChannelType/rdfs:label ?channel ;
+                dfo:stepSenderRole|dfo:stepReceiverRole ?role .
+          ?role rdfs:subClassOf/owl:someValuesFrom/rdfs:label ?bearer .
+          FILTER(CONTAINS(LCASE(STR(?bearer)), "unmanned")) }
+        UNION
+        { dfo:EndpointRole <http://www.w3.org/2004/02/skos/core#editorialNote> ?gap .
+          FILTER NOT EXISTS { ?s dfo:stepSenderRole|dfo:stepReceiverRole ?r .
+                              ?r rdfs:subClassOf/owl:someValuesFrom/rdfs:label ?b .
+                              FILTER(CONTAINS(LCASE(STR(?b)), "unmanned")) } }
+      } ORDER BY ?stepLabel

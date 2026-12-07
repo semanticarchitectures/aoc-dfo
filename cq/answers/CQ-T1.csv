@@ -1,0 +1,10 @@
+scenarioLabel,order,artifact,channel,sender,receiver
+"SYNTHETIC ATO dissemination to a wing, nominal",1,master air attack plan,SIPRNet service,MAAP Team endpoint role,ATO Production Team endpoint role
+"SYNTHETIC ATO dissemination to a wing, nominal",2,ATO message,SIPRNet service,ATO Production Team endpoint role,Wing Operations Center endpoint role
+"SYNTHETIC ATO dissemination to a wing, nominal",3,ATO message,SIPRNet service,ATO Production Team endpoint role,Combat Operations Division endpoint role
+"SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, Link 16 degraded",1,Link 16 J-series message,Link 16 network,Dynamic Targeting Cell endpoint role,Control and Reporting Center endpoint role
+"SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, Link 16 degraded",2,voice communication,secure voice net,Dynamic Targeting Cell endpoint role,Control and Reporting Center endpoint role
+"SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, Link 16 degraded",3,Link 16 J-series message,Link 16 network,Control and Reporting Center endpoint role,aircraft endpoint role
+"SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, Link 16 degraded",4,voice communication,secure voice net,Control and Reporting Center endpoint role,aircraft endpoint role
+"SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, nominal",1,Link 16 J-series message,Link 16 network,Dynamic Targeting Cell endpoint role,Control and Reporting Center endpoint role
+"SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, nominal",2,Link 16 J-series message,Link 16 network,Control and Reporting Center endpoint role,aircraft endpoint role

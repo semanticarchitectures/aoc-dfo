@@ -257,6 +257,20 @@ dfo:RequestCASOverJARN a owl:Class ;
     skos:definition "A data flow from the Tactical Air Control Party to the Air Support Operations Center: send CAS requests to the ASOC over the JARN."@en ;
     skos:editorialNote "A CAS request is an air support request: the catalog's AIRSUPREQ covers preplanned and immediate CAS (JP 3-30 glossary). AFDP 3-03 notes the ASOC may develop abbreviated formats."@en .
 
+dfo:SIPRNetService a owl:Class ;
+    rdfs:label "SIPRNet service"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#appA-references-p11> ;
+    rdfs:comment "CQ: CQ-F4"@en ;
+    rdfs:subClassOf dfo:CommunicationChannel ;
+    skos:definition "A service on the Secure Internet Protocol Router Network over which orders and products such as the ACO and ACP are made available."@en .
+
+dfo:SecureVoiceNet a owl:Class ;
+    rdfs:label "secure voice net"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch4-communications-and-information-p1> ;
+    rdfs:comment "CQ: CQ-F4"@en ;
+    rdfs:subClassOf dfo:CommunicationChannel ;
+    skos:definition "A radio network carrying secure voice communication on ultra-high, very high or high frequencies."@en .
+
 dfo:TargetDevelopmentStage rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty obo:BFO_0000117 ;
             owl:someValuesFrom dfo:PresentDraftJIPTLToJFACC ] .
@@ -612,13 +626,6 @@ dfo:viaChannel a owl:ObjectProperty ;
     rdfs:range dfo:CommunicationChannel ;
     skos:definition "Relates a data flow to the communication channel it is transmitted over."@en .
 
-dfo:CommunicationChannel a owl:Class ;
-    rdfs:label "communication channel"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.5> ;
-    rdfs:comment "CQ: CQ-F4"@en ;
-    rdfs:subClassOf cco:ont00000998 ;
-    skos:definition "A telecommunication network type over which data flows are transmitted."@en .
-
 dfo:TBMCS a owl:NamedIndividual,
         dfo:C2System ;
     rdfs:label "Theater Battle Management Core System"@en ;
@@ -640,6 +647,13 @@ dfo:C2System a owl:Class ;
     rdfs:comment "CQ: CQ-F5"@en ;
     rdfs:subClassOf cco:ont00000117 ;
     skos:definition "An information processing artifact that supports command and control and through which data flows may run."@en .
+
+dfo:CommunicationChannel a owl:Class ;
+    rdfs:label "communication channel"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.5> ;
+    rdfs:comment "CQ: CQ-F4"@en ;
+    rdfs:subClassOf cco:ont00000998 ;
+    skos:definition "A telecommunication network type over which data flows are transmitted."@en .
 
 dfo:DataFlow a owl:Class ;
     rdfs:label "data flow"@en ;

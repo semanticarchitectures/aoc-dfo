@@ -1,9 +1,14 @@
 # AOC-DFO — public, unclassified content only (HANDLING.md).
 # Canonical Turtle: format with `uv run aoc-dfo fmt`; CI rejects other layouts.
 
+@prefix cco: <https://www.commoncoreontologies.org/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dfo: <https://w3id.org/aoc-dfo/ontology#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/aoc-dfo/aoc-threads> a owl:Ontology ;
     rdfs:label "AOC-DFO mission threads"@en ;
@@ -15,3 +20,162 @@
     owl:imports <https://w3id.org/aoc-dfo/aoc-flows> ;
     owl:versionIRI <https://w3id.org/aoc-dfo/0.1.0/aoc-threads> ;
     owl:versionInfo "0.1.0" .
+
+dfo:ATOProductionTeamEndpointRole a owl:Class ;
+    rdfs:label "ATO Production Team endpoint role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T1 CQ-T4"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000197 ;
+            owl:someValuesFrom dfo:ATOProductionTeam ],
+        dfo:EndpointRole ;
+    skos:definition "An endpoint role borne by an ATO Production Team."@en .
+
+dfo:AircraftEndpointRole a owl:Class ;
+    rdfs:label "aircraft endpoint role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T1 CQ-T4"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000197 ;
+            owl:someValuesFrom cco:ont00001043 ],
+        dfo:EndpointRole ;
+    skos:definition "An endpoint role borne by an aircraft (a platform endpoint; never a specific airframe)."@en .
+
+dfo:CRCEndpointRole a owl:Class ;
+    rdfs:label "Control and Reporting Center endpoint role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T1 CQ-T4"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000197 ;
+            owl:someValuesFrom dfo:ControlAndReportingCenter ],
+        dfo:EndpointRole ;
+    skos:definition "An endpoint role borne by a Control and Reporting Center."@en .
+
+dfo:CombatOperationsDivisionEndpointRole a owl:Class ;
+    rdfs:label "Combat Operations Division endpoint role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T1 CQ-T4"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000197 ;
+            owl:someValuesFrom dfo:CombatOperationsDivision ],
+        dfo:EndpointRole ;
+    skos:definition "An endpoint role borne by a Combat Operations Division."@en .
+
+dfo:DynamicTargetingCellEndpointRole a owl:Class ;
+    rdfs:label "Dynamic Targeting Cell endpoint role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T1 CQ-T4"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000197 ;
+            owl:someValuesFrom dfo:DynamicTargetingCell ],
+        dfo:EndpointRole ;
+    skos:definition "An endpoint role borne by a Dynamic Targeting Cell."@en .
+
+dfo:MAAPTeamEndpointRole a owl:Class ;
+    rdfs:label "MAAP Team endpoint role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T1 CQ-T4"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000197 ;
+            owl:someValuesFrom dfo:MasterAirAttackPlanTeam ],
+        dfo:EndpointRole ;
+    skos:definition "An endpoint role borne by a Master Air Attack Plan Team."@en .
+
+dfo:Task a owl:Class ;
+    rdfs:label "task"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T4"@en ;
+    rdfs:subClassOf cco:ont00000228 ;
+    skos:definition "A planned act that is tasked to a unit or C2 node, from which a mission-thread step may follow (MD-2: the act tasked, not the tasking content)."@en .
+
+dfo:WingOperationsCenterEndpointRole a owl:Class ;
+    rdfs:label "Wing Operations Center endpoint role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T1 CQ-T4"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000197 ;
+            owl:someValuesFrom dfo:WingOperationsCenter ],
+        dfo:EndpointRole ;
+    skos:definition "An endpoint role borne by a Wing Operations Center."@en .
+
+dfo:fallbackFor a owl:ObjectProperty ;
+    rdfs:label "fallback for"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T3"@en ;
+    rdfs:domain dfo:TransmissionStep ;
+    rdfs:range dfo:TransmissionStep ;
+    skos:definition "Relates a transmission step to the step it replaces when that step's channel is degraded."@en .
+
+dfo:realizesFlow a owl:AnnotationProperty ;
+    rdfs:label "realizes flow"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T2 CQ-T5"@en ;
+    skos:definition "The doctrinal data flow a transmission step realizes: a subclass of dfo:DataFlow."@en .
+
+dfo:stepArtifactType a owl:AnnotationProperty ;
+    rdfs:label "step artifact type"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T1 CQ-T4"@en ;
+    skos:definition "The information artifact type a transmission step carries: a class flagged dfo:isInformationArtifactType true."@en .
+
+dfo:stepChannelType a owl:AnnotationProperty ;
+    rdfs:label "step channel type"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T1 CQ-T3"@en ;
+    skos:definition "The channel type a transmission step goes over: a subclass of dfo:CommunicationChannel."@en .
+
+dfo:stepFromDecision a owl:AnnotationProperty ;
+    rdfs:label "step from decision"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T4"@en ;
+    skos:definition "The decision or task a transmission step follows: a subclass of dfo:Decision or dfo:Task."@en .
+
+dfo:stepOrder a owl:DatatypeProperty ;
+    rdfs:label "step order"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T1"@en ;
+    rdfs:domain dfo:TransmissionStep ;
+    rdfs:range xsd:positiveInteger ;
+    skos:definition "The position of a transmission step within its scenario, from 1."@en .
+
+dfo:stepReceiverRole a owl:AnnotationProperty ;
+    rdfs:label "step receiver role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T1 CQ-T4 CQ-T6"@en ;
+    skos:definition "The endpoint role that receives in a transmission step: a subclass of dfo:EndpointRole."@en .
+
+dfo:stepSenderRole a owl:AnnotationProperty ;
+    rdfs:label "step sender role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T1 CQ-T6"@en ;
+    skos:definition "The endpoint role that sends in a transmission step: a subclass of dfo:EndpointRole."@en .
+
+dfo:variantOf a owl:ObjectProperty ;
+    rdfs:label "variant of"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T3"@en ;
+    rdfs:domain dfo:MissionThreadScenario ;
+    rdfs:range dfo:MissionThreadScenario ;
+    skos:definition "Relates a mission thread scenario to the scenario it varies, such as a degraded variant of a nominal thread."@en .
+
+dfo:MissionThreadScenario a owl:Class ;
+    rdfs:label "mission thread scenario"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T1 CQ-T3"@en ;
+    rdfs:subClassOf cco:ont00000853 ;
+    skos:definition "A descriptive information content entity that describes a hypothetical mission thread: what would move, over what, between whom, in order. Not a plan (MD-1)."@en .
+
+dfo:TransmissionStep a owl:Class ;
+    rdfs:label "transmission step"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T1 CQ-T2 CQ-T3 CQ-T4 CQ-T5"@en ;
+    rdfs:subClassOf cco:ont00000853 ;
+    skos:definition "A descriptive information content entity, part of a mission thread scenario, that describes one hop: an information artifact type sent over a channel type from one endpoint role to another, following a decision."@en .
+
+dfo:EndpointRole a owl:Class ;
+    rdfs:label "endpoint role"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    rdfs:comment "CQ: CQ-T1 CQ-T4 CQ-T6"@en ;
+    rdfs:subClassOf obo:BFO_0000023 ;
+    skos:definition "A role borne by a C2 node or a platform in virtue of which it sends or receives transmissions in a mission thread."@en ;
+    skos:editorialNote "No public source describes an endpoint role for an unmanned platform or an unmanned mission-planning system exchanging with the AOC (open question MD-4). CQ-T6 reports this gap."@en .

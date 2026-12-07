@@ -23,6 +23,8 @@ SHORT = {
     "https://www.commoncoreontologies.org/": "cco:",
     "http://purl.obolibrary.org/obo/": "obo:",
     "https://w3id.org/aoc-dfo/data/synthetic/": "syn:",
+    "https://w3id.org/aoc-dfo/data/threads/": "thr:",
+    "https://w3id.org/aoc-dfo/source/": "src:",
 }
 DATA_DIR = REPO_ROOT / "data"
 
@@ -35,9 +37,18 @@ def module_graph() -> Graph:
 
 
 def data_graph() -> Graph:
+    """Modules, instance data, and the source registry (tiers, availability, superseding editions)."""
+    from rdflib import Dataset
+
+    from .provenance import SOURCES_PATH
+
     g = module_graph()
     for path in sorted(DATA_DIR.rglob("*.ttl")):
         g.parse(path, format="turtle")
+    ds = Dataset()
+    ds.parse(SOURCES_PATH, format="trig")
+    for s, p, o, _ in ds.quads((None, None, None, None)):
+        g.add((s, p, o))
     return g
 
 

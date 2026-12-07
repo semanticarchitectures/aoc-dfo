@@ -1,0 +1,144 @@
+# AOC-DFO — public, unclassified content only (HANDLING.md).
+# Canonical Turtle: format with `uv run aoc-dfo fmt`; CI rejects other layouts.
+
+@prefix dfo: <https://w3id.org/aoc-dfo/ontology#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix thr: <https://w3id.org/aoc-dfo/data/threads/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+thr:ato-dissemination-nominal-s1 a owl:NamedIndividual,
+        dfo:TransmissionStep ;
+    rdfs:label "SYNTHETIC ATO dissemination to a wing, nominal, step 1"@en ;
+    obo:BFO_0000176 thr:ato-dissemination-nominal ;
+    dfo:isSynthetic true ;
+    dfo:realizesFlow dfo:PassApprovedMAAPToATOProduction ;
+    dfo:stepArtifactType dfo:MasterAirAttackPlan ;
+    dfo:stepChannelType dfo:SIPRNetService ;
+    dfo:stepFromDecision dfo:ApproveMasterAirAttackPlan ;
+    dfo:stepOrder "1"^^xsd:positiveInteger ;
+    dfo:stepReceiverRole dfo:ATOProductionTeamEndpointRole ;
+    dfo:stepSenderRole dfo:MAAPTeamEndpointRole .
+
+thr:ato-dissemination-nominal-s2 a owl:NamedIndividual,
+        dfo:TransmissionStep ;
+    rdfs:label "SYNTHETIC ATO dissemination to a wing, nominal, step 2"@en ;
+    obo:BFO_0000176 thr:ato-dissemination-nominal ;
+    dfo:isSynthetic true ;
+    dfo:realizesFlow dfo:DisseminateATOToWOC ;
+    dfo:stepArtifactType dfo:AirTaskingOrderMessage ;
+    dfo:stepChannelType dfo:SIPRNetService ;
+    dfo:stepFromDecision dfo:ApproveMasterAirAttackPlan ;
+    dfo:stepOrder "2"^^xsd:positiveInteger ;
+    dfo:stepReceiverRole dfo:WingOperationsCenterEndpointRole ;
+    dfo:stepSenderRole dfo:ATOProductionTeamEndpointRole .
+
+thr:ato-dissemination-nominal-s3 a owl:NamedIndividual,
+        dfo:TransmissionStep ;
+    rdfs:label "SYNTHETIC ATO dissemination to a wing, nominal, step 3"@en ;
+    obo:BFO_0000176 thr:ato-dissemination-nominal ;
+    dfo:isSynthetic true ;
+    dfo:realizesFlow dfo:DisseminateATOToCOD ;
+    dfo:stepArtifactType dfo:AirTaskingOrderMessage ;
+    dfo:stepChannelType dfo:SIPRNetService ;
+    dfo:stepFromDecision dfo:ApproveMasterAirAttackPlan ;
+    dfo:stepOrder "3"^^xsd:positiveInteger ;
+    dfo:stepReceiverRole dfo:CombatOperationsDivisionEndpointRole ;
+    dfo:stepSenderRole dfo:ATOProductionTeamEndpointRole .
+
+thr:cas-dynamic-tasking-link16-degraded-s2 a owl:NamedIndividual,
+        dfo:TransmissionStep ;
+    rdfs:label "SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, Link 16 degraded, step 2"@en ;
+    obo:BFO_0000176 thr:cas-dynamic-tasking-link16-degraded ;
+    dfo:fallbackFor thr:cas-dynamic-tasking-link16-degraded-s1 ;
+    dfo:isSynthetic true ;
+    dfo:stepArtifactType dfo:VoiceCommunication ;
+    dfo:stepChannelType dfo:SecureVoiceNet ;
+    dfo:stepFromDecision dfo:ApproveDynamicTargetEngagement ;
+    dfo:stepOrder "2"^^xsd:positiveInteger ;
+    dfo:stepReceiverRole dfo:CRCEndpointRole ;
+    dfo:stepSenderRole dfo:DynamicTargetingCellEndpointRole .
+
+thr:cas-dynamic-tasking-link16-degraded-s4 a owl:NamedIndividual,
+        dfo:TransmissionStep ;
+    rdfs:label "SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, Link 16 degraded, step 4"@en ;
+    obo:BFO_0000176 thr:cas-dynamic-tasking-link16-degraded ;
+    dfo:fallbackFor thr:cas-dynamic-tasking-link16-degraded-s3 ;
+    dfo:isSynthetic true ;
+    dfo:stepArtifactType dfo:VoiceCommunication ;
+    dfo:stepChannelType dfo:SecureVoiceNet ;
+    dfo:stepFromDecision dfo:ApproveDynamicTargetEngagement ;
+    dfo:stepOrder "4"^^xsd:positiveInteger ;
+    dfo:stepReceiverRole dfo:AircraftEndpointRole ;
+    dfo:stepSenderRole dfo:CRCEndpointRole .
+
+thr:cas-dynamic-tasking-nominal-s1 a owl:NamedIndividual,
+        dfo:TransmissionStep ;
+    rdfs:label "SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, nominal, step 1"@en ;
+    obo:BFO_0000176 thr:cas-dynamic-tasking-nominal ;
+    dfo:isSynthetic true ;
+    dfo:realizesFlow dfo:TransmitDynamicTaskingOverLink16 ;
+    dfo:stepArtifactType dfo:Link16JSeriesMessage ;
+    dfo:stepChannelType dfo:Link16Network ;
+    dfo:stepFromDecision dfo:ApproveDynamicTargetEngagement ;
+    dfo:stepOrder "1"^^xsd:positiveInteger ;
+    dfo:stepReceiverRole dfo:CRCEndpointRole ;
+    dfo:stepSenderRole dfo:DynamicTargetingCellEndpointRole .
+
+thr:cas-dynamic-tasking-nominal-s2 a owl:NamedIndividual,
+        dfo:TransmissionStep ;
+    rdfs:label "SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, nominal, step 2"@en ;
+    obo:BFO_0000176 thr:cas-dynamic-tasking-nominal ;
+    dfo:isSynthetic true ;
+    dfo:stepArtifactType dfo:Link16JSeriesMessage ;
+    dfo:stepChannelType dfo:Link16Network ;
+    dfo:stepFromDecision dfo:ApproveDynamicTargetEngagement ;
+    dfo:stepOrder "2"^^xsd:positiveInteger ;
+    dfo:stepReceiverRole dfo:AircraftEndpointRole ;
+    dfo:stepSenderRole dfo:CRCEndpointRole .
+
+thr:cas-dynamic-tasking-link16-degraded-s1 a owl:NamedIndividual,
+        dfo:TransmissionStep ;
+    rdfs:label "SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, Link 16 degraded, step 1"@en ;
+    obo:BFO_0000176 thr:cas-dynamic-tasking-link16-degraded ;
+    dfo:isSynthetic true ;
+    dfo:realizesFlow dfo:TransmitDynamicTaskingOverLink16 ;
+    dfo:stepArtifactType dfo:Link16JSeriesMessage ;
+    dfo:stepChannelType dfo:Link16Network ;
+    dfo:stepFromDecision dfo:ApproveDynamicTargetEngagement ;
+    dfo:stepOrder "1"^^xsd:positiveInteger ;
+    dfo:stepReceiverRole dfo:CRCEndpointRole ;
+    dfo:stepSenderRole dfo:DynamicTargetingCellEndpointRole .
+
+thr:cas-dynamic-tasking-link16-degraded-s3 a owl:NamedIndividual,
+        dfo:TransmissionStep ;
+    rdfs:label "SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, Link 16 degraded, step 3"@en ;
+    obo:BFO_0000176 thr:cas-dynamic-tasking-link16-degraded ;
+    dfo:isSynthetic true ;
+    dfo:stepArtifactType dfo:Link16JSeriesMessage ;
+    dfo:stepChannelType dfo:Link16Network ;
+    dfo:stepFromDecision dfo:ApproveDynamicTargetEngagement ;
+    dfo:stepOrder "3"^^xsd:positiveInteger ;
+    dfo:stepReceiverRole dfo:AircraftEndpointRole ;
+    dfo:stepSenderRole dfo:CRCEndpointRole .
+
+thr:ato-dissemination-nominal a owl:NamedIndividual,
+        dfo:MissionThreadScenario ;
+    rdfs:label "SYNTHETIC ATO dissemination to a wing, nominal"@en ;
+    skos:scopeNote "nominal"@en ;
+    dfo:isSynthetic true .
+
+thr:cas-dynamic-tasking-nominal a owl:NamedIndividual,
+        dfo:MissionThreadScenario ;
+    rdfs:label "SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, nominal"@en ;
+    skos:scopeNote "crosses the AOC boundary to a TACS node"@en ;
+    dfo:isSynthetic true .
+
+thr:cas-dynamic-tasking-link16-degraded a owl:NamedIndividual,
+        dfo:MissionThreadScenario ;
+    rdfs:label "SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, Link 16 degraded"@en ;
+    skos:scopeNote "degraded channel with fallback steps"@en ;
+    dfo:isSynthetic true ;
+    dfo:variantOf thr:cas-dynamic-tasking-nominal .

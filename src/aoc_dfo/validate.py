@@ -47,11 +47,14 @@ def validate_instances(data: Graph, ontology: Graph | None = None,
     """Validate instance data against the generated message shapes (R8, R11.3). Missing doctrinal
     fields are warnings (Amendment 011 C3), so they do not make the data non-conforming.
 
-    The ontology is merged in without inference: sh:class and sh:targetClass already follow
+    The ontology is merged into the data graph here (pyshacl's ont_graph mixing drops annotation
+    triples such as dfo:isInformationArtifactType, Amendment 014 C5), without inference: sh:class and sh:targetClass already follow
     rdfs:subClassOf in the data graph, and RDFS range inference would type every dfo:hasField value
     as a dfo:MessageField, making that check vacuous."""
     sg = Graph().parse(SHAPES_DIR / shapes, format="turtle")
-    conforms, results, text = validate(data, shacl_graph=sg,
-                                       ont_graph=ontology if ontology is not None else ontology_graph(),
-                                       inference="none", advanced=True, allow_warnings=True)
+    merged = Graph()
+    merged += ontology if ontology is not None else ontology_graph()
+    merged += data
+    conforms, results, text = validate(merged, shacl_graph=sg, inference="none", advanced=True,
+                                       allow_warnings=True)
     return conforms, results, text

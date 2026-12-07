@@ -38,17 +38,20 @@ def artifacts() -> dict[Path, str]:
     from .provenance import SOURCES_PATH, render_sources, sources_dataset, vocab_graph
     from .shapes import OUT as SHAPES, shapes_graph
     from .synthetic import OUT as SYNTHETIC, synthetic_graph
+    from .threads import DATA_OUT, SHAPES_OUT, scenarios_graph, shapes_graph as thread_shapes, threads_graph
 
     out: dict[Path, str] = {}
     for name, build in (("aoc-prov", vocab_graph), ("aoc-doctrine", doctrine_graph),
                         ("aoc-domain", domain_graph), ("aoc-msgstruct", msgstruct_graph),
                         ("aoc-messages", messages_graph), ("aoc-flows", flows_graph),
-                        ("aoc-align", align_graph)):
+                        ("aoc-threads", threads_graph), ("aoc-align", align_graph)):
         path, text = _module(name, build())
         out[path] = text
     out[SOURCES_PATH] = render_sources(sources_dataset())
     out[SHAPES] = canonical_turtle(shapes_graph())
     out[SYNTHETIC] = canonical_turtle(synthetic_graph())
+    out[DATA_OUT] = canonical_turtle(scenarios_graph())
+    out[SHAPES_OUT] = canonical_turtle(thread_shapes())
     out.update({DIAGRAMS / n: t for n, t in diagrams().items()})
     out[GAPS] = report()
     out[LABEL_MAP] = render_markdown(resolve_tokens(spec_tokens())[0])

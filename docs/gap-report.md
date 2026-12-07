@@ -16,7 +16,9 @@ model stops because public (Tier 1a) sources stop. Nothing here is filled by gue
 | Flows with no stated air tasking cycle stage | 9 |
 | Exchanges doctrine describes that are not modeled | 15 |
 | C2 systems name-only or not in public sources | 9 |
-| Transmission steps (Phase 9) | 0 (layer not built) |
+| Transmission steps realizing no doctrinal flow | 4 |
+| Transmission steps resting only on superseded or unavailable sources | 0 |
+| Unmanned endpoint roles (MD-4) | 1 (no public source) |
 
 ## Sources not available (Tier 1b, Tier 2, or unavailable)
 
@@ -177,6 +179,22 @@ Each needs a node, product or recipient the catalogs do not hold (Amendment 012 
 | Skyhook | not-in-corpus | none |
 | Direct | not-in-corpus | none |
 
-## Transmission steps
+## Transmission steps realizing no doctrinal flow
 
-The mission-thread layer is Phase 9; no transmission steps exist yet.
+Hops a scenario's analyst assumed that no source describes (CQ-T2).
+
+| Step |
+|---|
+| SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, Link 16 degraded, step 2 |
+| SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, Link 16 degraded, step 3 |
+| SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, Link 16 degraded, step 4 |
+| SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, nominal, step 2 |
+
+## Transmission steps resting only on superseded or unavailable sources
+
+None.
+
+## Unmanned endpoint roles (MD-4)
+
+No public source describes the endpoint role of an unmanned platform or an unmanned
+mission-planning system exchanging with the AOC, so none is modeled and CQ-T6 returns this gap.

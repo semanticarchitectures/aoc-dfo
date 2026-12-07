@@ -1,0 +1,8 @@
+id,label,bearer,definition
+MAAPTeamEndpointRole,MAAP Team endpoint role,MasterAirAttackPlanTeam,An endpoint role borne by a Master Air Attack Plan Team.
+ATOProductionTeamEndpointRole,ATO Production Team endpoint role,ATOProductionTeam,An endpoint role borne by an ATO Production Team.
+CombatOperationsDivisionEndpointRole,Combat Operations Division endpoint role,CombatOperationsDivision,An endpoint role borne by a Combat Operations Division.
+WingOperationsCenterEndpointRole,Wing Operations Center endpoint role,WingOperationsCenter,An endpoint role borne by a Wing Operations Center.
+DynamicTargetingCellEndpointRole,Dynamic Targeting Cell endpoint role,DynamicTargetingCell,An endpoint role borne by a Dynamic Targeting Cell.
+CRCEndpointRole,Control and Reporting Center endpoint role,ControlAndReportingCenter,An endpoint role borne by a Control and Reporting Center.
+AircraftEndpointRole,aircraft endpoint role,cco:ont00001043,An endpoint role borne by an aircraft (a platform endpoint; never a specific airframe).
