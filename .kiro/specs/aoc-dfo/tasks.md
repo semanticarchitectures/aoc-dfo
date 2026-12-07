@@ -89,12 +89,12 @@ Tasks changed or added by Amendment 001 are marked *(A001)*.
 
 ## Phase 8 — Validation dataset and release
 
-- [ ] **8.1** Design a synthetic 72-hour ATO cycle scenario (units, targets, airspace, missions) with no real operational data; mark all instances synthetic. _Requirements: R11.1, R11.2_
-- [ ] **8.2** Generate ≥50 synthetic message instances spanning all catalog categories; validate against shapes to zero unintended violations. _Requirements: R11.3_
-- [ ] **8.3** Execute the full CQ suite (≥30, including CQ-T1 to CQ-T6); store golden answers; enable CI diffing. _Requirements: R10.1, R10.3, R10.4_ *(A001)*
-- [ ] **8.4** Generate the gap report from `dfo:sourceTier` and `dfo:supersededBy` annotations. _Requirements: R11.4_ *(A001)*
-- [ ] **8.5** Verify deterministic Turtle serialization across two clean builds. _Requirements: NFR-2_
-- [ ] **8.6** Release v1.1: tag, changelog, updated spec set, amendment log closed for the release. _Requirements: R12.3, R14.4_ *(A001)*
+- [x] **8.1** Design a synthetic 72-hour ATO cycle scenario (units, targets, airspace, missions) with no real operational data; mark all instances synthetic. _Requirements: R11.1, R11.2_ *(A013)* — done 2026-12-06: `data/synthetic/scenario.yaml`, Exercise NOTIONAL LANTERN, three ATO periods; every individual `dfo:isSynthetic true` (A013 C1, C2).
+- [x] **8.2** Generate ≥50 synthetic message instances spanning all catalog categories; validate against shapes to zero unintended violations. _Requirements: R11.3_ *(A013)* — done 2026-12-06: `uv run aoc-dfo synthetic` → 72 messages, all 24 types; zero violations, zero warnings (A013 C1).
+- [x] **8.3** Execute the full CQ suite (≥30, including CQ-T1 to CQ-T6); store golden answers; enable CI diffing. _Requirements: R10.1, R10.3, R10.4_ *(A001, A013)* — done 2026-12-06 for the 38 existing CQs, diffed in CI; CQ-T1 to CQ-T6 are task 9.4 (A013 C3).
+- [x] **8.4** Generate the gap report from `dfo:sourceTier` and `dfo:supersededBy` annotations. _Requirements: R11.4_ *(A001, A013)* — done 2026-12-06: `uv run aoc-dfo gaps` → `docs/gap-report.md` (A013 C4).
+- [x] **8.5** Verify deterministic Turtle serialization across two clean builds. _Requirements: NFR-2_ *(A013)* — done 2026-12-06: `uv run aoc-dfo build --check`; two fresh-process builds byte-identical (A013 C5).
+- [ ] **8.6** Release v1.1: tag, changelog, updated spec set, amendment log closed for the release. _Requirements: R12.3, R14.4_ *(A001, A013)* — moved after Phase 9; version number, announcement and review-gate choices open for Kevin (A013 C6).
 
 ## Phase 9 — Mission-thread layer *(A001, new)*
 

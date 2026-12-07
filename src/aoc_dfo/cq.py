@@ -1,7 +1,8 @@
 """Competency-question suite (R10.3, R10.4): run each CQ's SPARQL and diff against its golden answer.
 
 The query graph is the AOC-DFO modules (``ontology/*.ttl``, not the vendored imports): CQs ask about
-AOC-DFO's own told axioms. Golden answers are CSV files, ``cq/answers/<id>.csv``, with IRIs written
+AOC-DFO's own told axioms. A CQ marked ``data: true`` runs over the modules plus the instance data in
+``data/`` (Amendment 013), so the other CQs' answers do not depend on the dataset. Golden answers are CSV files, ``cq/answers/<id>.csv``, with IRIs written
 in prefixed form so they read as text.
 """
 
@@ -21,12 +22,21 @@ SHORT = {
     "https://w3id.org/aoc-dfo/ontology#": "dfo:",
     "https://www.commoncoreontologies.org/": "cco:",
     "http://purl.obolibrary.org/obo/": "obo:",
+    "https://w3id.org/aoc-dfo/data/synthetic/": "syn:",
 }
+DATA_DIR = REPO_ROOT / "data"
 
 
 def module_graph() -> Graph:
     g = Graph()
     for path in sorted(ONTOLOGY_DIR.glob("*.ttl")):
+        g.parse(path, format="turtle")
+    return g
+
+
+def data_graph() -> Graph:
+    g = module_graph()
+    for path in sorted(DATA_DIR.rglob("*.ttl")):
         g.parse(path, format="turtle")
     return g
 
@@ -59,9 +69,12 @@ def register(path: Path = CQ_DIR / "register.yaml") -> dict:
 def run(update: bool = False, cq_dir: Path = CQ_DIR) -> list[str]:
     reg = register(cq_dir / "register.yaml")
     g = module_graph()
+    gd = None
     problems = []
     for q in reg["questions"]:
-        got = answer(g, reg["prefixes"], q["sparql"])
+        if q.get("data"):
+            gd = gd if gd is not None else data_graph()
+        got = answer(gd if q.get("data") else g, reg["prefixes"], q["sparql"])
         path = cq_dir / "answers" / f"{q['id']}.csv"
         if update:
             path.parent.mkdir(parents=True, exist_ok=True)

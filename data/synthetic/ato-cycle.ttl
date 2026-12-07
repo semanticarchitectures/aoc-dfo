@@ -1,0 +1,1594 @@
+# AOC-DFO — public, unclassified content only (HANDLING.md).
+# Canonical Turtle: format with `uv run aoc-dfo fmt`; CI rejects other layouts.
+
+@prefix cco: <https://www.commoncoreontologies.org/> .
+@prefix dfo: <https://w3id.org/aoc-dfo/ontology#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix syn: <https://w3id.org/aoc-dfo/data/synthetic/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+syn:ATONEWSMessage-A a owl:NamedIndividual,
+        dfo:ATONEWSMessage ;
+    rdfs:label "NOTIONAL ATO network enabled weapon supplement, ATO period A"@en ;
+    dfo:conveysProduct syn:AirTaskingOrder-A ;
+    dfo:isSynthetic true .
+
+syn:ATONEWSMessage-B a owl:NamedIndividual,
+        dfo:ATONEWSMessage ;
+    rdfs:label "NOTIONAL ATO network enabled weapon supplement, ATO period B"@en ;
+    dfo:conveysProduct syn:AirTaskingOrder-B ;
+    dfo:isSynthetic true .
+
+syn:ATONEWSMessage-C a owl:NamedIndividual,
+        dfo:ATONEWSMessage ;
+    rdfs:label "NOTIONAL ATO network enabled weapon supplement, ATO period C"@en ;
+    dfo:conveysProduct syn:AirTaskingOrder-C ;
+    dfo:isSynthetic true .
+
+syn:AirSupportRequestMessage-A a owl:NamedIndividual,
+        dfo:AirSupportRequestMessage ;
+    rdfs:label "NOTIONAL air support request, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:AirSupportRequestMessage-B a owl:NamedIndividual,
+        dfo:AirSupportRequestMessage ;
+    rdfs:label "NOTIONAL air support request, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:AirSupportRequestMessage-C a owl:NamedIndividual,
+        dfo:AirSupportRequestMessage ;
+    rdfs:label "NOTIONAL air support request, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrderMessage-A a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessage ;
+    rdfs:label "NOTIONAL ATO message, ATO period A"@en ;
+    dfo:conformsToStandard dfo:USMTF ;
+    dfo:conveysProduct syn:AirTaskingOrder-A,
+        syn:RSTAAnnex-A,
+        syn:RulesOfEngagement-A,
+        syn:SpecialInstructions-A ;
+    dfo:hasField syn:AirTaskingOrderMessage-A-ATODay,
+        syn:AirTaskingOrderMessage-A-ATONumber,
+        syn:AirTaskingOrderMessage-A-ScheduledAndProspectiveAircraft,
+        syn:AirTaskingOrderMessage-A-TargetOrArea,
+        syn:AirTaskingOrderMessage-A-TimeOnTarget,
+        syn:AirTaskingOrderMessage-A-WeaponsLoad ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrderMessage-A-ATODay-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message ATO day, period A"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-A-ATODay ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "D+0" .
+
+syn:AirTaskingOrderMessage-A-ATONumber-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message ATO number, period A"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-A-ATONumber ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "SYN-ATO-A" .
+
+syn:AirTaskingOrderMessage-A-ScheduledAndProspectiveAircraft-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message scheduled and prospective aircraft, period A"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-A-ScheduledAndProspectiveAircraft ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "F16" .
+
+syn:AirTaskingOrderMessage-A-TargetOrArea-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message target or area, period A"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-A-TargetOrArea ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "SYN-TGT-0001" .
+
+syn:AirTaskingOrderMessage-A-TimeOnTarget-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message time on target, period A"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-A-TimeOnTarget ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "ASAP" .
+
+syn:AirTaskingOrderMessage-A-WeaponsLoad-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message weapons load, period A"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-A-WeaponsLoad ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "2 X NOTIONAL PGM" .
+
+syn:AirTaskingOrderMessage-B a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessage ;
+    rdfs:label "NOTIONAL ATO message, ATO period B"@en ;
+    dfo:conformsToStandard dfo:USMTF ;
+    dfo:conveysProduct syn:AirTaskingOrder-B,
+        syn:RSTAAnnex-B,
+        syn:RulesOfEngagement-B,
+        syn:SpecialInstructions-B ;
+    dfo:hasField syn:AirTaskingOrderMessage-B-ATODay,
+        syn:AirTaskingOrderMessage-B-ATONumber,
+        syn:AirTaskingOrderMessage-B-ScheduledAndProspectiveAircraft,
+        syn:AirTaskingOrderMessage-B-TargetOrArea,
+        syn:AirTaskingOrderMessage-B-TimeOnTarget,
+        syn:AirTaskingOrderMessage-B-WeaponsLoad ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrderMessage-B-ATODay-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message ATO day, period B"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-B-ATODay ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "D+1" .
+
+syn:AirTaskingOrderMessage-B-ATONumber-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message ATO number, period B"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-B-ATONumber ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "SYN-ATO-B" .
+
+syn:AirTaskingOrderMessage-B-ScheduledAndProspectiveAircraft-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message scheduled and prospective aircraft, period B"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-B-ScheduledAndProspectiveAircraft ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "A10" .
+
+syn:AirTaskingOrderMessage-B-TargetOrArea-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message target or area, period B"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-B-TargetOrArea ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "SYN-TGT-0003" .
+
+syn:AirTaskingOrderMessage-B-TimeOnTarget-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message time on target, period B"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-B-TimeOnTarget ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "ASAP" .
+
+syn:AirTaskingOrderMessage-B-WeaponsLoad-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message weapons load, period B"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-B-WeaponsLoad ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "2 X NOTIONAL PGM" .
+
+syn:AirTaskingOrderMessage-C a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessage ;
+    rdfs:label "NOTIONAL ATO message, ATO period C"@en ;
+    dfo:conformsToStandard dfo:USMTF ;
+    dfo:conveysProduct syn:AirTaskingOrder-C,
+        syn:RSTAAnnex-C,
+        syn:RulesOfEngagement-C,
+        syn:SpecialInstructions-C ;
+    dfo:hasField syn:AirTaskingOrderMessage-C-ATODay,
+        syn:AirTaskingOrderMessage-C-ATONumber,
+        syn:AirTaskingOrderMessage-C-ScheduledAndProspectiveAircraft,
+        syn:AirTaskingOrderMessage-C-TargetOrArea,
+        syn:AirTaskingOrderMessage-C-TimeOnTarget,
+        syn:AirTaskingOrderMessage-C-WeaponsLoad ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrderMessage-C-ATODay-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message ATO day, period C"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-C-ATODay ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "D+2" .
+
+syn:AirTaskingOrderMessage-C-ATONumber-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message ATO number, period C"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-C-ATONumber ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "SYN-ATO-C" .
+
+syn:AirTaskingOrderMessage-C-ScheduledAndProspectiveAircraft-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message scheduled and prospective aircraft, period C"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-C-ScheduledAndProspectiveAircraft ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "F16" .
+
+syn:AirTaskingOrderMessage-C-TargetOrArea-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message target or area, period C"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-C-TargetOrArea ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "SYN-TGT-0005" .
+
+syn:AirTaskingOrderMessage-C-TimeOnTarget-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message time on target, period C"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-C-TimeOnTarget ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "ASAP" .
+
+syn:AirTaskingOrderMessage-C-WeaponsLoad-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ATO message weapons load, period C"@en ;
+    obo:BFO_0000101 syn:AirTaskingOrderMessage-C-WeaponsLoad ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "2 X NOTIONAL PGM" .
+
+syn:AirspaceControlOrderMessage-A a owl:NamedIndividual,
+        dfo:AirspaceControlOrderMessage ;
+    rdfs:label "NOTIONAL ACO message, ATO period A"@en ;
+    dfo:conformsToStandard dfo:USMTF ;
+    dfo:conveysProduct syn:AirspaceControlOrder-A ;
+    dfo:hasField syn:AirspaceControlOrderMessage-A-ACOSerialNumber,
+        syn:AirspaceControlOrderMessage-A-ApprovedCoordinationMeasures,
+        syn:AirspaceControlOrderMessage-A-AreaOfValidity,
+        syn:AirspaceControlOrderMessage-A-EffectivePeriod ;
+    dfo:isSynthetic true .
+
+syn:AirspaceControlOrderMessage-A-ACOSerialNumber-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ACO message ACO serial number, period A"@en ;
+    obo:BFO_0000101 syn:AirspaceControlOrderMessage-A-ACOSerialNumber ;
+    dfo:isSynthetic true ;
+    cco:ont00001773 10 .
+
+syn:AirspaceControlOrderMessage-A-ApprovedCoordinationMeasures-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ACO message approved coordination measures, period A"@en ;
+    obo:BFO_0000101 syn:AirspaceControlOrderMessage-A-ApprovedCoordinationMeasures ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "ACM" .
+
+syn:AirspaceControlOrderMessage-A-AreaOfValidity-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ACO message area of validity, period A"@en ;
+    obo:BFO_0000101 syn:AirspaceControlOrderMessage-A-AreaOfValidity ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "SYNTHETIC AREA ALPHA" .
+
+syn:AirspaceControlOrderMessage-A-EffectivePeriod-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ACO message effective period, period A"@en ;
+    obo:BFO_0000101 syn:AirspaceControlOrderMessage-A-EffectivePeriod ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "D+0 0000Z to D+0 2359Z (notional)" .
+
+syn:AirspaceControlOrderMessage-B a owl:NamedIndividual,
+        dfo:AirspaceControlOrderMessage ;
+    rdfs:label "NOTIONAL ACO message, ATO period B"@en ;
+    dfo:conformsToStandard dfo:USMTF ;
+    dfo:conveysProduct syn:AirspaceControlOrder-B ;
+    dfo:hasField syn:AirspaceControlOrderMessage-B-ACOSerialNumber,
+        syn:AirspaceControlOrderMessage-B-ApprovedCoordinationMeasures,
+        syn:AirspaceControlOrderMessage-B-AreaOfValidity,
+        syn:AirspaceControlOrderMessage-B-EffectivePeriod ;
+    dfo:isSynthetic true .
+
+syn:AirspaceControlOrderMessage-B-ACOSerialNumber-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ACO message ACO serial number, period B"@en ;
+    obo:BFO_0000101 syn:AirspaceControlOrderMessage-B-ACOSerialNumber ;
+    dfo:isSynthetic true ;
+    cco:ont00001773 11 .
+
+syn:AirspaceControlOrderMessage-B-ApprovedCoordinationMeasures-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ACO message approved coordination measures, period B"@en ;
+    obo:BFO_0000101 syn:AirspaceControlOrderMessage-B-ApprovedCoordinationMeasures ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "ACM" .
+
+syn:AirspaceControlOrderMessage-B-AreaOfValidity-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ACO message area of validity, period B"@en ;
+    obo:BFO_0000101 syn:AirspaceControlOrderMessage-B-AreaOfValidity ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "SYNTHETIC AREA ALPHA" .
+
+syn:AirspaceControlOrderMessage-B-EffectivePeriod-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ACO message effective period, period B"@en ;
+    obo:BFO_0000101 syn:AirspaceControlOrderMessage-B-EffectivePeriod ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "D+1 0000Z to D+1 2359Z (notional)" .
+
+syn:AirspaceControlOrderMessage-C a owl:NamedIndividual,
+        dfo:AirspaceControlOrderMessage ;
+    rdfs:label "NOTIONAL ACO message, ATO period C"@en ;
+    dfo:conformsToStandard dfo:USMTF ;
+    dfo:conveysProduct syn:AirspaceControlOrder-C ;
+    dfo:hasField syn:AirspaceControlOrderMessage-C-ACOSerialNumber,
+        syn:AirspaceControlOrderMessage-C-ApprovedCoordinationMeasures,
+        syn:AirspaceControlOrderMessage-C-AreaOfValidity,
+        syn:AirspaceControlOrderMessage-C-EffectivePeriod ;
+    dfo:isSynthetic true .
+
+syn:AirspaceControlOrderMessage-C-ACOSerialNumber-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ACO message ACO serial number, period C"@en ;
+    obo:BFO_0000101 syn:AirspaceControlOrderMessage-C-ACOSerialNumber ;
+    dfo:isSynthetic true ;
+    cco:ont00001773 12 .
+
+syn:AirspaceControlOrderMessage-C-ApprovedCoordinationMeasures-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ACO message approved coordination measures, period C"@en ;
+    obo:BFO_0000101 syn:AirspaceControlOrderMessage-C-ApprovedCoordinationMeasures ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "ACM" .
+
+syn:AirspaceControlOrderMessage-C-AreaOfValidity-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ACO message area of validity, period C"@en ;
+    obo:BFO_0000101 syn:AirspaceControlOrderMessage-C-AreaOfValidity ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "SYNTHETIC AREA ALPHA" .
+
+syn:AirspaceControlOrderMessage-C-EffectivePeriod-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of ACO message effective period, period C"@en ;
+    obo:BFO_0000101 syn:AirspaceControlOrderMessage-C-EffectivePeriod ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "D+2 0000Z to D+2 2359Z (notional)" .
+
+syn:AirspaceCoordinatingMeasureRequest-A a owl:NamedIndividual,
+        dfo:AirspaceCoordinatingMeasureRequest ;
+    rdfs:label "NOTIONAL airspace coordinating measure request, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:AirspaceCoordinatingMeasureRequest-B a owl:NamedIndividual,
+        dfo:AirspaceCoordinatingMeasureRequest ;
+    rdfs:label "NOTIONAL airspace coordinating measure request, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:AirspaceCoordinatingMeasureRequest-C a owl:NamedIndividual,
+        dfo:AirspaceCoordinatingMeasureRequest ;
+    rdfs:label "NOTIONAL airspace coordinating measure request, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:AllocationRequestMessage-A a owl:NamedIndividual,
+        dfo:AllocationRequestMessage ;
+    rdfs:label "NOTIONAL allocation request, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:AllocationRequestMessage-B a owl:NamedIndividual,
+        dfo:AllocationRequestMessage ;
+    rdfs:label "NOTIONAL allocation request, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:AllocationRequestMessage-C a owl:NamedIndividual,
+        dfo:AllocationRequestMessage ;
+    rdfs:label "NOTIONAL allocation request, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:ChatMessage-A a owl:NamedIndividual,
+        dfo:ChatMessage ;
+    rdfs:label "NOTIONAL chat message, ATO period A"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:isSynthetic true .
+
+syn:ChatMessage-B a owl:NamedIndividual,
+        dfo:ChatMessage ;
+    rdfs:label "NOTIONAL chat message, ATO period B"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:isSynthetic true .
+
+syn:ChatMessage-C a owl:NamedIndividual,
+        dfo:ChatMessage ;
+    rdfs:label "NOTIONAL chat message, ATO period C"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:isSynthetic true .
+
+syn:EmailMessage-A a owl:NamedIndividual,
+        dfo:EmailMessage ;
+    rdfs:label "NOTIONAL email message, ATO period A"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:isSynthetic true .
+
+syn:EmailMessage-B a owl:NamedIndividual,
+        dfo:EmailMessage ;
+    rdfs:label "NOTIONAL email message, ATO period B"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:isSynthetic true .
+
+syn:EmailMessage-C a owl:NamedIndividual,
+        dfo:EmailMessage ;
+    rdfs:label "NOTIONAL email message, ATO period C"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:isSynthetic true .
+
+syn:InflightReportMessage-A a owl:NamedIndividual,
+        dfo:InflightReportMessage ;
+    rdfs:label "NOTIONAL in-flight report, ATO period A"@en ;
+    dfo:hasField syn:InflightReportMessage-A-ExecutedATO,
+        syn:InflightReportMessage-A-PilotBDA ;
+    dfo:isSynthetic true .
+
+syn:InflightReportMessage-A-ExecutedATO-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of in-flight report executed ATO, period A"@en ;
+    obo:BFO_0000101 syn:InflightReportMessage-A-ExecutedATO ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "SYN-ATO-A" .
+
+syn:InflightReportMessage-A-PilotBDA-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of in-flight report pilot BDA, period A"@en ;
+    obo:BFO_0000101 syn:InflightReportMessage-A-PilotBDA ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "NOTIONAL NO DAMAGE OBSERVED" .
+
+syn:InflightReportMessage-B a owl:NamedIndividual,
+        dfo:InflightReportMessage ;
+    rdfs:label "NOTIONAL in-flight report, ATO period B"@en ;
+    dfo:hasField syn:InflightReportMessage-B-ExecutedATO,
+        syn:InflightReportMessage-B-PilotBDA ;
+    dfo:isSynthetic true .
+
+syn:InflightReportMessage-B-ExecutedATO-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of in-flight report executed ATO, period B"@en ;
+    obo:BFO_0000101 syn:InflightReportMessage-B-ExecutedATO ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "SYN-ATO-B" .
+
+syn:InflightReportMessage-B-PilotBDA-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of in-flight report pilot BDA, period B"@en ;
+    obo:BFO_0000101 syn:InflightReportMessage-B-PilotBDA ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "NOTIONAL NO DAMAGE OBSERVED" .
+
+syn:InflightReportMessage-C a owl:NamedIndividual,
+        dfo:InflightReportMessage ;
+    rdfs:label "NOTIONAL in-flight report, ATO period C"@en ;
+    dfo:hasField syn:InflightReportMessage-C-ExecutedATO,
+        syn:InflightReportMessage-C-PilotBDA ;
+    dfo:isSynthetic true .
+
+syn:InflightReportMessage-C-ExecutedATO-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of in-flight report executed ATO, period C"@en ;
+    obo:BFO_0000101 syn:InflightReportMessage-C-ExecutedATO ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "SYN-ATO-C" .
+
+syn:InflightReportMessage-C-PilotBDA-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of in-flight report pilot BDA, period C"@en ;
+    obo:BFO_0000101 syn:InflightReportMessage-C-PilotBDA ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "NOTIONAL NO DAMAGE OBSERVED" .
+
+syn:IntelligenceReportMessage-A a owl:NamedIndividual,
+        dfo:IntelligenceReportMessage ;
+    rdfs:label "NOTIONAL intelligence report, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:IntelligenceReportMessage-B a owl:NamedIndividual,
+        dfo:IntelligenceReportMessage ;
+    rdfs:label "NOTIONAL intelligence report, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:IntelligenceReportMessage-C a owl:NamedIndividual,
+        dfo:IntelligenceReportMessage ;
+    rdfs:label "NOTIONAL intelligence report, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:IntelligenceSummaryMessage-A a owl:NamedIndividual,
+        dfo:IntelligenceSummaryMessage ;
+    rdfs:label "NOTIONAL intelligence summary, ATO period A"@en ;
+    dfo:conveysProduct syn:IntelligenceSummary-A ;
+    dfo:isSynthetic true .
+
+syn:IntelligenceSummaryMessage-B a owl:NamedIndividual,
+        dfo:IntelligenceSummaryMessage ;
+    rdfs:label "NOTIONAL intelligence summary, ATO period B"@en ;
+    dfo:conveysProduct syn:IntelligenceSummary-B ;
+    dfo:isSynthetic true .
+
+syn:IntelligenceSummaryMessage-C a owl:NamedIndividual,
+        dfo:IntelligenceSummaryMessage ;
+    rdfs:label "NOTIONAL intelligence summary, ATO period C"@en ;
+    dfo:conveysProduct syn:IntelligenceSummary-C ;
+    dfo:isSynthetic true .
+
+syn:JointTacticalAirStrikeRequest-A a owl:NamedIndividual,
+        dfo:JointTacticalAirStrikeRequest ;
+    rdfs:label "NOTIONAL joint tactical air strike request, ATO period A"@en ;
+    dfo:hasField syn:JointTacticalAirStrikeRequest-A-DesiredEffects ;
+    dfo:isSynthetic true .
+
+syn:JointTacticalAirStrikeRequest-A-DesiredEffects-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of joint tactical air strike request desired effects, period A"@en ;
+    obo:BFO_0000101 syn:JointTacticalAirStrikeRequest-A-DesiredEffects ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "NOTIONAL - DELAY ENEMY MOVEMENT" .
+
+syn:JointTacticalAirStrikeRequest-B a owl:NamedIndividual,
+        dfo:JointTacticalAirStrikeRequest ;
+    rdfs:label "NOTIONAL joint tactical air strike request, ATO period B"@en ;
+    dfo:hasField syn:JointTacticalAirStrikeRequest-B-DesiredEffects ;
+    dfo:isSynthetic true .
+
+syn:JointTacticalAirStrikeRequest-B-DesiredEffects-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of joint tactical air strike request desired effects, period B"@en ;
+    obo:BFO_0000101 syn:JointTacticalAirStrikeRequest-B-DesiredEffects ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "NOTIONAL - DELAY ENEMY MOVEMENT" .
+
+syn:JointTacticalAirStrikeRequest-C a owl:NamedIndividual,
+        dfo:JointTacticalAirStrikeRequest ;
+    rdfs:label "NOTIONAL joint tactical air strike request, ATO period C"@en ;
+    dfo:hasField syn:JointTacticalAirStrikeRequest-C-DesiredEffects ;
+    dfo:isSynthetic true .
+
+syn:JointTacticalAirStrikeRequest-C-DesiredEffects-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of joint tactical air strike request desired effects, period C"@en ;
+    obo:BFO_0000101 syn:JointTacticalAirStrikeRequest-C-DesiredEffects ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "NOTIONAL - DELAY ENEMY MOVEMENT" .
+
+syn:KILLBOXNOTIONAL2 a owl:NamedIndividual,
+        cco:ont00000472 ;
+    rdfs:label "NOTIONAL kill box NOTIONAL 2"@en ;
+    dfo:isSynthetic true .
+
+syn:Link16JSeriesMessage-A a owl:NamedIndividual,
+        dfo:Link16JSeriesMessage ;
+    rdfs:label "NOTIONAL Link 16 J-series message, ATO period A"@en ;
+    dfo:conformsToStandard dfo:Link16 ;
+    dfo:conveysProduct syn:CommonTacticalPicture-A ;
+    dfo:isSynthetic true .
+
+syn:Link16JSeriesMessage-B a owl:NamedIndividual,
+        dfo:Link16JSeriesMessage ;
+    rdfs:label "NOTIONAL Link 16 J-series message, ATO period B"@en ;
+    dfo:conformsToStandard dfo:Link16 ;
+    dfo:conveysProduct syn:CommonTacticalPicture-B ;
+    dfo:isSynthetic true .
+
+syn:Link16JSeriesMessage-C a owl:NamedIndividual,
+        dfo:Link16JSeriesMessage ;
+    rdfs:label "NOTIONAL Link 16 J-series message, ATO period C"@en ;
+    dfo:conformsToStandard dfo:Link16 ;
+    dfo:conveysProduct syn:CommonTacticalPicture-C ;
+    dfo:isSynthetic true .
+
+syn:MAAPBriefing-A a owl:NamedIndividual,
+        dfo:MAAPBriefing ;
+    rdfs:label "NOTIONAL MAAP briefing, ATO period A"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:conveysProduct syn:MasterAirAttackPlan-A ;
+    dfo:isSynthetic true .
+
+syn:MAAPBriefing-B a owl:NamedIndividual,
+        dfo:MAAPBriefing ;
+    rdfs:label "NOTIONAL MAAP briefing, ATO period B"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:conveysProduct syn:MasterAirAttackPlan-B ;
+    dfo:isSynthetic true .
+
+syn:MAAPBriefing-C a owl:NamedIndividual,
+        dfo:MAAPBriefing ;
+    rdfs:label "NOTIONAL MAAP briefing, ATO period C"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:conveysProduct syn:MasterAirAttackPlan-C ;
+    dfo:isSynthetic true .
+
+syn:MissionReportMessage-A a owl:NamedIndividual,
+        dfo:MissionReportMessage ;
+    rdfs:label "NOTIONAL mission report message, ATO period A"@en ;
+    dfo:conveysProduct syn:MissionReport-A ;
+    dfo:hasField syn:MissionReportMessage-A-ExecutedATO,
+        syn:MissionReportMessage-A-PilotBDA ;
+    dfo:isSynthetic true .
+
+syn:MissionReportMessage-A-ExecutedATO-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of mission report message executed ATO, period A"@en ;
+    obo:BFO_0000101 syn:MissionReportMessage-A-ExecutedATO ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "SYN-ATO-A" .
+
+syn:MissionReportMessage-A-PilotBDA-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of mission report message pilot BDA, period A"@en ;
+    obo:BFO_0000101 syn:MissionReportMessage-A-PilotBDA ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "NOTIONAL TARGET DESTROYED" .
+
+syn:MissionReportMessage-B a owl:NamedIndividual,
+        dfo:MissionReportMessage ;
+    rdfs:label "NOTIONAL mission report message, ATO period B"@en ;
+    dfo:conveysProduct syn:MissionReport-B ;
+    dfo:hasField syn:MissionReportMessage-B-ExecutedATO,
+        syn:MissionReportMessage-B-PilotBDA ;
+    dfo:isSynthetic true .
+
+syn:MissionReportMessage-B-ExecutedATO-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of mission report message executed ATO, period B"@en ;
+    obo:BFO_0000101 syn:MissionReportMessage-B-ExecutedATO ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "SYN-ATO-B" .
+
+syn:MissionReportMessage-B-PilotBDA-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of mission report message pilot BDA, period B"@en ;
+    obo:BFO_0000101 syn:MissionReportMessage-B-PilotBDA ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "NOTIONAL TARGET DESTROYED" .
+
+syn:MissionReportMessage-C a owl:NamedIndividual,
+        dfo:MissionReportMessage ;
+    rdfs:label "NOTIONAL mission report message, ATO period C"@en ;
+    dfo:conveysProduct syn:MissionReport-C ;
+    dfo:hasField syn:MissionReportMessage-C-ExecutedATO,
+        syn:MissionReportMessage-C-PilotBDA ;
+    dfo:isSynthetic true .
+
+syn:MissionReportMessage-C-ExecutedATO-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of mission report message executed ATO, period C"@en ;
+    obo:BFO_0000101 syn:MissionReportMessage-C-ExecutedATO ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "SYN-ATO-C" .
+
+syn:MissionReportMessage-C-PilotBDA-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of mission report message pilot BDA, period C"@en ;
+    obo:BFO_0000101 syn:MissionReportMessage-C-PilotBDA ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "NOTIONAL TARGET DESTROYED" .
+
+syn:NOTL12 a owl:NamedIndividual,
+        dfo:Sortie ;
+    rdfs:label "NOTIONAL sortie NOTL12 (SYN-ATO-A)"@en ;
+    dfo:isSynthetic true .
+
+syn:NOTL22 a owl:NamedIndividual,
+        dfo:Sortie ;
+    rdfs:label "NOTIONAL sortie NOTL22 (SYN-ATO-B)"@en ;
+    dfo:isSynthetic true .
+
+syn:NOTL32 a owl:NamedIndividual,
+        dfo:Sortie ;
+    rdfs:label "NOTIONAL sortie NOTL32 (SYN-ATO-C)"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-A a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessage ;
+    rdfs:label "NOTIONAL operational tasking data link message, ATO period A"@en ;
+    dfo:conformsToStandard dfo:USMTF ;
+    dfo:hasSegment syn:OperationalTaskingDataLinkMessage-A-CNRSegment ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-A-CNRModemIPAddress-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message CNR modem IP address, period A"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-A-CNRModemIPAddress ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "192.0.2.10" .
+
+syn:OperationalTaskingDataLinkMessage-A-CallSign-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message call sign, period A"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-A-CallSign ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "NOTL11" .
+
+syn:OperationalTaskingDataLinkMessage-A-CryptoSetting-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message crypto setting, period A"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-A-CryptoSetting ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "NOTIONAL KEY 1" .
+
+syn:OperationalTaskingDataLinkMessage-A-PrimaryControlFrequency-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message primary control frequency, period A"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-A-PrimaryControlFrequency ;
+    dfo:isSynthetic true ;
+    cco:ont00001769 251.5 .
+
+syn:OperationalTaskingDataLinkMessage-A-SecondaryControlFrequency-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message secondary control frequency, period A"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-A-SecondaryControlFrequency ;
+    dfo:isSynthetic true ;
+    cco:ont00001769 262.5 .
+
+syn:OperationalTaskingDataLinkMessage-A-UnitReferenceNumber-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message unit reference number, period A"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-A-UnitReferenceNumber ;
+    dfo:isSynthetic true ;
+    cco:ont00001773 101 .
+
+syn:OperationalTaskingDataLinkMessage-A-VoiceFrequency-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message voice frequency, period A"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-A-VoiceFrequency ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "273.5 (notional)" .
+
+syn:OperationalTaskingDataLinkMessage-B a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessage ;
+    rdfs:label "NOTIONAL operational tasking data link message, ATO period B"@en ;
+    dfo:conformsToStandard dfo:USMTF ;
+    dfo:hasSegment syn:OperationalTaskingDataLinkMessage-B-CNRSegment ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-B-CNRModemIPAddress-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message CNR modem IP address, period B"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-B-CNRModemIPAddress ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "192.0.2.10" .
+
+syn:OperationalTaskingDataLinkMessage-B-CallSign-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message call sign, period B"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-B-CallSign ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "NOTL21" .
+
+syn:OperationalTaskingDataLinkMessage-B-CryptoSetting-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message crypto setting, period B"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-B-CryptoSetting ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "NOTIONAL KEY 1" .
+
+syn:OperationalTaskingDataLinkMessage-B-PrimaryControlFrequency-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message primary control frequency, period B"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-B-PrimaryControlFrequency ;
+    dfo:isSynthetic true ;
+    cco:ont00001769 251.5 .
+
+syn:OperationalTaskingDataLinkMessage-B-SecondaryControlFrequency-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message secondary control frequency, period B"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-B-SecondaryControlFrequency ;
+    dfo:isSynthetic true ;
+    cco:ont00001769 262.5 .
+
+syn:OperationalTaskingDataLinkMessage-B-UnitReferenceNumber-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message unit reference number, period B"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-B-UnitReferenceNumber ;
+    dfo:isSynthetic true ;
+    cco:ont00001773 101 .
+
+syn:OperationalTaskingDataLinkMessage-B-VoiceFrequency-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message voice frequency, period B"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-B-VoiceFrequency ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "273.5 (notional)" .
+
+syn:OperationalTaskingDataLinkMessage-C a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessage ;
+    rdfs:label "NOTIONAL operational tasking data link message, ATO period C"@en ;
+    dfo:conformsToStandard dfo:USMTF ;
+    dfo:hasSegment syn:OperationalTaskingDataLinkMessage-C-CNRSegment ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-C-CNRModemIPAddress-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message CNR modem IP address, period C"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-C-CNRModemIPAddress ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "192.0.2.10" .
+
+syn:OperationalTaskingDataLinkMessage-C-CallSign-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message call sign, period C"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-C-CallSign ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "NOTL31" .
+
+syn:OperationalTaskingDataLinkMessage-C-CryptoSetting-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message crypto setting, period C"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-C-CryptoSetting ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "NOTIONAL KEY 1" .
+
+syn:OperationalTaskingDataLinkMessage-C-PrimaryControlFrequency-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message primary control frequency, period C"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-C-PrimaryControlFrequency ;
+    dfo:isSynthetic true ;
+    cco:ont00001769 251.5 .
+
+syn:OperationalTaskingDataLinkMessage-C-SecondaryControlFrequency-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message secondary control frequency, period C"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-C-SecondaryControlFrequency ;
+    dfo:isSynthetic true ;
+    cco:ont00001769 262.5 .
+
+syn:OperationalTaskingDataLinkMessage-C-UnitReferenceNumber-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message unit reference number, period C"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-C-UnitReferenceNumber ;
+    dfo:isSynthetic true ;
+    cco:ont00001773 101 .
+
+syn:OperationalTaskingDataLinkMessage-C-VoiceFrequency-carrier a owl:NamedIndividual,
+        cco:ont00000253 ;
+    rdfs:label "NOTIONAL carrier of operational tasking data link message voice frequency, period C"@en ;
+    obo:BFO_0000101 syn:OperationalTaskingDataLinkMessage-C-VoiceFrequency ;
+    dfo:isSynthetic true ;
+    cco:ont00001765 "273.5 (notional)" .
+
+syn:OperationalTaskingDataLinkNEWSMessage-A a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkNEWSMessage ;
+    rdfs:label "NOTIONAL operational tasking data link network enabled weapons message, ATO period A"@en ;
+    dfo:conformsToStandard dfo:USMTF ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkNEWSMessage-B a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkNEWSMessage ;
+    rdfs:label "NOTIONAL operational tasking data link network enabled weapons message, ATO period B"@en ;
+    dfo:conformsToStandard dfo:USMTF ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkNEWSMessage-C a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkNEWSMessage ;
+    rdfs:label "NOTIONAL operational tasking data link network enabled weapons message, ATO period C"@en ;
+    dfo:conformsToStandard dfo:USMTF ;
+    dfo:isSynthetic true .
+
+syn:PublishedDocument-A a owl:NamedIndividual,
+        dfo:PublishedDocument ;
+    rdfs:label "NOTIONAL published document, ATO period A"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:conveysProduct syn:AirOperationsDirective-A,
+        syn:AirspaceControlPlan-A,
+        syn:JointAirOperationsPlan-A ;
+    dfo:isSynthetic true .
+
+syn:PublishedDocument-B a owl:NamedIndividual,
+        dfo:PublishedDocument ;
+    rdfs:label "NOTIONAL published document, ATO period B"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:conveysProduct syn:AirOperationsDirective-B,
+        syn:AirspaceControlPlan-B,
+        syn:JointAirOperationsPlan-B ;
+    dfo:isSynthetic true .
+
+syn:PublishedDocument-C a owl:NamedIndividual,
+        dfo:PublishedDocument ;
+    rdfs:label "NOTIONAL published document, ATO period C"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:conveysProduct syn:AirOperationsDirective-C,
+        syn:AirspaceControlPlan-C,
+        syn:JointAirOperationsPlan-C ;
+    dfo:isSynthetic true .
+
+syn:ROZNOTIONAL1 a owl:NamedIndividual,
+        cco:ont00000472 ;
+    rdfs:label "NOTIONAL restricted operations zone NOTIONAL 1"@en ;
+    dfo:isSynthetic true .
+
+syn:SYNTGT0002 a owl:NamedIndividual,
+        cco:ont00000544 ;
+    rdfs:label "NOTIONAL target SYN-TGT-0002"@en ;
+    dfo:isSynthetic true .
+
+syn:SYNTGT0004 a owl:NamedIndividual,
+        cco:ont00000544 ;
+    rdfs:label "NOTIONAL target SYN-TGT-0004"@en ;
+    dfo:isSynthetic true .
+
+syn:SYNTGT0006 a owl:NamedIndividual,
+        cco:ont00000544 ;
+    rdfs:label "NOTIONAL target SYN-TGT-0006"@en ;
+    dfo:isSynthetic true .
+
+syn:SituationReportMessage-A a owl:NamedIndividual,
+        dfo:SituationReportMessage ;
+    rdfs:label "NOTIONAL situation report, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:SituationReportMessage-B a owl:NamedIndividual,
+        dfo:SituationReportMessage ;
+    rdfs:label "NOTIONAL situation report, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:SituationReportMessage-C a owl:NamedIndividual,
+        dfo:SituationReportMessage ;
+    rdfs:label "NOTIONAL situation report, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:SortieAllotmentMessage-A a owl:NamedIndividual,
+        dfo:SortieAllotmentMessage ;
+    rdfs:label "NOTIONAL sortie allotment message, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:SortieAllotmentMessage-B a owl:NamedIndividual,
+        dfo:SortieAllotmentMessage ;
+    rdfs:label "NOTIONAL sortie allotment message, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:SortieAllotmentMessage-C a owl:NamedIndividual,
+        dfo:SortieAllotmentMessage ;
+    rdfs:label "NOTIONAL sortie allotment message, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:TacticalOperationsDataMessage-A a owl:NamedIndividual,
+        dfo:TacticalOperationsDataMessage ;
+    rdfs:label "NOTIONAL tactical operations data message, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:TacticalOperationsDataMessage-B a owl:NamedIndividual,
+        dfo:TacticalOperationsDataMessage ;
+    rdfs:label "NOTIONAL tactical operations data message, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:TacticalOperationsDataMessage-C a owl:NamedIndividual,
+        dfo:TacticalOperationsDataMessage ;
+    rdfs:label "NOTIONAL tactical operations data message, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:VMFKSeriesMessage-A a owl:NamedIndividual,
+        dfo:VMFKSeriesMessage ;
+    rdfs:label "NOTIONAL VMF K-series message, ATO period A"@en ;
+    dfo:conformsToStandard dfo:VMF ;
+    dfo:isSynthetic true .
+
+syn:VMFKSeriesMessage-B a owl:NamedIndividual,
+        dfo:VMFKSeriesMessage ;
+    rdfs:label "NOTIONAL VMF K-series message, ATO period B"@en ;
+    dfo:conformsToStandard dfo:VMF ;
+    dfo:isSynthetic true .
+
+syn:VMFKSeriesMessage-C a owl:NamedIndividual,
+        dfo:VMFKSeriesMessage ;
+    rdfs:label "NOTIONAL VMF K-series message, ATO period C"@en ;
+    dfo:conformsToStandard dfo:VMF ;
+    dfo:isSynthetic true .
+
+syn:VideoTeleconference-A a owl:NamedIndividual,
+        dfo:VideoTeleconference ;
+    rdfs:label "NOTIONAL video teleconference, ATO period A"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:isSynthetic true .
+
+syn:VideoTeleconference-B a owl:NamedIndividual,
+        dfo:VideoTeleconference ;
+    rdfs:label "NOTIONAL video teleconference, ATO period B"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:isSynthetic true .
+
+syn:VideoTeleconference-C a owl:NamedIndividual,
+        dfo:VideoTeleconference ;
+    rdfs:label "NOTIONAL video teleconference, ATO period C"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:isSynthetic true .
+
+syn:VoiceCommunication-A a owl:NamedIndividual,
+        dfo:VoiceCommunication ;
+    rdfs:label "NOTIONAL voice communication, ATO period A"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:isSynthetic true .
+
+syn:VoiceCommunication-B a owl:NamedIndividual,
+        dfo:VoiceCommunication ;
+    rdfs:label "NOTIONAL voice communication, ATO period B"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:isSynthetic true .
+
+syn:VoiceCommunication-C a owl:NamedIndividual,
+        dfo:VoiceCommunication ;
+    rdfs:label "NOTIONAL voice communication, ATO period C"@en ;
+    dfo:conformsToStandard dfo:Unstructured ;
+    dfo:isSynthetic true .
+
+syn:AirOperationsDirective-A a owl:NamedIndividual,
+        dfo:AirOperationsDirective ;
+    rdfs:label "NOTIONAL AirOperationsDirective, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:AirOperationsDirective-B a owl:NamedIndividual,
+        dfo:AirOperationsDirective ;
+    rdfs:label "NOTIONAL AirOperationsDirective, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:AirOperationsDirective-C a owl:NamedIndividual,
+        dfo:AirOperationsDirective ;
+    rdfs:label "NOTIONAL AirOperationsDirective, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:AirspaceControlOrder-A a owl:NamedIndividual,
+        dfo:AirspaceControlOrder ;
+    rdfs:label "NOTIONAL AirspaceControlOrder, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:AirspaceControlOrder-B a owl:NamedIndividual,
+        dfo:AirspaceControlOrder ;
+    rdfs:label "NOTIONAL AirspaceControlOrder, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:AirspaceControlOrder-C a owl:NamedIndividual,
+        dfo:AirspaceControlOrder ;
+    rdfs:label "NOTIONAL AirspaceControlOrder, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:AirspaceControlPlan-A a owl:NamedIndividual,
+        dfo:AirspaceControlPlan ;
+    rdfs:label "NOTIONAL AirspaceControlPlan, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:AirspaceControlPlan-B a owl:NamedIndividual,
+        dfo:AirspaceControlPlan ;
+    rdfs:label "NOTIONAL AirspaceControlPlan, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:AirspaceControlPlan-C a owl:NamedIndividual,
+        dfo:AirspaceControlPlan ;
+    rdfs:label "NOTIONAL AirspaceControlPlan, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:CommonTacticalPicture-A a owl:NamedIndividual,
+        dfo:CommonTacticalPicture ;
+    rdfs:label "NOTIONAL CommonTacticalPicture, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:CommonTacticalPicture-B a owl:NamedIndividual,
+        dfo:CommonTacticalPicture ;
+    rdfs:label "NOTIONAL CommonTacticalPicture, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:CommonTacticalPicture-C a owl:NamedIndividual,
+        dfo:CommonTacticalPicture ;
+    rdfs:label "NOTIONAL CommonTacticalPicture, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:IntelligenceSummary-A a owl:NamedIndividual,
+        dfo:IntelligenceSummary ;
+    rdfs:label "NOTIONAL IntelligenceSummary, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:IntelligenceSummary-B a owl:NamedIndividual,
+        dfo:IntelligenceSummary ;
+    rdfs:label "NOTIONAL IntelligenceSummary, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:IntelligenceSummary-C a owl:NamedIndividual,
+        dfo:IntelligenceSummary ;
+    rdfs:label "NOTIONAL IntelligenceSummary, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:JointAirOperationsPlan-A a owl:NamedIndividual,
+        dfo:JointAirOperationsPlan ;
+    rdfs:label "NOTIONAL JointAirOperationsPlan, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:JointAirOperationsPlan-B a owl:NamedIndividual,
+        dfo:JointAirOperationsPlan ;
+    rdfs:label "NOTIONAL JointAirOperationsPlan, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:JointAirOperationsPlan-C a owl:NamedIndividual,
+        dfo:JointAirOperationsPlan ;
+    rdfs:label "NOTIONAL JointAirOperationsPlan, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:MasterAirAttackPlan-A a owl:NamedIndividual,
+        dfo:MasterAirAttackPlan ;
+    rdfs:label "NOTIONAL MasterAirAttackPlan, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:MasterAirAttackPlan-B a owl:NamedIndividual,
+        dfo:MasterAirAttackPlan ;
+    rdfs:label "NOTIONAL MasterAirAttackPlan, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:MasterAirAttackPlan-C a owl:NamedIndividual,
+        dfo:MasterAirAttackPlan ;
+    rdfs:label "NOTIONAL MasterAirAttackPlan, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:MissionReport-A a owl:NamedIndividual,
+        dfo:MissionReport ;
+    rdfs:label "NOTIONAL MissionReport, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:MissionReport-B a owl:NamedIndividual,
+        dfo:MissionReport ;
+    rdfs:label "NOTIONAL MissionReport, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:MissionReport-C a owl:NamedIndividual,
+        dfo:MissionReport ;
+    rdfs:label "NOTIONAL MissionReport, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-A-CNRSegment a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageCNRSegment ;
+    rdfs:label "NOTIONAL operational tasking data link message CNR segment, period A"@en ;
+    dfo:hasField syn:OperationalTaskingDataLinkMessage-A-CNRModemIPAddress,
+        syn:OperationalTaskingDataLinkMessage-A-CallSign,
+        syn:OperationalTaskingDataLinkMessage-A-CryptoSetting,
+        syn:OperationalTaskingDataLinkMessage-A-PrimaryControlFrequency,
+        syn:OperationalTaskingDataLinkMessage-A-SecondaryControlFrequency,
+        syn:OperationalTaskingDataLinkMessage-A-UnitReferenceNumber,
+        syn:OperationalTaskingDataLinkMessage-A-VoiceFrequency ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-B-CNRSegment a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageCNRSegment ;
+    rdfs:label "NOTIONAL operational tasking data link message CNR segment, period B"@en ;
+    dfo:hasField syn:OperationalTaskingDataLinkMessage-B-CNRModemIPAddress,
+        syn:OperationalTaskingDataLinkMessage-B-CallSign,
+        syn:OperationalTaskingDataLinkMessage-B-CryptoSetting,
+        syn:OperationalTaskingDataLinkMessage-B-PrimaryControlFrequency,
+        syn:OperationalTaskingDataLinkMessage-B-SecondaryControlFrequency,
+        syn:OperationalTaskingDataLinkMessage-B-UnitReferenceNumber,
+        syn:OperationalTaskingDataLinkMessage-B-VoiceFrequency ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-C-CNRSegment a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageCNRSegment ;
+    rdfs:label "NOTIONAL operational tasking data link message CNR segment, period C"@en ;
+    dfo:hasField syn:OperationalTaskingDataLinkMessage-C-CNRModemIPAddress,
+        syn:OperationalTaskingDataLinkMessage-C-CallSign,
+        syn:OperationalTaskingDataLinkMessage-C-CryptoSetting,
+        syn:OperationalTaskingDataLinkMessage-C-PrimaryControlFrequency,
+        syn:OperationalTaskingDataLinkMessage-C-SecondaryControlFrequency,
+        syn:OperationalTaskingDataLinkMessage-C-UnitReferenceNumber,
+        syn:OperationalTaskingDataLinkMessage-C-VoiceFrequency ;
+    dfo:isSynthetic true .
+
+syn:RSTAAnnex-A a owl:NamedIndividual,
+        dfo:RSTAAnnex ;
+    rdfs:label "NOTIONAL RSTAAnnex, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:RSTAAnnex-B a owl:NamedIndividual,
+        dfo:RSTAAnnex ;
+    rdfs:label "NOTIONAL RSTAAnnex, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:RSTAAnnex-C a owl:NamedIndividual,
+        dfo:RSTAAnnex ;
+    rdfs:label "NOTIONAL RSTAAnnex, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:RulesOfEngagement-A a owl:NamedIndividual,
+        dfo:RulesOfEngagement ;
+    rdfs:label "NOTIONAL RulesOfEngagement, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:RulesOfEngagement-B a owl:NamedIndividual,
+        dfo:RulesOfEngagement ;
+    rdfs:label "NOTIONAL RulesOfEngagement, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:RulesOfEngagement-C a owl:NamedIndividual,
+        dfo:RulesOfEngagement ;
+    rdfs:label "NOTIONAL RulesOfEngagement, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:SYNTGT0001 a owl:NamedIndividual,
+        cco:ont00000544 ;
+    rdfs:label "NOTIONAL target SYN-TGT-0001"@en ;
+    dfo:isSynthetic true .
+
+syn:SYNTGT0003 a owl:NamedIndividual,
+        cco:ont00000544 ;
+    rdfs:label "NOTIONAL target SYN-TGT-0003"@en ;
+    dfo:isSynthetic true .
+
+syn:SYNTGT0005 a owl:NamedIndividual,
+        cco:ont00000544 ;
+    rdfs:label "NOTIONAL target SYN-TGT-0005"@en ;
+    dfo:isSynthetic true .
+
+syn:SpecialInstructions-A a owl:NamedIndividual,
+        dfo:SpecialInstructions ;
+    rdfs:label "NOTIONAL SpecialInstructions, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:SpecialInstructions-B a owl:NamedIndividual,
+        dfo:SpecialInstructions ;
+    rdfs:label "NOTIONAL SpecialInstructions, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:SpecialInstructions-C a owl:NamedIndividual,
+        dfo:SpecialInstructions ;
+    rdfs:label "NOTIONAL SpecialInstructions, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrder-A a owl:NamedIndividual,
+        dfo:AirTaskingOrder ;
+    rdfs:label "NOTIONAL AirTaskingOrder, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrder-B a owl:NamedIndividual,
+        dfo:AirTaskingOrder ;
+    rdfs:label "NOTIONAL AirTaskingOrder, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrder-C a owl:NamedIndividual,
+        dfo:AirTaskingOrder ;
+    rdfs:label "NOTIONAL AirTaskingOrder, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrderMessage-A-ATODay a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageATODay ;
+    rdfs:label "NOTIONAL ATO message ATO day, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrderMessage-A-ATONumber a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageATONumber ;
+    rdfs:label "NOTIONAL ATO message ATO number, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrderMessage-A-ScheduledAndProspectiveAircraft a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageScheduledAndProspectiveAircraft ;
+    rdfs:label "NOTIONAL ATO message scheduled and prospective aircraft, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrderMessage-A-TargetOrArea a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageTargetOrArea ;
+    rdfs:label "NOTIONAL ATO message target or area, ATO period A"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:SYNTGT0001 .
+
+syn:AirTaskingOrderMessage-A-TimeOnTarget a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageTimeOnTarget ;
+    rdfs:label "NOTIONAL ATO message time on target, ATO period A"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:NOTL11 .
+
+syn:AirTaskingOrderMessage-A-WeaponsLoad a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageWeaponsLoad ;
+    rdfs:label "NOTIONAL ATO message weapons load, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrderMessage-B-ATODay a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageATODay ;
+    rdfs:label "NOTIONAL ATO message ATO day, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrderMessage-B-ATONumber a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageATONumber ;
+    rdfs:label "NOTIONAL ATO message ATO number, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrderMessage-B-ScheduledAndProspectiveAircraft a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageScheduledAndProspectiveAircraft ;
+    rdfs:label "NOTIONAL ATO message scheduled and prospective aircraft, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrderMessage-B-TargetOrArea a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageTargetOrArea ;
+    rdfs:label "NOTIONAL ATO message target or area, ATO period B"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:SYNTGT0003 .
+
+syn:AirTaskingOrderMessage-B-TimeOnTarget a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageTimeOnTarget ;
+    rdfs:label "NOTIONAL ATO message time on target, ATO period B"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:NOTL21 .
+
+syn:AirTaskingOrderMessage-B-WeaponsLoad a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageWeaponsLoad ;
+    rdfs:label "NOTIONAL ATO message weapons load, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrderMessage-C-ATODay a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageATODay ;
+    rdfs:label "NOTIONAL ATO message ATO day, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrderMessage-C-ATONumber a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageATONumber ;
+    rdfs:label "NOTIONAL ATO message ATO number, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrderMessage-C-ScheduledAndProspectiveAircraft a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageScheduledAndProspectiveAircraft ;
+    rdfs:label "NOTIONAL ATO message scheduled and prospective aircraft, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:AirTaskingOrderMessage-C-TargetOrArea a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageTargetOrArea ;
+    rdfs:label "NOTIONAL ATO message target or area, ATO period C"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:SYNTGT0005 .
+
+syn:AirTaskingOrderMessage-C-TimeOnTarget a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageTimeOnTarget ;
+    rdfs:label "NOTIONAL ATO message time on target, ATO period C"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:NOTL31 .
+
+syn:AirTaskingOrderMessage-C-WeaponsLoad a owl:NamedIndividual,
+        dfo:AirTaskingOrderMessageWeaponsLoad ;
+    rdfs:label "NOTIONAL ATO message weapons load, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:AirspaceControlOrderMessage-A-ACOSerialNumber a owl:NamedIndividual,
+        dfo:AirspaceControlOrderMessageACOSerialNumber ;
+    rdfs:label "NOTIONAL ACO message ACO serial number, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:AirspaceControlOrderMessage-A-ApprovedCoordinationMeasures a owl:NamedIndividual,
+        dfo:AirspaceControlOrderMessageApprovedCoordinationMeasures ;
+    rdfs:label "NOTIONAL ACO message approved coordination measures, ATO period A"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:SyntheticAreaALPHA .
+
+syn:AirspaceControlOrderMessage-A-AreaOfValidity a owl:NamedIndividual,
+        dfo:AirspaceControlOrderMessageAreaOfValidity ;
+    rdfs:label "NOTIONAL ACO message area of validity, ATO period A"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:SyntheticAreaALPHA .
+
+syn:AirspaceControlOrderMessage-A-EffectivePeriod a owl:NamedIndividual,
+        dfo:AirspaceControlOrderMessageEffectivePeriod ;
+    rdfs:label "NOTIONAL ACO message effective period, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:AirspaceControlOrderMessage-B-ACOSerialNumber a owl:NamedIndividual,
+        dfo:AirspaceControlOrderMessageACOSerialNumber ;
+    rdfs:label "NOTIONAL ACO message ACO serial number, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:AirspaceControlOrderMessage-B-ApprovedCoordinationMeasures a owl:NamedIndividual,
+        dfo:AirspaceControlOrderMessageApprovedCoordinationMeasures ;
+    rdfs:label "NOTIONAL ACO message approved coordination measures, ATO period B"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:SyntheticAreaALPHA .
+
+syn:AirspaceControlOrderMessage-B-AreaOfValidity a owl:NamedIndividual,
+        dfo:AirspaceControlOrderMessageAreaOfValidity ;
+    rdfs:label "NOTIONAL ACO message area of validity, ATO period B"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:SyntheticAreaALPHA .
+
+syn:AirspaceControlOrderMessage-B-EffectivePeriod a owl:NamedIndividual,
+        dfo:AirspaceControlOrderMessageEffectivePeriod ;
+    rdfs:label "NOTIONAL ACO message effective period, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:AirspaceControlOrderMessage-C-ACOSerialNumber a owl:NamedIndividual,
+        dfo:AirspaceControlOrderMessageACOSerialNumber ;
+    rdfs:label "NOTIONAL ACO message ACO serial number, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:AirspaceControlOrderMessage-C-ApprovedCoordinationMeasures a owl:NamedIndividual,
+        dfo:AirspaceControlOrderMessageApprovedCoordinationMeasures ;
+    rdfs:label "NOTIONAL ACO message approved coordination measures, ATO period C"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:SyntheticAreaALPHA .
+
+syn:AirspaceControlOrderMessage-C-AreaOfValidity a owl:NamedIndividual,
+        dfo:AirspaceControlOrderMessageAreaOfValidity ;
+    rdfs:label "NOTIONAL ACO message area of validity, ATO period C"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:SyntheticAreaALPHA .
+
+syn:AirspaceControlOrderMessage-C-EffectivePeriod a owl:NamedIndividual,
+        dfo:AirspaceControlOrderMessageEffectivePeriod ;
+    rdfs:label "NOTIONAL ACO message effective period, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:InflightReportMessage-A-ExecutedATO a owl:NamedIndividual,
+        dfo:InflightReportMessageExecutedATO ;
+    rdfs:label "NOTIONAL in-flight report executed ATO, ATO period A"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:NOTL11 .
+
+syn:InflightReportMessage-A-PilotBDA a owl:NamedIndividual,
+        dfo:InflightReportMessagePilotBDA ;
+    rdfs:label "NOTIONAL in-flight report pilot BDA, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:InflightReportMessage-B-ExecutedATO a owl:NamedIndividual,
+        dfo:InflightReportMessageExecutedATO ;
+    rdfs:label "NOTIONAL in-flight report executed ATO, ATO period B"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:NOTL21 .
+
+syn:InflightReportMessage-B-PilotBDA a owl:NamedIndividual,
+        dfo:InflightReportMessagePilotBDA ;
+    rdfs:label "NOTIONAL in-flight report pilot BDA, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:InflightReportMessage-C-ExecutedATO a owl:NamedIndividual,
+        dfo:InflightReportMessageExecutedATO ;
+    rdfs:label "NOTIONAL in-flight report executed ATO, ATO period C"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:NOTL31 .
+
+syn:InflightReportMessage-C-PilotBDA a owl:NamedIndividual,
+        dfo:InflightReportMessagePilotBDA ;
+    rdfs:label "NOTIONAL in-flight report pilot BDA, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:JointTacticalAirStrikeRequest-A-DesiredEffects a owl:NamedIndividual,
+        dfo:JointTacticalAirStrikeRequestDesiredEffects ;
+    rdfs:label "NOTIONAL joint tactical air strike request desired effects, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:JointTacticalAirStrikeRequest-B-DesiredEffects a owl:NamedIndividual,
+        dfo:JointTacticalAirStrikeRequestDesiredEffects ;
+    rdfs:label "NOTIONAL joint tactical air strike request desired effects, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:JointTacticalAirStrikeRequest-C-DesiredEffects a owl:NamedIndividual,
+        dfo:JointTacticalAirStrikeRequestDesiredEffects ;
+    rdfs:label "NOTIONAL joint tactical air strike request desired effects, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:MissionReportMessage-A-ExecutedATO a owl:NamedIndividual,
+        dfo:MissionReportMessageExecutedATO ;
+    rdfs:label "NOTIONAL mission report message executed ATO, ATO period A"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:NOTL11 .
+
+syn:MissionReportMessage-A-PilotBDA a owl:NamedIndividual,
+        dfo:MissionReportMessagePilotBDA ;
+    rdfs:label "NOTIONAL mission report message pilot BDA, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:MissionReportMessage-B-ExecutedATO a owl:NamedIndividual,
+        dfo:MissionReportMessageExecutedATO ;
+    rdfs:label "NOTIONAL mission report message executed ATO, ATO period B"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:NOTL21 .
+
+syn:MissionReportMessage-B-PilotBDA a owl:NamedIndividual,
+        dfo:MissionReportMessagePilotBDA ;
+    rdfs:label "NOTIONAL mission report message pilot BDA, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:MissionReportMessage-C-ExecutedATO a owl:NamedIndividual,
+        dfo:MissionReportMessageExecutedATO ;
+    rdfs:label "NOTIONAL mission report message executed ATO, ATO period C"@en ;
+    dfo:isSynthetic true ;
+    cco:ont00001808 syn:NOTL31 .
+
+syn:MissionReportMessage-C-PilotBDA a owl:NamedIndividual,
+        dfo:MissionReportMessagePilotBDA ;
+    rdfs:label "NOTIONAL mission report message pilot BDA, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-A-CNRModemIPAddress a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageCNRModemIPAddress ;
+    rdfs:label "NOTIONAL operational tasking data link message CNR modem IP address, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-A-CallSign a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageCallSign ;
+    rdfs:label "NOTIONAL operational tasking data link message call sign, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-A-CryptoSetting a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageCryptoSetting ;
+    rdfs:label "NOTIONAL operational tasking data link message crypto setting, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-A-PrimaryControlFrequency a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessagePrimaryControlFrequency ;
+    rdfs:label "NOTIONAL operational tasking data link message primary control frequency, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-A-SecondaryControlFrequency a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageSecondaryControlFrequency ;
+    rdfs:label "NOTIONAL operational tasking data link message secondary control frequency, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-A-UnitReferenceNumber a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageUnitReferenceNumber ;
+    rdfs:label "NOTIONAL operational tasking data link message unit reference number, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-A-VoiceFrequency a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageVoiceFrequency ;
+    rdfs:label "NOTIONAL operational tasking data link message voice frequency, ATO period A"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-B-CNRModemIPAddress a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageCNRModemIPAddress ;
+    rdfs:label "NOTIONAL operational tasking data link message CNR modem IP address, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-B-CallSign a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageCallSign ;
+    rdfs:label "NOTIONAL operational tasking data link message call sign, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-B-CryptoSetting a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageCryptoSetting ;
+    rdfs:label "NOTIONAL operational tasking data link message crypto setting, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-B-PrimaryControlFrequency a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessagePrimaryControlFrequency ;
+    rdfs:label "NOTIONAL operational tasking data link message primary control frequency, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-B-SecondaryControlFrequency a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageSecondaryControlFrequency ;
+    rdfs:label "NOTIONAL operational tasking data link message secondary control frequency, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-B-UnitReferenceNumber a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageUnitReferenceNumber ;
+    rdfs:label "NOTIONAL operational tasking data link message unit reference number, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-B-VoiceFrequency a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageVoiceFrequency ;
+    rdfs:label "NOTIONAL operational tasking data link message voice frequency, ATO period B"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-C-CNRModemIPAddress a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageCNRModemIPAddress ;
+    rdfs:label "NOTIONAL operational tasking data link message CNR modem IP address, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-C-CallSign a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageCallSign ;
+    rdfs:label "NOTIONAL operational tasking data link message call sign, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-C-CryptoSetting a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageCryptoSetting ;
+    rdfs:label "NOTIONAL operational tasking data link message crypto setting, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-C-PrimaryControlFrequency a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessagePrimaryControlFrequency ;
+    rdfs:label "NOTIONAL operational tasking data link message primary control frequency, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-C-SecondaryControlFrequency a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageSecondaryControlFrequency ;
+    rdfs:label "NOTIONAL operational tasking data link message secondary control frequency, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-C-UnitReferenceNumber a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageUnitReferenceNumber ;
+    rdfs:label "NOTIONAL operational tasking data link message unit reference number, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:OperationalTaskingDataLinkMessage-C-VoiceFrequency a owl:NamedIndividual,
+        dfo:OperationalTaskingDataLinkMessageVoiceFrequency ;
+    rdfs:label "NOTIONAL operational tasking data link message voice frequency, ATO period C"@en ;
+    dfo:isSynthetic true .
+
+syn:NOTL11 a owl:NamedIndividual,
+        dfo:Sortie ;
+    rdfs:label "NOTIONAL sortie NOTL11 (SYN-ATO-A)"@en ;
+    dfo:isSynthetic true .
+
+syn:NOTL21 a owl:NamedIndividual,
+        dfo:Sortie ;
+    rdfs:label "NOTIONAL sortie NOTL21 (SYN-ATO-B)"@en ;
+    dfo:isSynthetic true .
+
+syn:NOTL31 a owl:NamedIndividual,
+        dfo:Sortie ;
+    rdfs:label "NOTIONAL sortie NOTL31 (SYN-ATO-C)"@en ;
+    dfo:isSynthetic true .
+
+syn:SyntheticAreaALPHA a owl:NamedIndividual,
+        cco:ont00000472 ;
+    rdfs:label "NOTIONAL Synthetic Area ALPHA"@en ;
+    dfo:isSynthetic true .

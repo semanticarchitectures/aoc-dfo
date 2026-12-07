@@ -478,3 +478,16 @@ questions:
         ?system a dfo:C2System ; rdfs:label ?systemLabel .
         OPTIONAL { ?system <http://www.w3.org/2004/02/skos/core#altLabel> ?altLabel }
       } ORDER BY ?systemLabel
+
+  # --- Validation data (task 8.1; R11; Amendment 013). Runs over the modules plus data/.
+
+  - id: CQ-V1
+    question: How many synthetic instances of each message type does the validation dataset hold?
+    layer: validation
+    data: true
+    sparql: |
+      SELECT ?typeLabel (COUNT(DISTINCT ?m) AS ?instances) WHERE {
+        VALUES ?form { cco:ont00002010 cco:ont00002039 cco:ont00002044 cco:ont00002001 }
+        ?type rdfs:subClassOf ?form ; dfo:isInformationArtifactType true ; rdfs:label ?typeLabel .
+        ?m a ?type ; dfo:isSynthetic true .
+      } GROUP BY ?typeLabel ORDER BY ?typeLabel

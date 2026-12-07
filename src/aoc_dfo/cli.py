@@ -126,6 +126,38 @@ def cmd_flows(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_synthetic(args: argparse.Namespace) -> int:
+    """Regenerate data/synthetic/ato-cycle.ttl from data/synthetic/scenario.yaml (tasks 8.1, 8.2)."""
+    from .synthetic import OUT, synthetic_graph
+
+    OUT.write_text(canonical_turtle(synthetic_graph()), encoding="utf-8")
+    print(f"wrote {OUT.relative_to(REPO_ROOT)}")
+    return 0
+
+
+def cmd_build(args: argparse.Namespace) -> int:
+    """Rebuild every generated artifact (task 8.5). With --check, write nothing and report files whose
+    committed text differs from a clean build."""
+    from .build import differences, write
+
+    if args.check:
+        diff = differences()
+        for d in diff:
+            print(f"differs from a clean build: {d}")
+        return 1 if diff else 0
+    for path in write():
+        print(f"wrote {path.relative_to(REPO_ROOT)}")
+    return 0
+
+
+def cmd_gaps(args: argparse.Namespace) -> int:
+    """Regenerate docs/gap-report.md (task 8.4; R11.4)."""
+    from .gaps import write
+
+    print(f"wrote {write().relative_to(REPO_ROOT)}")
+    return 0
+
+
 def cmd_diagrams(args: argparse.Namespace) -> int:
     """Regenerate docs/diagrams/ (task 7.5): one Mermaid flowchart per stage, from the ontology."""
     from .diagrams import write
@@ -238,6 +270,12 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("check", help="pins, registry and handling checks").set_defaults(func=cmd_check)
     sub.add_parser("prov", help="regenerate aoc-prov.ttl and provenance/sources.trig").set_defaults(func=cmd_prov)
     sub.add_parser("flows", help="generate ontology/aoc-flows.ttl (build-flows)").set_defaults(func=cmd_flows)
+    sub.add_parser("synthetic", help="generate the synthetic ATO-cycle dataset (task 8.1)").set_defaults(
+        func=cmd_synthetic)
+    bp = sub.add_parser("build", help="rebuild every generated artifact (task 8.5)")
+    bp.add_argument("--check", action="store_true", help="compare with committed files; write nothing")
+    bp.set_defaults(func=cmd_build)
+    sub.add_parser("gaps", help="generate docs/gap-report.md (task 8.4)").set_defaults(func=cmd_gaps)
     sub.add_parser("diagrams", help="generate docs/diagrams/ from the flows (task 7.5)").set_defaults(
         func=cmd_diagrams)
     sp = sub.add_parser("shapes", help="generate shapes/messages.ttl (build-shapes)")

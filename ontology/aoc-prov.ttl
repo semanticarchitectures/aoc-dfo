@@ -46,6 +46,12 @@ dfo:handlingCaveat a owl:DatatypeProperty ;
     rdfs:domain prov:Entity ;
     rdfs:range xsd:string .
 
+dfo:isSynthetic a owl:DatatypeProperty ;
+    rdfs:label "is synthetic"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-7> ;
+    rdfs:comment "True for an individual invented for testing or a mission-thread scenario: it asserts nothing about the real world and needs no source citation. CQ: CQ-V1"@en ;
+    rdfs:range xsd:boolean .
+
 dfo:sourceTier a owl:DatatypeProperty ;
     rdfs:label "source tier"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-7> ;
