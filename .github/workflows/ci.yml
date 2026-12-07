@@ -23,8 +23,8 @@ jobs:
           python-version: "3.12"
       - run: uv sync --locked
       - run: uv run pytest
-      # Message shapes (R8) are generated, checked current and tested in pytest (tests/test_shapes.py);
-      # instance-data SHACL runs here once the synthetic dataset exists (task 8.1).
+      # pytest also runs: message shapes over the synthetic dataset (R11.3), the CQ suite diff (R10.4),
+      # the gap report, and two fresh-process clean builds compared byte for byte (NFR-2).
 
   robot:
     name: ROBOT reason (HermiT) and QC report

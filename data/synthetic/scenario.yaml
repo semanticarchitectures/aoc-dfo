@@ -1,0 +1,66 @@
+# Synthetic 72-hour ATO cycle (task 8.1; R11.1, R11.2; Amendment 013).
+#
+# NOTIONAL. Every name, number, place and value here is invented for testing. Nothing is real
+# operational data. IP addresses are from the documentation range 192.0.2.0/24 (RFC 5737). Aircraft
+# type codes are public NIEM reference values, used only because the shapes enforce that code list.
+#
+# `uv run aoc-dfo synthetic` turns this file into data/synthetic/ato-cycle.ttl: one instance of every
+# catalogued message type in each of the three ATO periods (72 messages), each with the fields doctrine
+# names, following the instance pattern of Amendment 011 C1. Every instance is dfo:isSynthetic true.
+
+scenario: Exercise NOTIONAL LANTERN
+area: Synthetic Area ALPHA
+
+periods:
+  - id: A
+    day: D+0
+    ato: SYN-ATO-A
+    aco_serial: 10
+    targets: [SYN-TGT-0001, SYN-TGT-0002]
+    sorties: [NOTL11, NOTL12]
+    aircraft: F16
+  - id: B
+    day: D+1
+    ato: SYN-ATO-B
+    aco_serial: 11
+    targets: [SYN-TGT-0003, SYN-TGT-0004]
+    sorties: [NOTL21, NOTL22]
+    aircraft: A10
+  - id: C
+    day: D+2
+    ato: SYN-ATO-C
+    aco_serial: 12
+    targets: [SYN-TGT-0005, SYN-TGT-0006]
+    sorties: [NOTL31, NOTL32]
+    aircraft: F16
+
+coordination_measures:
+  - {id: ROZ-NOTIONAL-1, label: "restricted operations zone NOTIONAL 1"}
+  - {id: KILLBOX-NOTIONAL-2, label: "kill box NOTIONAL 2"}
+
+# Field values by element id. "{x}" fills from the period: ato, day, aco_serial, target (the
+# period's first target), sortie (its first sortie), aircraft. A value's datatype follows the field's
+# NIEM base type (Amendment 011 C3); fields with no NIEM type take plain text.
+values:
+  AirTaskingOrderMessage/target-or-area: "{target}"
+  AirTaskingOrderMessage/time-on-target: ASAP
+  AirTaskingOrderMessage/weapons-load: 2 X NOTIONAL PGM
+  AirTaskingOrderMessage/scheduled-and-prospective-aircraft: "{aircraft}"
+  AirTaskingOrderMessage/ato-day: "{day}"
+  AirTaskingOrderMessage/ato-number: "{ato}"
+  AirspaceControlOrderMessage/approved-coordination-measures: ACM
+  AirspaceControlOrderMessage/effective-period: "{day} 0000Z to {day} 2359Z (notional)"
+  AirspaceControlOrderMessage/aco-serial-number: "{aco_serial}"
+  AirspaceControlOrderMessage/area-of-validity: SYNTHETIC AREA ALPHA
+  OperationalTaskingDataLinkMessage/unit-reference-number: "101"
+  OperationalTaskingDataLinkMessage/cnr-modem-ip-address: 192.0.2.10
+  OperationalTaskingDataLinkMessage/crypto-setting: NOTIONAL KEY 1
+  OperationalTaskingDataLinkMessage/call-sign: "{sortie}"
+  OperationalTaskingDataLinkMessage/primary-control-frequency: "251.5"
+  OperationalTaskingDataLinkMessage/secondary-control-frequency: "262.5"
+  OperationalTaskingDataLinkMessage/voice-frequency: 273.5 (notional)
+  MissionReportMessage/executed-ato: "{ato}"
+  MissionReportMessage/pilot-bda: NOTIONAL TARGET DESTROYED
+  InflightReportMessage/executed-ato: "{ato}"
+  InflightReportMessage/pilot-bda: NOTIONAL NO DAMAGE OBSERVED
+  JointTacticalAirStrikeRequest/desired-effects: NOTIONAL - DELAY ENEMY MOVEMENT

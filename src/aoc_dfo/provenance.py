@@ -74,6 +74,15 @@ def vocab_graph() -> Graph:
         g.add((term, RDFS.domain, PROV.Entity))
         g.add((term, RDFS.range, rng))
         g.add((term, DCTERMS.source, spec))
+    # Marks synthetic test and scenario individuals, which carry no source citation (design §7; R11.2).
+    syn = DFO.isSynthetic
+    g.add((syn, RDF.type, OWL.DatatypeProperty))
+    g.add((syn, RDFS.label, Literal("is synthetic", lang="en")))
+    g.add((syn, RDFS.comment, Literal(
+        "True for an individual invented for testing or a mission-thread scenario: it asserts nothing "
+        "about the real world and needs no source citation. CQ: CQ-V1", lang="en")))
+    g.add((syn, RDFS.range, XSD.boolean))
+    g.add((syn, DCTERMS.source, spec))
     return g
 
 
