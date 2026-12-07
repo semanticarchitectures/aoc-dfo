@@ -1,0 +1,24 @@
+productLabel,consumerLabel,flowLabel
+air apportionment recommendation,Joint Force Air Component Commander role,submit the draft air apportionment to the JFACC
+air apportionment recommendation,Joint Force Commander role,submit the air apportionment recommendation to the JFC
+air apportionment recommendation,Strategy Division,provide target strategy inputs and apportionment recommendations to the SRD
+air operations directive,Master Air Attack Plan Team,disseminate the AOD to the MAAP team
+air operations directive,Targeting Effects Team,disseminate the AOD to the TET
+air tasking order,Combat Operations Division,disseminate the ATO to the Combat Operations Division
+air tasking order,Wing Operations Center,disseminate the ATO to wing operations centers
+common tactical picture,Air Operations Center,disseminate CTP track data throughout the AOC
+common tactical picture,Air Operations Center,distribute the tactical air picture to the AOC
+common tactical picture,C2 node,transmit dynamic target taskings to C2 nodes over Link 16
+joint integrated prioritized target list,Joint Force Air Component Commander role,present the draft JIPTL to the JFACC
+joint integrated prioritized target list,Master Air Attack Plan Team,provide the draft JIPTL to the MAAP team
+master air attack plan,ATO Production Team,pass the approved MAAP to the ATO production team
+mission report,Senior Intelligence Duty Officer Team,disseminate time-sensitive mission reports to the SIDO team
+operational assessment report,Joint Force Commander role,forward the operational assessment report to the JFC
+"reconnaissance, surveillance, and target acquisition annex",Combat Operations Division,disseminate the ATO to the Combat Operations Division
+"reconnaissance, surveillance, and target acquisition annex",Wing Operations Center,disseminate the ATO to wing operations centers
+rules of engagement,C2 Planning Team,provide the edited ROE to the C2 Plans Team
+rules of engagement,Combat Operations Division,disseminate the ATO to the Combat Operations Division
+rules of engagement,Wing Operations Center,disseminate the ATO to wing operations centers
+special instructions,C2 Planning Team,provide SPINS inputs to the C2 Plans Team
+special instructions,Combat Operations Division,disseminate the ATO to the Combat Operations Division
+special instructions,Wing Operations Center,disseminate the ATO to wing operations centers

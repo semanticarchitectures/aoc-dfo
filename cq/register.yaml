@@ -95,6 +95,7 @@ questions:
         ?stage rdfs:subClassOf dfo:AirTaskingCycleStage , ?p ; rdfs:label ?stageLabel .
         ?p owl:onProperty obo:BFO_0000117 ; owl:someValuesFrom ?process .
         ?process rdfs:label ?processLabel .
+        FILTER NOT EXISTS { ?process rdfs:subClassOf dfo:DataFlow }
         OPTIONAL {
           ?process rdfs:subClassOf ?a .
           ?a owl:onProperty cco:ont00001833 ;
@@ -311,3 +312,169 @@ questions:
         ?seg rdfs:label ?segmentLabel ; rdfs:subClassOf ?h .
         ?h owl:onProperty dfo:hasField ; owl:someValuesFrom ?field . ?field rdfs:label ?fieldLabel .
       } ORDER BY ?messageLabel ?segmentLabel ?fieldLabel
+
+  # --- Flow layer (task 7.6; R10.2 a–d; Amendment 012). Ends of a flow are node classes or
+  # (bearer of some role); a flow carries a product directly (an IBE carrying it) or through a message
+  # type that conveys it.
+
+  - id: CQ-F1
+    question: Who consumes each doctrinal product, by which flow, directly or through a message that conveys it? (R10.2a)
+    layer: flow
+    sparql: |
+      SELECT DISTINCT ?productLabel ?consumerLabel ?flowLabel WHERE {
+        ?flow rdfs:subClassOf dfo:DataFlow ; rdfs:label ?flowLabel ;
+              rdfs:subClassOf [ owl:onProperty cco:ont00001921 ; owl:someValuesFrom ?in ] ,
+                              [ owl:onProperty cco:ont00001922 ; owl:someValuesFrom ?to ] .
+        { ?in owl:intersectionOf/rdf:rest/rdf:first [ owl:someValuesFrom ?product ] }
+        UNION { ?in rdfs:subClassOf [ owl:onProperty obo:BFO_0000101 ; owl:someValuesFrom ?msg ] .
+                ?msg rdfs:subClassOf [ owl:onProperty dfo:conveysProduct ; owl:someValuesFrom ?product ] }
+        ?product rdfs:label ?productLabel .
+        { ?to rdfs:label ?consumerLabel } UNION { ?to owl:someValuesFrom/rdfs:label ?consumerLabel }
+      } ORDER BY ?productLabel ?consumerLabel ?flowLabel
+
+  - id: CQ-F2
+    question: Which data flows take place in each air tasking cycle stage? (R10.2c)
+    layer: flow
+    sparql: |
+      SELECT ?stageLabel ?flowLabel WHERE {
+        ?stage rdfs:subClassOf dfo:AirTaskingCycleStage ; rdfs:label ?stageLabel ;
+               rdfs:subClassOf [ owl:onProperty obo:BFO_0000117 ; owl:someValuesFrom ?flow ] .
+        ?flow rdfs:subClassOf dfo:DataFlow ; rdfs:label ?flowLabel .
+      } ORDER BY ?stageLabel ?flowLabel
+
+  - id: CQ-F3
+    question: For each data flow, who produces it and who consumes it?
+    layer: flow
+    sparql: |
+      SELECT ?flowLabel ?producerLabel ?consumerLabel WHERE {
+        ?flow rdfs:subClassOf dfo:DataFlow ; rdfs:label ?flowLabel ;
+              rdfs:subClassOf [ owl:onProperty cco:ont00001833 ; owl:someValuesFrom ?from ] ,
+                              [ owl:onProperty cco:ont00001922 ; owl:someValuesFrom ?to ] .
+        { ?from rdfs:label ?producerLabel } UNION { ?from owl:someValuesFrom/rdfs:label ?producerLabel }
+        { ?to rdfs:label ?consumerLabel } UNION { ?to owl:someValuesFrom/rdfs:label ?consumerLabel }
+      } ORDER BY ?flowLabel ?consumerLabel
+
+  - id: CQ-F4
+    question: Which message types are carried over each communication channel type? (R10.2d)
+    layer: flow
+    sparql: |
+      SELECT DISTINCT ?channelLabel ?messageLabel ?flowLabel WHERE {
+        ?channel rdfs:subClassOf+ dfo:CommunicationChannel ; rdfs:label ?channelLabel .
+        ?flow rdfs:subClassOf dfo:DataFlow ; rdfs:label ?flowLabel ;
+              rdfs:subClassOf [ owl:onProperty dfo:viaChannel ; owl:someValuesFrom ?channel ] ,
+                              [ owl:onProperty cco:ont00001921 ; owl:someValuesFrom ?carrier ] .
+        ?carrier rdfs:subClassOf [ owl:onProperty obo:BFO_0000101 ; owl:someValuesFrom ?msg ] .
+        ?msg rdfs:label ?messageLabel .
+      } ORDER BY ?channelLabel ?messageLabel
+
+  - id: CQ-F5
+    question: Which data flows run through each C2 system?
+    layer: flow
+    sparql: |
+      SELECT ?systemLabel ?flowLabel WHERE {
+        ?system a dfo:C2System ; rdfs:label ?systemLabel .
+        ?flow rdfs:subClassOf dfo:DataFlow ; rdfs:label ?flowLabel ;
+              rdfs:subClassOf [ owl:onProperty dfo:viaSystem ; owl:hasValue ?system ] .
+      } ORDER BY ?systemLabel ?flowLabel
+
+  - id: CQ-F6
+    question: Which data flows follow a decision, and under what doctrinal trigger?
+    layer: flow
+    sparql: |
+      SELECT ?flowLabel ?decisionLabel ?trigger WHERE {
+        ?flow rdfs:subClassOf dfo:DataFlow ; rdfs:label ?flowLabel .
+        OPTIONAL { ?flow rdfs:subClassOf [ owl:onProperty obo:BFO_0000062 ; owl:someValuesFrom ?d ] .
+                   ?d rdfs:label ?decisionLabel }
+        OPTIONAL { ?flow dfo:trigger ?trigger }
+        FILTER(BOUND(?decisionLabel) || BOUND(?trigger))
+      } ORDER BY ?flowLabel
+
+  - id: CQ-F7
+    question: What does a product depend on, traced to its message fields, the message that conveys it, and the node that originates that message? (Here, the air tasking order.) (R10.2b)
+    layer: flow
+    # Groups in this order: rdflib reorders triples within a group but passes bindings between them.
+    sparql: |
+      SELECT DISTINCT ?fieldLabel ?messageLabel ?originLabel WHERE {
+        { ?c owl:onProperty dfo:conveysProduct ; owl:someValuesFrom dfo:AirTaskingOrder .
+          ?msg rdfs:subClassOf ?c ; rdfs:label ?messageLabel . }
+        { ?msg rdfs:subClassOf ?h . ?h owl:onProperty dfo:hasField ; owl:someValuesFrom ?field .
+          ?field rdfs:label ?fieldLabel . }
+        { ?k owl:someValuesFrom ?msg ; owl:onProperty obo:BFO_0000101 . ?carrier rdfs:subClassOf ?k . }
+        { ?i owl:someValuesFrom ?carrier ; owl:onProperty cco:ont00001921 . ?flow rdfs:subClassOf ?i . }
+        { ?flow rdfs:subClassOf ?a . ?a owl:onProperty cco:ont00001833 ; owl:someValuesFrom ?origin .
+          ?origin rdfs:label ?originLabel . }
+      } ORDER BY ?fieldLabel
+
+  - id: CQ-F8
+    question: Which data flows does a given authority role send or receive? (Here, the JFACC.)
+    layer: flow
+    sparql: |
+      SELECT ?direction ?flowLabel WHERE {
+        ?flow rdfs:subClassOf dfo:DataFlow ; rdfs:label ?flowLabel ;
+              rdfs:subClassOf [ owl:onProperty ?p ; owl:someValuesFrom [ owl:onProperty obo:BFO_0000196 ;
+                                                                         owl:someValuesFrom dfo:JFACCRole ] ] .
+        VALUES (?p ?direction) { (cco:ont00001833 "sends") (cco:ont00001922 "receives") }
+      } ORDER BY ?direction ?flowLabel
+
+  - id: CQ-F9
+    question: What does a given node receive, from whom, and what does each flow carry? (Here, the Targeting Effects Team and the MAAP Team.)
+    layer: flow
+    sparql: |
+      SELECT DISTINCT ?nodeLabel ?producerLabel ?carriedLabel WHERE {
+        { VALUES ?node { dfo:TargetingEffectsTeam dfo:MasterAirAttackPlanTeam }
+          ?node rdfs:label ?nodeLabel .
+          ?r owl:someValuesFrom ?node ; owl:onProperty cco:ont00001922 . ?flow rdfs:subClassOf ?r . }
+        { ?flow rdfs:subClassOf ?a . ?a owl:onProperty cco:ont00001833 ; owl:someValuesFrom ?from . }
+        { ?from rdfs:label ?producerLabel } UNION { ?from owl:someValuesFrom/rdfs:label ?producerLabel }
+        { ?flow rdfs:subClassOf ?i . ?i owl:onProperty cco:ont00001921 ; owl:someValuesFrom ?in . }
+        { ?in owl:intersectionOf/rdf:rest/rdf:first/owl:someValuesFrom/rdfs:label ?carriedLabel }
+        UNION { ?in rdfs:subClassOf/owl:someValuesFrom/rdfs:label ?carriedLabel }
+      } ORDER BY ?nodeLabel ?producerLabel ?carriedLabel
+
+  - id: CQ-F10
+    question: Which data flows have no air tasking cycle stage that a source states? (gap visibility, R11.4)
+    layer: flow
+    sparql: |
+      SELECT ?flowLabel WHERE {
+        ?flow rdfs:subClassOf dfo:DataFlow ; rdfs:label ?flowLabel .
+        FILTER NOT EXISTS { ?stage rdfs:subClassOf dfo:AirTaskingCycleStage ;
+                                   rdfs:subClassOf [ owl:onProperty obo:BFO_0000117 ; owl:someValuesFrom ?flow ] }
+      } ORDER BY ?flowLabel
+
+  - id: CQ-F11
+    question: Which decisions are informed by a product that reaches the deciding role or node by a data flow?
+    layer: flow
+    sparql: |
+      SELECT DISTINCT ?decisionLabel ?productLabel ?flowLabel WHERE {
+        { ?decision rdfs:subClassOf dfo:Decision ; rdfs:label ?decisionLabel ; rdfs:subClassOf ?ib .
+          ?ib owl:onProperty dfo:informedBy ; owl:someValuesFrom ?product . ?product rdfs:label ?productLabel . }
+        { ?decision rdfs:subClassOf ?ag . ?ag owl:onProperty cco:ont00001833 ; owl:someValuesFrom ?agent . }
+        { ?c owl:onProperty obo:BFO_0000101 ; owl:someValuesFrom ?product .
+          ?ibe owl:intersectionOf/rdf:rest/rdf:first ?c .
+          ?i owl:someValuesFrom ?ibe ; owl:onProperty cco:ont00001921 . ?flow rdfs:subClassOf ?i ; rdfs:label ?flowLabel . }
+        { ?flow rdfs:subClassOf ?r . ?r owl:onProperty cco:ont00001922 ; owl:someValuesFrom ?to . }
+        { FILTER(?to = ?agent) }
+        UNION { ?to owl:someValuesFrom ?role . ?agent owl:someValuesFrom ?role . }
+      } ORDER BY ?decisionLabel ?flowLabel
+
+  - id: CQ-F12
+    question: Which data flows originate at C2 nodes outside the AOC, by the external node's category?
+    layer: flow
+    sparql: |
+      SELECT DISTINCT ?categoryLabel ?producerLabel ?flowLabel WHERE {
+        VALUES ?category { dfo:JointForceC2Node dfo:AirComponentStaffElement dfo:LiaisonElement
+                           dfo:TACSElement dfo:ISRNode dfo:ComponentAirC2Node }
+        ?category rdfs:label ?categoryLabel .
+        ?from rdfs:subClassOf+ ?category ; rdfs:label ?producerLabel .
+        ?flow rdfs:subClassOf dfo:DataFlow ; rdfs:label ?flowLabel ;
+              rdfs:subClassOf [ owl:onProperty cco:ont00001833 ; owl:someValuesFrom ?from ] .
+      } ORDER BY ?categoryLabel ?producerLabel ?flowLabel
+
+  - id: CQ-F13
+    question: Which C2 systems are modeled from public descriptions? (Name-only and unsourced systems are in the gap report.)
+    layer: flow
+    sparql: |
+      SELECT ?systemLabel ?altLabel WHERE {
+        ?system a dfo:C2System ; rdfs:label ?systemLabel .
+        OPTIONAL { ?system <http://www.w3.org/2004/02/skos/core#altLabel> ?altLabel }
+      } ORDER BY ?systemLabel

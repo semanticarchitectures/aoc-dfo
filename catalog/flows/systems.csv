@@ -1,0 +1,14 @@
+id,label,alt_label,status,quote,citation,definition
+TBMCS,Theater Battle Management Core System,TBMCS,modeled,"TBMCS is a force-level, integrated air C2 system. TBMCS provides hardware, software, and communications interfaces to support the preparation, modification, and dissemination of the force-level air battle plan.",https://w3id.org/aoc-dfo/source/AFDP-3-60#appA-common-targeting-tools-and-applications-p10,"A force-level, integrated air C2 system that supports the preparation, modification, and dissemination of the force-level air battle plan."
+JADOCS,Joint Automated Deep Operations Coordination System,JADOCS,modeled,JADOCS is an Army-developed mission management software application used by joint and coalition forces that can reside on all classified networks and facilitate the entire JTC.,https://w3id.org/aoc-dfo/source/AFDP-3-60#appA-common-targeting-tools-and-applications-p8,"An Army-developed mission management software application used by joint and coalition forces to nominate, vet, assign and plan dynamic targeting missions across the joint targeting cycle."
+GCCSJ,Global Command and Control System - Joint,GCCS-J,modeled,CTP Track Manager Technicians utilize the Global Command and Control System - Joint integrated communication system framework client for displaying and manipulating the AOC CTP air picture,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.2.2,A joint command and control system whose client the AOC uses to display and manipulate the common tactical picture air picture.
+JTT,Joint Targeting Toolbox,JTT,modeled,JTT is the joint targeting tool of record. JTT is a suite of software modules specifically engineered to optimize the joint targeting process throughout the entire JTC.,https://w3id.org/aoc-dfo/source/AFDP-3-60#appA-common-targeting-tools-and-applications-p3,"The joint targeting tool of record: software modules for target development and analysis, weaponeering, target nomination, and creating the JIPTL."
+Triton,Triton,,name-only,ATO Technicians: (AFSC: 1C5) (Rank: 3-E6) will be TBMCS/Triton application experts,https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.5.2.2,
+DCGS,Distributed Common Ground System,AF DCGS,name-only,The 480th ISRW is the lead wing for the AF DCGS,https://w3id.org/aoc-dfo/source/AFDP-3-60#appB-air-force-p6,
+KRADOS,KRADOS,AOC Block 20,not-in-corpus,,,
+Slapshot,Slapshot,,not-in-corpus,,,
+Spacer,Spacer,,not-in-corpus,,,
+Jigsaw,Jigsaw,,not-in-corpus,,,
+MaiTai,MaiTai,,not-in-corpus,,,
+Skyhook,Skyhook,,not-in-corpus,,,
+Direct,Direct,,not-in-corpus,,,

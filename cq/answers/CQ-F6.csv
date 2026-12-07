@@ -1,0 +1,11 @@
+flowLabel,decisionLabel,trigger
+coordinate naval airspace requests with the ACA,,for inclusion in the ACO
+coordinate special operations airspace requests with the ACA,,for inclusion in the ACO
+disseminate the AOD to the MAAP team,approve the air operations directive,disseminate it when approved
+disseminate the AOD to the TET,approve the air operations directive,disseminate it when approved
+pass the approved MAAP to the ATO production team,approve the master air attack plan,After the MAAP is approved
+provide target strategy inputs and apportionment recommendations to the SRD,,for AOD development
+provide the draft JIPTL to the MAAP team,,to begin initial planning
+provide the edited ROE to the C2 Plans Team,,for publication in the SPINS
+submit the air apportionment recommendation to the JFC,,After consulting with other component commanders
+transmit dynamic target taskings to C2 nodes over Link 16,,As dynamic targets emerge

@@ -80,12 +80,12 @@ Tasks changed or added by Amendment 001 are marked *(A001)*.
 
 ## Phase 7 — Flow model
 
-- [ ] **7.1** Define `catalog/flows.csv` schema (producer, consumer(s), message type, stage, trigger, channel, system, provenance). _Requirements: R9.1, R9.2_ *(A001)*
-- [ ] **7.2** Extract flows from AFMAN 13-1AOC Vol 3 and doctrine per air tasking cycle stage; record triggers with anchors. _Requirements: R9.2_ *(A001)*
-- [ ] **7.3** Model systems (KRADOS and its applications, TBMCS, JADOCS, GCCS-J, DCGS) as `dfo:C2System` implementing standards; attach channels and systems where Tier 1a sources support it; mark unknown otherwise. _Requirements: R9.3, R9.4_ *(A001)*
-- [ ] **7.4** Build the `build-flows` generator: `flows.csv` → `aoc-flows.ttl` as `cco:ActOfCommunication` subclasses/instances. _Requirements: R9.1_
-- [ ] **7.5** Build the diagram generator: SPARQL → Mermaid per stage; commit outputs under `docs/diagrams/`. _Requirements: R9.5_
-- [ ] **7.6** Write flow CQs (minimum 12), including dependency-trace queries (product → elements → originating message → node). _Requirements: R10.2_
+- [x] **7.1** Define `catalog/flows.csv` schema (producer, consumer(s), message type, stage, trigger, channel, system, provenance). _Requirements: R9.1, R9.2_ *(A001, A012)* — done 2026-12-06: `catalog/flows/{flows,systems,channels,gaps}.csv`, verified against the corpus (A012 C1, C2).
+- [x] **7.2** Extract flows from AFMAN 13-1AOC Vol 3 and doctrine per air tasking cycle stage; record triggers with anchors. _Requirements: R9.2_ *(A001, A012)* — done 2026-12-06: 22 flows, 15 recorded gaps; stages derived or cited, 9 unknown (A012 C1–C4).
+- [x] **7.3** Model systems (KRADOS and its applications, TBMCS, JADOCS, GCCS-J, DCGS) as `dfo:C2System` implementing standards; attach channels and systems where Tier 1a sources support it; mark unknown otherwise. _Requirements: R9.3, R9.4_ *(A001, A012)* — done 2026-12-06, narrowed: TBMCS, JADOCS, GCCS-J, JTT modeled; KRADOS and its applications are not in any public source and are gaps; channels Link 16 and JARN (A012 C5, C6).
+- [x] **7.4** Build the `build-flows` generator: `flows.csv` → `aoc-flows.ttl` as `cco:ActOfCommunication` subclasses/instances. _Requirements: R9.1_ *(A012)* — done 2026-12-06: `uv run aoc-dfo flows` (A012 C1).
+- [x] **7.5** Build the diagram generator: SPARQL → Mermaid per stage; commit outputs under `docs/diagrams/`. _Requirements: R9.5_ *(A012)* — done 2026-12-06: `uv run aoc-dfo diagrams` → `docs/diagrams/` (A012).
+- [x] **7.6** Write flow CQs (minimum 12), including dependency-trace queries (product → elements → originating message → node). _Requirements: R10.2_ *(A012)* — done 2026-12-06: CQ-F1 to CQ-F13 (A012).
 
 ## Phase 8 — Validation dataset and release
 

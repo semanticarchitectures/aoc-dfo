@@ -1,0 +1,23 @@
+flowLabel,producerLabel,consumerLabel
+coordinate naval airspace requests with the ACA,Naval and Amphibious Liaison Element,Airspace Control Authority role
+coordinate special operations airspace requests with the ACA,Special Operations Liaison Element,Airspace Control Authority role
+disseminate CTP track data throughout the AOC,Common Tactical Picture Management Cell,Air Operations Center
+disseminate the AOD to the MAAP team,Strategy Guidance Team,Master Air Attack Plan Team
+disseminate the AOD to the TET,Strategy Guidance Team,Targeting Effects Team
+disseminate the ATO to the Combat Operations Division,ATO Production Team,Combat Operations Division
+disseminate the ATO to wing operations centers,ATO Production Team,Wing Operations Center
+disseminate time-sensitive mission reports to the SIDO team,"Analysis, Correlation, and Fusion Team",Senior Intelligence Duty Officer Team
+distribute the tactical air picture to the AOC,Battle Control Center,Air Operations Center
+forward Army air support requests to the JFACC,Battlefield Coordination Detachment,Joint Force Air Component Commander role
+forward Army airspace coordinating measure requests to the JFACC,Battlefield Coordination Detachment,Joint Force Air Component Commander role
+forward the operational assessment report to the JFC,Operational Assessment Team,Joint Force Commander role
+pass the approved MAAP to the ATO production team,Master Air Attack Plan Team,ATO Production Team
+present the draft JIPTL to the JFACC,Targeting Effects Team,Joint Force Air Component Commander role
+provide SPINS inputs to the C2 Plans Team,Master Air Attack Plan Team,C2 Planning Team
+provide target strategy inputs and apportionment recommendations to the SRD,Targeting Effects Team,Strategy Division
+provide the draft JIPTL to the MAAP team,Targeting Effects Team,Master Air Attack Plan Team
+provide the edited ROE to the C2 Plans Team,Strategy Division,C2 Planning Team
+send CAS requests to the ASOC over the JARN,Tactical Air Control Party,Air Support Operations Center
+submit the air apportionment recommendation to the JFC,Joint Force Air Component Commander role,Joint Force Commander role
+submit the draft air apportionment to the JFACC,Strategy Division,Joint Force Air Component Commander role
+transmit dynamic target taskings to C2 nodes over Link 16,Dynamic Targeting Cell,C2 node

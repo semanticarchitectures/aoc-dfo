@@ -1,0 +1,3 @@
+channelLabel,messageLabel,flowLabel
+Joint Air Request Net,air support request,send CAS requests to the ASOC over the JARN
+Link 16 network,Link 16 J-series message,transmit dynamic target taskings to C2 nodes over Link 16
