@@ -111,6 +111,30 @@ def cmd_elements(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_flows(args: argparse.Namespace) -> int:
+    """Regenerate ontology/aoc-flows.ttl from catalog/flows/ (tasks 7.1 to 7.4)."""
+    from .flows import flows_graph
+    from .modules import BY_NAME
+
+    m = BY_NAME["aoc-flows"]
+    body = flows_graph()
+    g = header_graph(m) + body
+    for prefix, ns in body.namespaces():
+        g.bind(prefix, ns)
+    m.path.write_text(canonical_turtle(g), encoding="utf-8")
+    print(f"wrote {m.path.relative_to(REPO_ROOT)}")
+    return 0
+
+
+def cmd_diagrams(args: argparse.Namespace) -> int:
+    """Regenerate docs/diagrams/ (task 7.5): one Mermaid flowchart per stage, from the ontology."""
+    from .diagrams import write
+
+    for path in write():
+        print(f"wrote {path.relative_to(REPO_ROOT)}")
+    return 0
+
+
 def cmd_shapes(args: argparse.Namespace) -> int:
     """Regenerate shapes/messages.ttl (tasks 6.1, 6.2). With --datatypes, first refresh
     catalog/elements/datatypes.csv from the NIEM ingest cache (``aoc-dfo ingest niem``)."""
@@ -213,6 +237,9 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("labelmap", help="regenerate docs/cco-label-map.md").set_defaults(func=cmd_labelmap)
     sub.add_parser("check", help="pins, registry and handling checks").set_defaults(func=cmd_check)
     sub.add_parser("prov", help="regenerate aoc-prov.ttl and provenance/sources.trig").set_defaults(func=cmd_prov)
+    sub.add_parser("flows", help="generate ontology/aoc-flows.ttl (build-flows)").set_defaults(func=cmd_flows)
+    sub.add_parser("diagrams", help="generate docs/diagrams/ from the flows (task 7.5)").set_defaults(
+        func=cmd_diagrams)
     sp = sub.add_parser("shapes", help="generate shapes/messages.ttl (build-shapes)")
     sp.add_argument("--datatypes", action="store_true",
                     help="refresh catalog/elements/datatypes.csv from the NIEM ingest cache first")

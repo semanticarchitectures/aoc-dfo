@@ -6,8 +6,8 @@ commit ``bca76b7``, vocabulary version 0.1.0). AOC-DFO aligns to them here with 
 properties: annotations, so the alignment records correspondence without pulling ENSIM's vocabulary
 into AOC-DFO's reasoning closure. Nothing imports ``aoc-align`` (design §3.7, R14.3).
 
-Only terms that exist on both sides are aligned. ENSIM's ``Interaction`` and ``CommsLink`` wait for
-``dfo:DataFlow`` (Phase 7) and ``dfo:CommunicationChannel`` (Phase 9); ENSIM's C2Node ``function``
+Only terms that exist on both sides are aligned. ``Interaction``, ``CommsLink``, ``commsLink`` and
+``viaSystem`` were added with the flow model (Amendment 012 C7); ENSIM's C2Node ``function``
 values are enumeration strings, not IRIs, so their mapping to process kinds stays in
 ``docs/ensim-alignment.md``.
 """
@@ -40,6 +40,20 @@ ALIGNMENTS = [
     ("informedBy", SKOS.relatedMatch, DFO.informedBy,
      "ENSIM's informedBy names the nodes (roles, systems) whose information feeds a decision; "
      "AOC-DFO's names the doctrinal products the decision weighs."),
+    ("Interaction", SKOS.narrowMatch, DFO.DataFlow,
+     "ENSIM's Interaction is any doctrinal edge in its interaction network, including organizational "
+     "relationships (Operates, Commands, Deploys); a dfo:DataFlow is the narrower case of a "
+     "transmission of a message or product from a producer to consumers (Amendment 012 C7)."),
+    ("CommsLink", SKOS.relatedMatch, DFO.CommunicationChannel,
+     "ENSIM's CommsLink describes one hop's medium, protocol and message format; a "
+     "dfo:CommunicationChannel is the network type a flow runs over."),
+    ("commsLink", SKOS.relatedMatch, DFO.viaChannel,
+     "ENSIM's commsLink gives a hop's medium; dfo:viaChannel gives the channel type a flow runs over."),
+    ("viaSystem", SKOS.closeMatch, DFO.viaSystem,
+     "Both name the system a flow is relayed through; ENSIM's range is any System, AOC-DFO's a "
+     "dfo:C2System."),
+    ("System", SKOS.narrowMatch, DFO.C2System,
+     "AOC-DFO's C2 systems (TBMCS, JADOCS, GCCS-J, JTT) are the C2 part of ENSIM's System."),
     ("System", SKOS.broadMatch, CCO.ont00000995,
      "ENSIM's System is representative equipment or infrastructure personnel interact with (aircraft, "
      "communications, access control, airdrop mechanisms): each is a CCO Material Artifact, and its "

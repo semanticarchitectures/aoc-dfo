@@ -1,0 +1,6 @@
+direction,flowLabel
+receives,forward Army air support requests to the JFACC
+receives,forward Army airspace coordinating measure requests to the JFACC
+receives,present the draft JIPTL to the JFACC
+receives,submit the draft air apportionment to the JFACC
+sends,submit the air apportionment recommendation to the JFC

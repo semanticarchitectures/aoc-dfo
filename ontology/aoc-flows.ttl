@@ -1,9 +1,16 @@
 # AOC-DFO — public, unclassified content only (HANDLING.md).
 # Canonical Turtle: format with `uv run aoc-dfo fmt`; CI rejects other layouts.
 
+@prefix cco: <https://www.commoncoreontologies.org/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dfo: <https://w3id.org/aoc-dfo/ontology#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/aoc-dfo/aoc-flows> a owl:Ontology ;
     rdfs:label "AOC-DFO data flows"@en ;
@@ -16,3 +23,627 @@
         <https://w3id.org/aoc-dfo/aoc-messages> ;
     owl:versionIRI <https://w3id.org/aoc-dfo/0.1.0/aoc-flows> ;
     owl:versionInfo "0.1.0" .
+
+dfo:ATOProductionAndDisseminationStage rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:DisseminateATOToWOC ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:ProvideSPINSInputsToC2PlansTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:DisseminateATOToCOD ] .
+
+dfo:AssessmentStage rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:ForwardOperationalAssessmentToJFC ] .
+
+dfo:CoordinateNavalAirspaceRequestsWithACA a owl:Class ;
+    rdfs:label "coordinate naval airspace requests with the ACA"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-composite-warfare-commander-navy-tactical-air-control-system-cwc-ntacs-p2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.5.1> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:AirspaceControlAuthorityRole ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:NavalAmphibiousLiaisonElement ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom dfo:AirspaceCoordinatingMeasureRequestCarrier ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Naval and Amphibious Liaison Element to the Airspace Control Authority: coordinate naval airspace requests with the ACA."@en ;
+    skos:editorialNote "AFDP 3-52 says airspace requests; AFMAN 13-1AOC Vol 3 para 8.5.1 names ACM requests from all airspace users as the airspace inputs."@en ;
+    dfo:trigger "for inclusion in the ACO"@en .
+
+dfo:CoordinateSOFAirspaceRequestsWithACA a owl:Class ;
+    rdfs:label "coordinate special operations airspace requests with the ACA"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-special-operations-air-ground-system-soags-p2>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.5.1> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom dfo:AirspaceCoordinatingMeasureRequestCarrier ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:SpecialOperationsLiaisonElement ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:AirspaceControlAuthorityRole ] ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Special Operations Liaison Element to the Airspace Control Authority: coordinate special operations airspace requests with the ACA."@en ;
+    skos:editorialNote "AFDP 3-52 says airspace requests; AFMAN 13-1AOC Vol 3 para 8.5.1 names ACM requests from all airspace users as the airspace inputs."@en ;
+    dfo:trigger "for inclusion in the ACO"@en .
+
+dfo:DisseminateCTPTrackDataInAOC a owl:Class ;
+    rdfs:label "disseminate CTP track data throughout the AOC"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.2.2> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:CTPManagementCell ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom dfo:AirOperationsCenter ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:CommonTacticalPicture ] ) ] ],
+        [ a owl:Restriction ;
+            owl:hasValue dfo:GCCSJ ;
+            owl:onProperty dfo:viaSystem ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Common Tactical Picture Management Cell to the Air Operations Center: disseminate CTP track data throughout the AOC."@en ;
+    skos:editorialNote "The technicians belong to the CTP Track Management Cell (para 5.5.5.1.2)."@en .
+
+dfo:DisseminateMissionReportsToSIDO a owl:Class ;
+    rdfs:label "disseminate time-sensitive mission reports to the SIDO team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.6.3.1>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.6.3.1.2> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom dfo:SeniorIntelligenceDutyOfficerTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:AnalysisCorrelationFusionTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom dfo:MissionReportMessageCarrier ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:MissionReport ] ) ] ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Analysis, Correlation, and Fusion Team to the Senior Intelligence Duty Officer Team: disseminate time-sensitive mission reports to the SIDO team."@en .
+
+dfo:DistributeAirPictureToAOC a owl:Class ;
+    rdfs:label "distribute the tactical air picture to the AOC"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-tacs-ground-elements-p16> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom dfo:AirOperationsCenter ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:CommonTacticalPicture ] ) ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:BattleControlCenter ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Battle Control Center to the Air Operations Center: distribute the tactical air picture to the AOC."@en .
+
+dfo:ExecutionPlanningAndForceExecutionStage rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:TransmitDynamicTaskingOverLink16 ] .
+
+dfo:ForwardAirSupportRequestsToJFACC a owl:Class ;
+    rdfs:label "forward Army air support requests to the JFACC"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-2>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-2.b> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:JFACCRole ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:BattlefieldCoordinationDetachment ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom dfo:AirSupportRequestMessageCarrier ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Battlefield Coordination Detachment to the Joint Force Air Component Commander: forward Army air support requests to the JFACC."@en .
+
+dfo:ForwardArmyACMRequestsToJFACC a owl:Class ;
+    rdfs:label "forward Army airspace coordinating measure requests to the JFACC"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-2>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#F-2.b> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom dfo:AirspaceCoordinatingMeasureRequestCarrier ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:BattlefieldCoordinationDetachment ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:JFACCRole ] ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Battlefield Coordination Detachment to the Joint Force Air Component Commander: forward Army airspace coordinating measure requests to the JFACC."@en .
+
+dfo:JADOCS a owl:NamedIndividual,
+        dfo:C2System ;
+    rdfs:label "Joint Automated Deep Operations Coordination System"@en ;
+    skos:altLabel "JADOCS"@en ;
+    skos:definition "An Army-developed mission management software application used by joint and coalition forces to nominate, vet, assign and plan dynamic targeting missions across the joint targeting cycle."@en ;
+    prov:wasDerivedFrom <https://w3id.org/aoc-dfo/source/AFDP-3-60#appA-common-targeting-tools-and-applications-p8> .
+
+dfo:JTT a owl:NamedIndividual,
+        dfo:C2System ;
+    rdfs:label "Joint Targeting Toolbox"@en ;
+    skos:altLabel "JTT"@en ;
+    skos:definition "The joint targeting tool of record: software modules for target development and analysis, weaponeering, target nomination, and creating the JIPTL."@en ;
+    prov:wasDerivedFrom <https://w3id.org/aoc-dfo/source/AFDP-3-60#appA-common-targeting-tools-and-applications-p3> .
+
+dfo:ObjectivesEffectsAndGuidanceStage rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:SubmitDraftApportionmentToJFACC ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:SubmitAirApportionmentRecommendationToJFC ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:DisseminateAODToTET ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:DisseminateAODToMAAPTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:ProvideApportionmentInputsToSRD ] .
+
+dfo:ProvideROEToC2PlansTeam a owl:Class ;
+    rdfs:label "provide the edited ROE to the C2 Plans Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.4.3> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:RulesOfEngagement ] ) ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:StrategyDivision ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom dfo:C2PlanningTeam ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Strategy Division to the C2 Planning Team: provide the edited ROE to the C2 Plans Team."@en ;
+    dfo:trigger "for publication in the SPINS"@en .
+
+dfo:RequestCASOverJARN a owl:Class ;
+    rdfs:label "send CAS requests to the ASOC over the JARN"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch4-streamlined-and-flexible-procedures-p8> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom dfo:AirSupportOperationsCenter ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom dfo:AirSupportRequestMessageCarrier ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:TacticalAirControlParty ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:viaChannel ;
+            owl:someValuesFrom dfo:JointAirRequestNet ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Tactical Air Control Party to the Air Support Operations Center: send CAS requests to the ASOC over the JARN."@en ;
+    skos:editorialNote "A CAS request is an air support request: the catalog's AIRSUPREQ covers preplanned and immediate CAS (JP 3-30 glossary). AFDP 3-03 notes the ASOC may develop abbreviated formats."@en .
+
+dfo:TargetDevelopmentStage rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:PresentDraftJIPTLToJFACC ] .
+
+dfo:WeaponeeringAndAllocationStage rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:PassApprovedMAAPToATOProduction ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:ProvideDraftJIPTLToMAAPTeam ] .
+
+dfo:trigger a owl:AnnotationProperty ;
+    rdfs:label "trigger"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.5> ;
+    rdfs:comment "CQ: CQ-F6"@en ;
+    rdfs:range xsd:string ;
+    skos:definition "The doctrinal condition, in the source's words, under which a data flow takes place. The flow's sources quote it."@en .
+
+dfo:DisseminateAODToMAAPTeam a owl:Class ;
+    rdfs:label "disseminate the AOD to the MAAP team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.3.4.3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#E-3> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:StrategyGuidanceTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:AirOperationsDirective ] ) ] ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000062 ;
+            owl:someValuesFrom dfo:ApproveAirOperationsDirective ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom dfo:MasterAirAttackPlanTeam ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Strategy Guidance Team to the Master Air Attack Plan Team: disseminate the AOD to the MAAP team."@en ;
+    dfo:trigger "disseminate it when approved"@en .
+
+dfo:DisseminateAODToTET a owl:Class ;
+    rdfs:label "disseminate the AOD to the TET"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.5.3.4.3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.2.4> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000062 ;
+            owl:someValuesFrom dfo:ApproveAirOperationsDirective ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom dfo:TargetingEffectsTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:AirOperationsDirective ] ) ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:StrategyGuidanceTeam ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Strategy Guidance Team to the Targeting Effects Team: disseminate the AOD to the TET."@en ;
+    dfo:trigger "disseminate it when approved"@en .
+
+dfo:DisseminateATOToCOD a owl:Class ;
+    rdfs:label "disseminate the ATO to the Combat Operations Division"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.2>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-10.b.3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-6.e.4> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom dfo:AirTaskingOrderMessageCarrier ],
+        [ a owl:Restriction ;
+            owl:hasValue dfo:TBMCS ;
+            owl:onProperty dfo:viaSystem ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:ATOProductionTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom dfo:CombatOperationsDivision ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:AirTaskingOrder ] ) ] ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the ATO Production Team to the Combat Operations Division: disseminate the ATO to the Combat Operations Division."@en ;
+    skos:editorialNote "AFMAN 13-1AOC Vol 3 para 5.2 lists the ATO among the COD's process inputs."@en .
+
+dfo:DisseminateATOToWOC a owl:Class ;
+    rdfs:label "disseminate the ATO to wing operations centers"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-wing-operations-center-woc-p2>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-10.b.3>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-6.e.4> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:ATOProductionTeam ],
+        [ a owl:Restriction ;
+            owl:hasValue dfo:TBMCS ;
+            owl:onProperty dfo:viaSystem ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom dfo:AirTaskingOrderMessageCarrier ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom dfo:WingOperationsCenter ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:AirTaskingOrder ] ) ] ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the ATO Production Team to the Wing Operations Center: disseminate the ATO to wing operations centers."@en .
+
+dfo:ForwardOperationalAssessmentToJFC a owl:Class ;
+    rdfs:label "forward the operational assessment report to the JFC"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-6-assessment-p5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.4.6> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:OperationalAssessmentTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:OperationalAssessmentReport ] ) ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:JointForceCommanderRole ] ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Operational Assessment Team to the Joint Force Commander: forward the operational assessment report to the JFC."@en ;
+    skos:editorialNote "The Joint Force Assessment Board representative is not a catalogued node."@en .
+
+dfo:GCCSJ a owl:NamedIndividual,
+        dfo:C2System ;
+    rdfs:label "Global Command and Control System - Joint"@en ;
+    skos:altLabel "GCCS-J"@en ;
+    skos:definition "A joint command and control system whose client the AOC uses to display and manipulate the common tactical picture air picture."@en ;
+    prov:wasDerivedFrom <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.5.1.2.2> .
+
+dfo:JointAirRequestNet a owl:Class ;
+    rdfs:label "Joint Air Request Net"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-03#ch4-streamlined-and-flexible-procedures-p8> ;
+    rdfs:comment "CQ: CQ-F4"@en ;
+    rdfs:subClassOf dfo:CommunicationChannel ;
+    skos:definition "A communication network the ASOC operates to receive close air support requests from the TACPs supporting ground commanders."@en .
+
+dfo:Link16Network a owl:Class ;
+    rdfs:label "Link 16 network"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.5.2> ;
+    rdfs:comment "CQ: CQ-F4"@en ;
+    rdfs:subClassOf dfo:CommunicationChannel ;
+    skos:definition "A tactical data link network over which C2 nodes exchange Link 16 J-series messages."@en .
+
+dfo:PassApprovedMAAPToATOProduction a owl:Class ;
+    rdfs:label "pass the approved MAAP to the ATO production team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.3.3>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.5> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue dfo:TBMCS ;
+            owl:onProperty dfo:viaSystem ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:MasterAirAttackPlanTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom dfo:ATOProductionTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000062 ;
+            owl:someValuesFrom dfo:ApproveMasterAirAttackPlan ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:MasterAirAttackPlan ] ) ] ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Master Air Attack Plan Team to the ATO Production Team: pass the approved MAAP to the ATO production team."@en ;
+    dfo:trigger "After the MAAP is approved"@en .
+
+dfo:PresentDraftJIPTLToJFACC a owl:Class ;
+    rdfs:label "present the draft JIPTL to the JFACC"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-5.c> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:JointIntegratedPrioritizedTargetList ] ) ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:TargetingEffectsTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:JFACCRole ] ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Targeting Effects Team to the Joint Force Air Component Commander: present the draft JIPTL to the JFACC."@en ;
+    skos:editorialNote "The draft is a JIPTL not yet approved by the JFC."@en .
+
+dfo:ProvideApportionmentInputsToSRD a owl:Class ;
+    rdfs:label "provide target strategy inputs and apportionment recommendations to the SRD"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.2.5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.2.5.3> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom dfo:StrategyDivision ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:AirApportionmentRecommendation ] ) ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:TargetingEffectsTeam ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Targeting Effects Team to the Strategy Division: provide target strategy inputs and apportionment recommendations to the SRD."@en ;
+    dfo:trigger "for AOD development"@en .
+
+dfo:ProvideDraftJIPTLToMAAPTeam a owl:Class ;
+    rdfs:label "provide the draft JIPTL to the MAAP team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-6.e.3.a> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:JointIntegratedPrioritizedTargetList ] ) ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:TargetingEffectsTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom dfo:MasterAirAttackPlanTeam ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Targeting Effects Team to the Master Air Attack Plan Team: provide the draft JIPTL to the MAAP team."@en ;
+    dfo:trigger "to begin initial planning"@en .
+
+dfo:ProvideSPINSInputsToC2PlansTeam a owl:Class ;
+    rdfs:label "provide SPINS inputs to the C2 Plans Team"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.3.4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.3.4.2> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom dfo:C2PlanningTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:MasterAirAttackPlanTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:SpecialInstructions ] ) ] ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Master Air Attack Plan Team to the C2 Planning Team: provide SPINS inputs to the C2 Plans Team."@en ;
+    skos:editorialNote "The inputs are SPINS content contributed for publication."@en .
+
+dfo:SubmitAirApportionmentRecommendationToJFC a owl:Class ;
+    rdfs:label "submit the air apportionment recommendation to the JFC"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-3.4.2>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-6.e.1.b> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:JointForceCommanderRole ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:JFACCRole ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:AirApportionmentRecommendation ] ) ] ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Joint Force Air Component Commander to the Joint Force Commander: submit the air apportionment recommendation to the JFC."@en ;
+    dfo:trigger "After consulting with other component commanders"@en .
+
+dfo:SubmitDraftApportionmentToJFACC a owl:Class ;
+    rdfs:label "submit the draft air apportionment to the JFACC"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.4> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:JFACCRole ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:AirApportionmentRecommendation ] ) ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:StrategyDivision ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Strategy Division to the Joint Force Air Component Commander: submit the draft air apportionment to the JFACC."@en .
+
+dfo:TransmitDynamicTaskingOverLink16 a owl:Class ;
+    rdfs:label "transmit dynamic target taskings to C2 nodes over Link 16"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-5-execution-planning-and-force-execution-p4>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.5>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.5.2> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom dfo:Link16JSeriesMessageCarrier ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:DynamicTargetingCell ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom dfo:C2Node ],
+        [ a owl:Restriction ;
+            owl:onProperty dfo:viaChannel ;
+            owl:someValuesFrom dfo:Link16Network ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Dynamic Targeting Cell to the C2 nodes: transmit dynamic target taskings to C2 nodes over Link 16."@en ;
+    skos:editorialNote "The Ground Track Coordinator is a member of the DT Cell (para 5.5.2.5). The consumer is any C2 node, as the source says; Link 16 traffic is J-series messages."@en ;
+    dfo:trigger "As dynamic targets emerge"@en .
+
+dfo:viaChannel a owl:ObjectProperty ;
+    rdfs:label "via channel"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.5> ;
+    rdfs:comment "CQ: CQ-F4"@en ;
+    rdfs:domain dfo:DataFlow ;
+    rdfs:range dfo:CommunicationChannel ;
+    skos:definition "Relates a data flow to the communication channel it is transmitted over."@en .
+
+dfo:CommunicationChannel a owl:Class ;
+    rdfs:label "communication channel"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.5> ;
+    rdfs:comment "CQ: CQ-F4"@en ;
+    rdfs:subClassOf cco:ont00000998 ;
+    skos:definition "A telecommunication network type over which data flows are transmitted."@en .
+
+dfo:TBMCS a owl:NamedIndividual,
+        dfo:C2System ;
+    rdfs:label "Theater Battle Management Core System"@en ;
+    skos:altLabel "TBMCS"@en ;
+    skos:definition "A force-level, integrated air C2 system that supports the preparation, modification, and dissemination of the force-level air battle plan."@en ;
+    prov:wasDerivedFrom <https://w3id.org/aoc-dfo/source/AFDP-3-60#appA-common-targeting-tools-and-applications-p10> .
+
+dfo:viaSystem a owl:ObjectProperty ;
+    rdfs:label "via system"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.5> ;
+    rdfs:comment "CQ: CQ-F5"@en ;
+    rdfs:domain dfo:DataFlow ;
+    rdfs:range dfo:C2System ;
+    skos:definition "Relates a data flow to a C2 system it runs through."@en .
+
+dfo:C2System a owl:Class ;
+    rdfs:label "C2 system"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.5> ;
+    rdfs:comment "CQ: CQ-F5"@en ;
+    rdfs:subClassOf cco:ont00000117 ;
+    skos:definition "An information processing artifact that supports command and control and through which data flows may run."@en .
+
+dfo:DataFlow a owl:Class ;
+    rdfs:label "data flow"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.5> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf cco:ont00000402 ;
+    skos:definition "An act of communication in which a producer transmits a message or doctrinal product to one or more consumers, as doctrine describes it."@en .

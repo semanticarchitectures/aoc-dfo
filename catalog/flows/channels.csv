@@ -1,0 +1,3 @@
+id,label,parent,quote,citation,definition
+Link16Network,Link 16 network,,"The GTC will transmit DT Taskings, Enemy Order of Battle updates, status updates, and any other applicable mission information that needs to be transmitted to C2 nodes via Link 16.",https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-5.5.2.5.2,A tactical data link network over which C2 nodes exchange Link 16 J-series messages.
+JointAirRequestNet,Joint Air Request Net,,The ASOC operates the Joint Air Request Net (JARN) to receive CAS requests from the TACPs supporting the ground commanders.,https://w3id.org/aoc-dfo/source/AFDP-3-03#ch4-streamlined-and-flexible-procedures-p8,A communication network the ASOC operates to receive close air support requests from the TACPs supporting ground commanders.
