@@ -74,9 +74,9 @@ Tasks changed or added by Amendment 001 are marked *(A001)*.
 
 ## Phase 6 — SHACL shapes
 
-- [ ] **6.1** Build the `build-shapes` generator: one node shape per message type from `elements.csv`, enforcing required cardinality and datatypes/enumerations. _Requirements: R8.1, R8.2, R8.3, R8.5_
-- [ ] **6.2** Implement Tier 2-unavailable handling: constrain only Tier 1a-supported facts; emit a `sh:description` limitation note. _Requirements: R8.4_
-- [ ] **6.3** Unit-test the generator with hand-built positive and negative instances for three representative message types (one per major standard).
+- [x] **6.1** Build the `build-shapes` generator: one node shape per message type from `elements.csv`, enforcing required cardinality and datatypes/enumerations. _Requirements: R8.1, R8.2, R8.3, R8.5_ *(A011)* — done 2026-12-06: `uv run aoc-dfo shapes` writes `shapes/messages.ttl` (24 message shapes, 17 field value shapes); no public cardinality, so field presence is a warning (A011 C2); facets only as NIEM publishes them (A011 C3).
+- [x] **6.2** Implement Tier 2-unavailable handling: constrain only Tier 1a-supported facts; emit a `sh:description` limitation note. _Requirements: R8.4_ *(A011)* — done 2026-12-06 (A011 C4).
+- [x] **6.3** Unit-test the generator with hand-built positive and negative instances for three representative message types (one per major standard). *(A011)* — done 2026-12-06: ATO message (USMTF), Link 16 J-series, VMF K-series (`tests/test_shapes.py`).
 
 ## Phase 7 — Flow model
 

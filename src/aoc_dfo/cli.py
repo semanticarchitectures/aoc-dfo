@@ -111,6 +111,24 @@ def cmd_elements(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_shapes(args: argparse.Namespace) -> int:
+    """Regenerate shapes/messages.ttl (tasks 6.1, 6.2). With --datatypes, first refresh
+    catalog/elements/datatypes.csv from the NIEM ingest cache (``aoc-dfo ingest niem``)."""
+    from .shapes import OUT, build_datatypes, shapes_graph
+
+    if args.datatypes:
+        from .ingest.niem import FACETS_PATH
+
+        if not FACETS_PATH.exists():
+            print(f"{FACETS_PATH.relative_to(REPO_ROOT)} missing: run `aoc-dfo ingest niem` first")
+            return 1
+        n = build_datatypes(FACETS_PATH)
+        print(f"wrote catalog/elements/datatypes.csv ({n} rows)")
+    OUT.write_text(canonical_turtle(shapes_graph()), encoding="utf-8")
+    print(f"wrote {OUT.relative_to(REPO_ROOT)}")
+    return 0
+
+
 def cmd_cq(args: argparse.Namespace) -> int:
     from .cq import run
 
@@ -195,6 +213,10 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("labelmap", help="regenerate docs/cco-label-map.md").set_defaults(func=cmd_labelmap)
     sub.add_parser("check", help="pins, registry and handling checks").set_defaults(func=cmd_check)
     sub.add_parser("prov", help="regenerate aoc-prov.ttl and provenance/sources.trig").set_defaults(func=cmd_prov)
+    sp = sub.add_parser("shapes", help="generate shapes/messages.ttl (build-shapes)")
+    sp.add_argument("--datatypes", action="store_true",
+                    help="refresh catalog/elements/datatypes.csv from the NIEM ingest cache first")
+    sp.set_defaults(func=cmd_shapes)
     sub.add_parser("validate", help="run SHACL provenance shapes").set_defaults(func=cmd_validate)
     sub.add_parser("doctrine", help="regenerate aoc-doctrine.ttl from catalog/doctrine").set_defaults(func=cmd_doctrine)
     sub.add_parser("messages", help="regenerate aoc-domain, aoc-msgstruct and aoc-messages from catalog/messages and catalog/elements").set_defaults(func=cmd_messages)

@@ -26,33 +26,51 @@ def _relabel_bnodes(graph: Graph) -> Graph:
     bnodes = {n for t in graph for n in (t[0], t[2]) if isinstance(n, BNode)}
     if not bnodes:
         return graph
-    content: dict[BNode, str] = {}
+    def memo(parts_of) -> dict[BNode, str]:
+        """Hash every blank node from the hashes of the blank nodes it depends on, iteratively (an
+        RDF list of thousands of members is a chain that deep). A dependency already on the stack is
+        a cycle and counts as the string "cycle"; none are produced here."""
+        done: dict[BNode, str] = {}
+        for root in bnodes:
+            if root in done:
+                continue
+            stack, on_stack = [root], {root}
+            while stack:
+                b = stack[-1]
+                pending = [d for d in parts_of.deps(b)
+                           if isinstance(d, BNode) and d not in done and d not in on_stack]
+                if pending:
+                    stack.append(pending[0])
+                    on_stack.add(pending[0])
+                    continue
+                done[b] = parts_of.hash(b, lambda d: done.get(d, "cycle"))
+                stack.pop()
+                on_stack.discard(b)
+        return done
 
-    def sig(b: BNode, path: frozenset = frozenset()) -> str:
-        if b in content:
-            return content[b]
-        if b in path:                        # a cycle: not produced here, but do not recurse forever
-            return "cycle"
-        parts = sorted(f"{p.n3()} {sig(o, path | {b}) if isinstance(o, BNode) else o.n3()}"
-                       for p, o in graph.predicate_objects(b))
-        content[b] = hashlib.sha1("\n".join(parts).encode()).hexdigest()
-        return content[b]
+    class Content:                           # outgoing triples, blank objects by their signatures
+        deps = staticmethod(lambda b: [o for o in graph.objects(b)])
 
-    ident: dict[BNode, str] = {}
+        @staticmethod
+        def hash(b, h):
+            parts = sorted(f"{p.n3()} {h(o) if isinstance(o, BNode) else o.n3()}"
+                           for p, o in graph.predicate_objects(b))
+            return hashlib.sha1("\n".join(parts).encode()).hexdigest()
 
-    def where(b: BNode, path: frozenset = frozenset()) -> str:
-        """Content plus where the node sits: its referrers, followed up to named resources, so two
-        copies of one expression under different classes keep different labels."""
-        if b in ident:
-            return ident[b]
-        if b in path:
-            return "cycle"
-        refs = sorted(f"{where(s, path | {b}) if isinstance(s, BNode) else s.n3()} {p.n3()}"
-                      for s, p in graph.subject_predicates(b))
-        ident[b] = hashlib.sha1((sig(b) + "|" + "|".join(refs)).encode()).hexdigest()
-        return ident[b]
+    content = memo(Content)
 
-    label = {b: BNode("b" + where(b)[:16]) for b in bnodes}
+    class Where:                             # content plus referrers, followed up to named resources
+        deps = staticmethod(lambda b: [s for s in graph.subjects(None, b)])
+
+        @staticmethod
+        def hash(b, h):
+            refs = sorted(f"{h(s) if isinstance(s, BNode) else s.n3()} {p.n3()}"
+                          for s, p in graph.subject_predicates(b))
+            return hashlib.sha1((content[b] + "|" + "|".join(refs)).encode()).hexdigest()
+
+    ident = memo(Where)
+
+    label = {b: BNode("b" + ident[b][:16]) for b in bnodes}
     out = Graph()
     for prefix, ns in graph.namespaces():
         out.bind(prefix, ns, override=True)
