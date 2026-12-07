@@ -31,8 +31,8 @@ Not applicable: echelon named-graph scoping (KB L0–L4). AOC-DFO is a reference
 | # | Result |
 |---|---|
 | C1–C6, C10–C12 | Pass (CI and tests) |
-| C7 | Pass: 1,837 citations (ontology and shapes), all resolving |
-| C8 | Partial: one shape per message type and per typed field class (Phase 6, A011); thread shapes are task 9.2 |
+| C7 | Pass: 1,863 citations (ontology and shapes), all resolving |
+| C8 | Pass: one shape per message type and per typed field class (A011), and per thread class (A014) |
 | C9 | Pass: the synthetic dataset (Phase 8) asserts no relationship that changes over time |
 | C13 | Pass: `C2Node`, `DoctrineProcess`, `Decision`, `Role` used as-is |
 | C14 | Not yet: no release |

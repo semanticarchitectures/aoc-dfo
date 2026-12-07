@@ -1,0 +1,54 @@
+# Mission-thread scenarios (task 9.3; R11.5, R13.5, R13.7; Amendment 014).
+#
+# SYNTHETIC. Each scenario is an analyst's description of a hypothetical: which artifact type would
+# move, over which channel type, between which endpoint roles, from which decision. Channel choices
+# are what-ifs, not doctrine. A step is grounded only through the doctrinal flow it realizes
+# (`realizes`); a step with none is reported by CQ-T2. R13.7 guardrail: no timing, capacity, net
+# assignments or fallback sequences from real operations appear here, and none may be added.
+#
+# `uv run aoc-dfo threads` turns this file into data/threads/scenarios.ttl.
+#
+# References are AOC-DFO names: artifact = an information artifact type (a message type or product),
+# channel = a dfo:CommunicationChannel subclass, decision = a dfo:Decision subclass, from/to = a
+# dfo:EndpointRole subclass, realizes = a dfo:DataFlow subclass, fallback_for = a step id.
+
+scenarios:
+  - id: ato-dissemination-nominal
+    label: ATO dissemination to a wing, nominal
+    kind: nominal
+    steps:
+      - {id: s1, decision: ApproveMasterAirAttackPlan, artifact: MasterAirAttackPlan,
+         channel: SIPRNetService, from: MAAPTeamEndpointRole, to: ATOProductionTeamEndpointRole,
+         realizes: PassApprovedMAAPToATOProduction}
+      - {id: s2, decision: ApproveMasterAirAttackPlan, artifact: AirTaskingOrderMessage,
+         channel: SIPRNetService, from: ATOProductionTeamEndpointRole, to: WingOperationsCenterEndpointRole,
+         realizes: DisseminateATOToWOC}
+      - {id: s3, decision: ApproveMasterAirAttackPlan, artifact: AirTaskingOrderMessage,
+         channel: SIPRNetService, from: ATOProductionTeamEndpointRole,
+         to: CombatOperationsDivisionEndpointRole, realizes: DisseminateATOToCOD}
+
+  - id: cas-dynamic-tasking-nominal
+    label: CAS dynamic tasking from the AOC through a CRC to aircraft, nominal
+    kind: crosses the AOC boundary to a TACS node
+    steps:
+      - {id: s1, decision: ApproveDynamicTargetEngagement, artifact: Link16JSeriesMessage,
+         channel: Link16Network, from: DynamicTargetingCellEndpointRole, to: CRCEndpointRole,
+         realizes: TransmitDynamicTaskingOverLink16}
+      - {id: s2, decision: ApproveDynamicTargetEngagement, artifact: Link16JSeriesMessage,
+         channel: Link16Network, from: CRCEndpointRole, to: AircraftEndpointRole}
+
+  - id: cas-dynamic-tasking-link16-degraded
+    label: CAS dynamic tasking from the AOC through a CRC to aircraft, Link 16 degraded
+    kind: degraded channel with fallback steps
+    variant_of: cas-dynamic-tasking-nominal
+    steps:
+      - {id: s1, decision: ApproveDynamicTargetEngagement, artifact: Link16JSeriesMessage,
+         channel: Link16Network, from: DynamicTargetingCellEndpointRole, to: CRCEndpointRole,
+         realizes: TransmitDynamicTaskingOverLink16}
+      - {id: s2, decision: ApproveDynamicTargetEngagement, artifact: VoiceCommunication,
+         channel: SecureVoiceNet, from: DynamicTargetingCellEndpointRole, to: CRCEndpointRole,
+         fallback_for: s1}
+      - {id: s3, decision: ApproveDynamicTargetEngagement, artifact: Link16JSeriesMessage,
+         channel: Link16Network, from: CRCEndpointRole, to: AircraftEndpointRole}
+      - {id: s4, decision: ApproveDynamicTargetEngagement, artifact: VoiceCommunication,
+         channel: SecureVoiceNet, from: CRCEndpointRole, to: AircraftEndpointRole, fallback_for: s3}

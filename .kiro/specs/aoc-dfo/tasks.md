@@ -98,11 +98,11 @@ Tasks changed or added by Amendment 001 are marked *(A001)*.
 
 ## Phase 9 — Mission-thread layer *(A001, new)*
 
-- [ ] **9.1** Author `aoc-threads.ttl`: `dfo:MissionThreadScenario`, `dfo:TransmissionStep`, `dfo:CommunicationChannel` (+ CQ-gated subclasses), `dfo:EndpointRole` (+ capability-profile subclasses), the `dfo:step*` annotation properties, `dfo:realizesFlow`, `dfo:fallbackFor`. _Requirements: R13.1, R13.2_
-- [ ] **9.2** Write the thread shapes: required step properties, `dfo:stepOrder` uniqueness per scenario, and SHACL-SPARQL subclass checks for every `dfo:step*` reference. _Requirements: R13.3, R13.4, R8.6_
-- [ ] **9.3** Author three synthetic scenarios in `data/threads/`: nominal; degraded channel with a fallback step; a counterair or CAS thread crossing to a TACS node. Each step links to the doctrinal flow it realizes, or is reported by CQ-T2. _Requirements: R11.5, R13.5, R13.7_
-- [ ] **9.4** Write CQ-T1 to CQ-T6 with SPARQL and golden answers; CQ-T6 returns a gap entry until a public source supports an unmanned endpoint. _Requirements: R13.6, R10.2_
-- [ ] **9.5** Review gate: scenario classification check (R13.7 guardrail) on every scenario PR; resolve or carry MD-1 to MD-4.
+- [x] **9.1** Author `aoc-threads.ttl`: `dfo:MissionThreadScenario`, `dfo:TransmissionStep`, `dfo:CommunicationChannel` (+ CQ-gated subclasses), `dfo:EndpointRole` (+ capability-profile subclasses), the `dfo:step*` annotation properties, `dfo:realizesFlow`, `dfo:fallbackFor`. _Requirements: R13.1, R13.2_ *(A014)* — done 2026-12-06: `uv run aoc-dfo threads` → `aoc-threads.ttl`; 7 endpoint roles; channel types in `aoc-flows` (A014 C1, C2).
+- [x] **9.2** Write the thread shapes: required step properties, `dfo:stepOrder` uniqueness per scenario, and SHACL-SPARQL subclass checks for every `dfo:step*` reference. _Requirements: R13.3, R13.4, R8.6_ *(A014)* — done 2026-12-06: `shapes/threads.ttl` with SHACL-SPARQL root checks (A014 C4).
+- [x] **9.3** Author three synthetic scenarios in `data/threads/`: nominal; degraded channel with a fallback step; a counterair or CAS thread crossing to a TACS node. Each step links to the doctrinal flow it realizes, or is reported by CQ-T2. _Requirements: R11.5, R13.5, R13.7_ *(A014)* — done 2026-12-06: three synthetic scenarios, 9 steps, 5 realizing flows (A014 C3).
+- [x] **9.4** Write CQ-T1 to CQ-T6 with SPARQL and golden answers; CQ-T6 returns a gap entry until a public source supports an unmanned endpoint. _Requirements: R13.6, R10.2_ *(A014)* — done 2026-12-06: CQ-T1 to CQ-T6; CQ-T6 returns the MD-4 gap (A014 C6).
+- [ ] **9.5** Review gate: scenario classification check (R13.7 guardrail) on every scenario PR; resolve or carry MD-1 to MD-4. *(A014)* — review packet `docs/reviews/9.5-thread-scenarios-review.md`; gate open for Kevin (A014).
 
 ## Continuous (all phases)
 

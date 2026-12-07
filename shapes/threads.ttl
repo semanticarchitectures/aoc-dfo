@@ -1,0 +1,113 @@
+# AOC-DFO — public, unclassified content only (HANDLING.md).
+# Canonical Turtle: format with `uv run aoc-dfo fmt`; CI rejects other layouts.
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dfo: <https://w3id.org/aoc-dfo/ontology#> .
+@prefix dfosh: <https://w3id.org/aoc-dfo/shapes/threads#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dfosh:MissionThreadScenarioShape a sh:NodeShape ;
+    rdfs:label "mission thread scenario shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    sh:property [ sh:message "A scenario has a label."@en ;
+            sh:minCount 1 ;
+            sh:path rdfs:label ],
+        [ sh:class dfo:MissionThreadScenario ;
+            sh:maxCount 1 ;
+            sh:message "A scenario varies at most one other scenario."@en ;
+            sh:path dfo:variantOf ],
+        [ sh:hasValue true ;
+            sh:message "A scenario is marked dfo:isSynthetic true (R11.2)."@en ;
+            sh:path dfo:isSynthetic ] ;
+    sh:targetClass dfo:MissionThreadScenario .
+
+dfosh:TransmissionStepShape a sh:NodeShape ;
+    rdfs:label "transmission step shape"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.6> ;
+    sh:description "R13.3: a step states its order, scenario, artifact type, channel type, decision, and sender and receiver endpoint roles, by reference to classes. R13.4: each reference is checked against its root class."@en ;
+    sh:property [ sh:maxCount 1 ;
+            sh:message "A step has exactly one dfo:stepSenderRole, an IRI."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dfo:stepSenderRole ],
+        [ sh:maxCount 1 ;
+            sh:message "A step has exactly one dfo:stepArtifactType, an IRI."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dfo:stepArtifactType ],
+        [ sh:maxCount 1 ;
+            sh:message "A step has exactly one dfo:stepReceiverRole, an IRI."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dfo:stepReceiverRole ],
+        [ sh:class dfo:TransmissionStep ;
+            sh:maxCount 1 ;
+            sh:message "A fallback step replaces at most one other step."@en ;
+            sh:path dfo:fallbackFor ],
+        [ sh:class dfo:MissionThreadScenario ;
+            sh:maxCount 1 ;
+            sh:message "A step is part of exactly one mission thread scenario."@en ;
+            sh:minCount 1 ;
+            sh:path obo:BFO_0000176 ],
+        [ sh:maxCount 1 ;
+            sh:message "A step has exactly one dfo:stepChannelType, an IRI."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dfo:stepChannelType ],
+        [ sh:maxCount 1 ;
+            sh:message "A step has at most one dfo:realizesFlow, an IRI."@en ;
+            sh:nodeKind sh:IRI ;
+            sh:path dfo:realizesFlow ],
+        [ sh:maxCount 1 ;
+            sh:message "A step has exactly one dfo:stepFromDecision, an IRI."@en ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dfo:stepFromDecision ],
+        [ sh:datatype xsd:positiveInteger ;
+            sh:maxCount 1 ;
+            sh:message "A step has exactly one positive integer order."@en ;
+            sh:minCount 1 ;
+            sh:path dfo:stepOrder ] ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+            sh:message "dfo:stepFromDecision value {?value} is not a subclass of dfo:Decision or dfo:Task."@en ;
+            sh:prefixes dfosh:prefixes ;
+            sh:select "SELECT $this ?value WHERE { $this dfo:stepFromDecision ?value . FILTER NOT EXISTS { { ?value rdfs:subClassOf* dfo:Decision } UNION { ?value rdfs:subClassOf* dfo:Task } } }" ],
+        [ a sh:SPARQLConstraint ;
+            sh:message "Fallback step {?value} is not in the same scenario."@en ;
+            sh:prefixes dfosh:prefixes ;
+            sh:select "SELECT $this ?value WHERE { $this dfo:fallbackFor ?value ; obo:BFO_0000176 ?s . FILTER NOT EXISTS { ?value obo:BFO_0000176 ?s } }" ],
+        [ a sh:SPARQLConstraint ;
+            sh:message "dfo:stepChannelType value {?value} is not a subclass of dfo:CommunicationChannel."@en ;
+            sh:prefixes dfosh:prefixes ;
+            sh:select "SELECT $this ?value WHERE { $this dfo:stepChannelType ?value . FILTER NOT EXISTS { ?value rdfs:subClassOf* dfo:CommunicationChannel } }" ],
+        [ a sh:SPARQLConstraint ;
+            sh:message "dfo:stepSenderRole value {?value} is not a subclass of dfo:EndpointRole."@en ;
+            sh:prefixes dfosh:prefixes ;
+            sh:select "SELECT $this ?value WHERE { $this dfo:stepSenderRole ?value . FILTER NOT EXISTS { ?value rdfs:subClassOf* dfo:EndpointRole } }" ],
+        [ a sh:SPARQLConstraint ;
+            sh:message "dfo:stepArtifactType value {?value} is not an information artifact type (a class flagged dfo:isInformationArtifactType true)."@en ;
+            sh:prefixes dfosh:prefixes ;
+            sh:select "SELECT $this ?value WHERE { $this dfo:stepArtifactType ?value . FILTER NOT EXISTS { ?value dfo:isInformationArtifactType true } }" ],
+        [ a sh:SPARQLConstraint ;
+            sh:message "dfo:realizesFlow value {?value} is not a subclass of dfo:DataFlow."@en ;
+            sh:prefixes dfosh:prefixes ;
+            sh:select "SELECT $this ?value WHERE { $this dfo:realizesFlow ?value . FILTER NOT EXISTS { ?value rdfs:subClassOf+ dfo:DataFlow } }" ],
+        [ a sh:SPARQLConstraint ;
+            sh:message "Another step of the same scenario has order {?value}."@en ;
+            sh:prefixes dfosh:prefixes ;
+            sh:select "SELECT $this ?value WHERE { $this obo:BFO_0000176 ?s ; dfo:stepOrder ?value . ?other obo:BFO_0000176 ?s ; dfo:stepOrder ?value . FILTER(?other != $this) }" ],
+        [ a sh:SPARQLConstraint ;
+            sh:message "dfo:stepReceiverRole value {?value} is not a subclass of dfo:EndpointRole."@en ;
+            sh:prefixes dfosh:prefixes ;
+            sh:select "SELECT $this ?value WHERE { $this dfo:stepReceiverRole ?value . FILTER NOT EXISTS { ?value rdfs:subClassOf* dfo:EndpointRole } }" ] ;
+    sh:targetClass dfo:TransmissionStep .
+
+dfosh:prefixes sh:declare [ sh:namespace "http://purl.obolibrary.org/obo/"^^xsd:anyURI ;
+            sh:prefix "obo" ],
+        [ sh:namespace "https://w3id.org/aoc-dfo/ontology#"^^xsd:anyURI ;
+            sh:prefix "dfo" ],
+        [ sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ;
+            sh:prefix "rdfs" ] .

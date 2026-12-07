@@ -126,6 +126,20 @@ def cmd_flows(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_threads(args: argparse.Namespace) -> int:
+    """Regenerate ontology/aoc-threads.ttl, data/threads/scenarios.ttl and shapes/threads.ttl (Phase 9)."""
+    from .build import _module
+    from .threads import DATA_OUT, SHAPES_OUT, scenarios_graph, shapes_graph, threads_graph
+
+    path, text = _module("aoc-threads", threads_graph())
+    path.write_text(text, encoding="utf-8")
+    DATA_OUT.write_text(canonical_turtle(scenarios_graph()), encoding="utf-8")
+    SHAPES_OUT.write_text(canonical_turtle(shapes_graph()), encoding="utf-8")
+    for p in (path, DATA_OUT, SHAPES_OUT):
+        print(f"wrote {p.relative_to(REPO_ROOT)}")
+    return 0
+
+
 def cmd_synthetic(args: argparse.Namespace) -> int:
     """Regenerate data/synthetic/ato-cycle.ttl from data/synthetic/scenario.yaml (tasks 8.1, 8.2)."""
     from .synthetic import OUT, synthetic_graph
@@ -270,6 +284,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("check", help="pins, registry and handling checks").set_defaults(func=cmd_check)
     sub.add_parser("prov", help="regenerate aoc-prov.ttl and provenance/sources.trig").set_defaults(func=cmd_prov)
     sub.add_parser("flows", help="generate ontology/aoc-flows.ttl (build-flows)").set_defaults(func=cmd_flows)
+    sub.add_parser("threads", help="generate the mission-thread layer (Phase 9)").set_defaults(
+        func=cmd_threads)
     sub.add_parser("synthetic", help="generate the synthetic ATO-cycle dataset (task 8.1)").set_defaults(
         func=cmd_synthetic)
     bp = sub.add_parser("build", help="rebuild every generated artifact (task 8.5)")

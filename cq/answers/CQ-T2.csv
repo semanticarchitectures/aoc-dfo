@@ -1,0 +1,5 @@
+stepLabel,sender,receiver
+"SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, Link 16 degraded, step 2",Dynamic Targeting Cell endpoint role,Control and Reporting Center endpoint role
+"SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, Link 16 degraded, step 3",Control and Reporting Center endpoint role,aircraft endpoint role
+"SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, Link 16 degraded, step 4",Control and Reporting Center endpoint role,aircraft endpoint role
+"SYNTHETIC CAS dynamic tasking from the AOC through a CRC to aircraft, nominal, step 2",Control and Reporting Center endpoint role,aircraft endpoint role
