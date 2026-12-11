@@ -6,14 +6,21 @@ channel or system where a public source states one.
 
 ```mermaid
 flowchart LR
+    AirCapableComponent["air-capable component"]
     AtoProductionTeam["ATO Production Team"]
+    JointAirOperationsCenter["Joint Air Operations Center"]
+    JointForceAirComponentCommanderRole["Joint Force Air Component Commander role"]
     MasterAirAttackPlanTeam["Master Air Attack Plan Team"]
     TargetingEffectsTeam["Targeting Effects Team"]
     MasterAirAttackPlanTeam -->|"master air attack plan<br/>system: Theater Battle Management Core System"| AtoProductionTeam
     TargetingEffectsTeam -->|"joint integrated prioritized target list"| MasterAirAttackPlanTeam
+    AirCapableComponent -->|"allocation request"| JointForceAirComponentCommanderRole
+    JointAirOperationsCenter -->|"sortie allotment message"| AirCapableComponent
 ```
 
 | Flow | From | To | Carries |
 |---|---|---|---|
 | pass the approved MAAP to the ATO production team | Master Air Attack Plan Team | ATO Production Team | master air attack plan |
 | provide the draft JIPTL to the MAAP team | Targeting Effects Team | Master Air Attack Plan Team | joint integrated prioritized target list |
+| send an allocation request to the JFACC | air-capable component | Joint Force Air Component Commander role | allocation request |
+| send the sortie allotment back to the components | Joint Air Operations Center | air-capable component | sortie allotment message |

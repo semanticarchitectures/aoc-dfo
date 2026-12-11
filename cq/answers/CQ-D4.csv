@@ -22,6 +22,10 @@ dfo:ISRNode,dfo:PEDUnit,"Processing, Exploitation, and Dissemination Unit"
 dfo:JointForceC2Node,dfo:JointForceStaff,Joint Force Staff
 dfo:JointForceC2Node,dfo:JointIntelligenceOperationsCenter,Joint Intelligence Operations Center
 dfo:JointForceC2Node,dfo:JointOperationsCenter,Joint Operations Center
+dfo:JointForceC2Node,dfo:AirCapableComponent,air-capable component
+dfo:JointForceC2Node,dfo:JointCollectionManagementBoard,joint collection management board
+dfo:JointForceC2Node,dfo:JointFiresElement,joint fires element
+dfo:JointForceC2Node,dfo:JointPersonnelRecoveryCenter,joint personnel recovery center
 dfo:LiaisonElement,dfo:AirForceLiaisonElement,Air Force Liaison Element
 dfo:LiaisonElement,dfo:AAMDCLiaisonTeam,Army Air and Missile Defense Command Liaison Team
 dfo:LiaisonElement,dfo:BattlefieldCoordinationDetachment,Battlefield Coordination Detachment

@@ -70,10 +70,18 @@ def differences() -> list[str]:
             if not p.exists() or p.read_text(encoding="utf-8") != t]
 
 
-def write() -> list[Path]:
-    written = []
-    for path, text in sorted(artifacts().items()):
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
-        written.append(path)
-    return written
+def write(max_passes: int = 3) -> list[Path]:
+    """Write every artifact, repeating until a pass changes nothing: the diagrams and the gap report
+    read the ontology modules from disk, so after a module changes they need a second pass."""
+    written: set[Path] = set()
+    for _ in range(max_passes):
+        changed = False
+        for path, text in sorted(artifacts().items()):
+            if not path.exists() or path.read_text(encoding="utf-8") != text:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text, encoding="utf-8")
+                written.add(path)
+                changed = True
+        if not changed:
+            return sorted(written)
+    raise RuntimeError(f"build did not settle in {max_passes} passes")

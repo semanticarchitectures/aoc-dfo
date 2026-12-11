@@ -51,7 +51,7 @@ Tasks changed or added by Amendment 001 are marked *(A001)*.
 - [x] **3.4** Identify unstructured flows (chat, briefings, voice) from doctrine and catalog them with the medium named. _Requirements: R4.2_ — done 2026-12-05: chat, voice, MAAP briefing, VTC, email, published document, each with its medium (A008 C4).
 - [x] **3.5** Map each doctrinal product and inter-node exchange to at least one catalog entry; log unmapped flows. _Requirements: R4.2_ — done 2026-12-05 for products: 12 conveyed, 15 logged in `catalog/messages/unmapped-products.csv`; inter-node exchanges map with tasks 7.x (A008 C7).
 - [x] **3.6** Build the `build-messages` generator: `messages.csv` → `aoc-messages.ttl` (IBE + ICE per type, `conveysProduct`, `conformsToStandard`, artifact-type flag). _Requirements: R4.4, R13.2_ *(A001, A008)* — done 2026-12-05: `uv run aoc-dfo messages`; CQ-M1 to CQ-M3.
-- [ ] **3.7** Review gate: catalog completeness against Phase 2 products and flows. — review packet: `docs/reviews/3.7-message-catalog-review.md` (2026-12-05).
+- [x] **3.7** Review gate: catalog completeness against Phase 2 products and flows. — review packet: `docs/reviews/3.7-message-catalog-review.md` (2026-12-05). — closed 2026-12-10 by Kevin (A015 C1).
 
 ## Phase 4 — Element extraction and canonical vocabulary
 
@@ -60,7 +60,7 @@ Tasks changed or added by Amendment 001 are marked *(A001)*.
 - [x] **4.3** Build the element extraction agent (Claude Code + corpus MCP) for public schema-defined message types; emit rows with provenance. _Requirements: R5.4_ — done 2026-12-05: `uv run aoc-dfo elements` verifies agent-extracted rows (quote in cited segment, qname in NIEM) and generates the catalog; no message type has a public schema, so elements come from doctrine (A009 C2, C3). 22 elements.
 - ~~**4.4** Tier 2 ingest and mapping~~ — removed by Amendment 001 (OD-1: public sources only).
 - [x] **4.5** Generate placeholder elements per message type with `dfo:sourceTier "2-unavailable"` and no invented definitions; map name-only elements or log `no-canonical-equivalent`. _Requirements: R5.3, R5.5_ *(A001, A009)* — done 2026-12-05: 18 placeholders (`2-unavailable`, no definition); 5 `no-canonical-equivalent` entries in `catalog/elements/gaps.csv` (A009 C4).
-- [ ] **4.6** Review gate: element rows spot-checked against source anchors (sample ≥10%). — review packet: `docs/reviews/4.6-element-review.md` (2026-12-05).
+- [x] **4.6** Review gate: element rows spot-checked against source anchors (sample ≥10%). — review packet: `docs/reviews/4.6-element-review.md` (2026-12-05). — closed 2026-12-10 by Kevin (A015 C1).
 
 ## Phase 5 — BFO/CCO mapping and domain layer
 
@@ -70,7 +70,7 @@ Tasks changed or added by Amendment 001 are marked *(A001)*.
 - [x] **5.4** Extend `build-messages` to emit element ICE subclasses with `cco:is_about` restrictions to domain classes per MR-2/MR-3. _Requirements: R6.3_ — done 2026-12-05: 22 element classes under `dfo:MessageField` and their MR-2 category, `is about` per MR-3, SKOS-matched to NIEM; one named segment (A010 C2–C4).
 - [x] **5.5** Run the conformance checklist; record any delta for later reconciliation with GMNS's conformance spec. _Requirements: R6.6_ *(A001, A010)* — done 2026-12-05: `docs/conformance.md` v0.2; C15 referential check added (`tests/test_referential.py`); delta against GMNS's spec recorded.
 - [x] **5.6** Write mapping/domain CQs (minimum 10). _Requirements: R10.1, R10.2_ — done 2026-12-05: CQ-X1 to CQ-X10.
-- [ ] **5.7** Review gate: reasoner consistent over full import closure; no ungated new classes. _Requirements: NFR-1_ — review packet: `docs/reviews/5.7-mapping-domain-review.md` (2026-12-05).
+- [x] **5.7** Review gate: reasoner consistent over full import closure; no ungated new classes. _Requirements: NFR-1_ — review packet: `docs/reviews/5.7-mapping-domain-review.md` (2026-12-05). — closed 2026-12-10 by Kevin (A015 C1).
 
 ## Phase 6 — SHACL shapes
 
@@ -94,7 +94,7 @@ Tasks changed or added by Amendment 001 are marked *(A001)*.
 - [x] **8.3** Execute the full CQ suite (≥30, including CQ-T1 to CQ-T6); store golden answers; enable CI diffing. _Requirements: R10.1, R10.3, R10.4_ *(A001, A013)* — done 2026-12-06 for the 38 existing CQs, diffed in CI; CQ-T1 to CQ-T6 are task 9.4 (A013 C3).
 - [x] **8.4** Generate the gap report from `dfo:sourceTier` and `dfo:supersededBy` annotations. _Requirements: R11.4_ *(A001, A013)* — done 2026-12-06: `uv run aoc-dfo gaps` → `docs/gap-report.md` (A013 C4).
 - [x] **8.5** Verify deterministic Turtle serialization across two clean builds. _Requirements: NFR-2_ *(A013)* — done 2026-12-06: `uv run aoc-dfo build --check`; two fresh-process builds byte-identical (A013 C5).
-- [ ] **8.6** Release v1.1: tag, changelog, updated spec set, amendment log closed for the release. _Requirements: R12.3, R14.4_ *(A001, A013)* — moved after Phase 9; version number, announcement and review-gate choices open for Kevin (A013 C6).
+- [ ] **8.6** Release v1.1: tag, changelog, updated spec set, amendment log closed for the release. _Requirements: R12.3, R14.4_ *(A001, A013)* — moved after Phase 9; version number, announcement and review-gate choices open for Kevin (A013 C6). Decided 2026-12-10: 0.1.0, GitHub release only (A015 C5).
 
 ## Phase 9 — Mission-thread layer *(A001, new)*
 
@@ -102,7 +102,7 @@ Tasks changed or added by Amendment 001 are marked *(A001)*.
 - [x] **9.2** Write the thread shapes: required step properties, `dfo:stepOrder` uniqueness per scenario, and SHACL-SPARQL subclass checks for every `dfo:step*` reference. _Requirements: R13.3, R13.4, R8.6_ *(A014)* — done 2026-12-06: `shapes/threads.ttl` with SHACL-SPARQL root checks (A014 C4).
 - [x] **9.3** Author three synthetic scenarios in `data/threads/`: nominal; degraded channel with a fallback step; a counterair or CAS thread crossing to a TACS node. Each step links to the doctrinal flow it realizes, or is reported by CQ-T2. _Requirements: R11.5, R13.5, R13.7_ *(A014)* — done 2026-12-06: three synthetic scenarios, 9 steps, 5 realizing flows (A014 C3).
 - [x] **9.4** Write CQ-T1 to CQ-T6 with SPARQL and golden answers; CQ-T6 returns a gap entry until a public source supports an unmanned endpoint. _Requirements: R13.6, R10.2_ *(A014)* — done 2026-12-06: CQ-T1 to CQ-T6; CQ-T6 returns the MD-4 gap (A014 C6).
-- [ ] **9.5** Review gate: scenario classification check (R13.7 guardrail) on every scenario PR; resolve or carry MD-1 to MD-4. *(A014)* — review packet `docs/reviews/9.5-thread-scenarios-review.md`; gate open for Kevin (A014).
+- [x] **9.5** Review gate: scenario classification check (R13.7 guardrail) on every scenario PR; resolve or carry MD-1 to MD-4. *(A014)* — review packet `docs/reviews/9.5-thread-scenarios-review.md`; gate open for Kevin (A014). — closed 2026-12-10 by Kevin (A015 C1).
 
 ## Continuous (all phases)
 

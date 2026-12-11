@@ -6,11 +6,18 @@ channel or system where a public source states one.
 
 ```mermaid
 flowchart LR
+    IntelligenceSurveillanceAndReconnaissanceDivision["Intelligence, Surveillance, and Reconnaissance Division"]
+    JointCollectionManagementBoard["joint collection management board"]
+    JointFiresElement["joint fires element"]
     JointForceAirComponentCommanderRole["Joint Force Air Component Commander role"]
     TargetingEffectsTeam["Targeting Effects Team"]
     TargetingEffectsTeam -->|"joint integrated prioritized target list"| JointForceAirComponentCommanderRole
+    TargetingEffectsTeam -->|"target nomination list"| JointFiresElement
+    IntelligenceSurveillanceAndReconnaissanceDivision -->|"joint integrated prioritized collection list"| JointCollectionManagementBoard
 ```
 
 | Flow | From | To | Carries |
 |---|---|---|---|
 | present the draft JIPTL to the JFACC | Targeting Effects Team | Joint Force Air Component Commander role | joint integrated prioritized target list |
+| send the approved TNL to the joint fires element | Targeting Effects Team | joint fires element | target nomination list |
+| send the draft JIPCL to the JCMB for approval | Intelligence, Surveillance, and Reconnaissance Division | joint collection management board | joint integrated prioritized collection list |

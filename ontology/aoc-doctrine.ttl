@@ -902,6 +902,16 @@ dfo:InformationSecuritySystemOfficerRole a owl:Class ;
     skos:definition "A role borne by the person who fills the Information Security System Officer position in an Air Operations Center."@en ;
     skos:editorialNote "Title as printed in 2.3.10.3."@en .
 
+dfo:IntegrateAndSynchronizeFiresPlanning a owl:Class ;
+    rdfs:label "integrate and synchronize fires planning"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch2-joint-force-commander-and-staff-responsibilities-p5> ;
+    rdfs:comment "CQ: CQ-D5"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:JointFiresElement ],
+        dfo:PlanningProcess ;
+    skos:definition "A doctrine process in which the joint fires element integrates and synchronizes fires planning and coordination across the joint force."@en .
+
 dfo:IntegrateArmyOperationsWithAirOperations a owl:Class ;
     rdfs:label "integrate Army operations with air operations"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-8.2.1>,
@@ -1065,6 +1075,17 @@ dfo:ManageAirspace a owl:Class ;
         dfo:CoordinationProcess,
         dfo:PlanningProcess ;
     skos:definition "A doctrine process in which the Airspace Management Team coordinates, integrates, and deconflicts airspace and coordination measures and produces the airspace control plan."@en .
+
+dfo:ManageCollectionRequests a owl:Class ;
+    rdfs:label "manage collection requests"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-1-objectives-effects-and-guidance-p7> ;
+    rdfs:comment "CQ: CQ-D5"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:JointCollectionManagementBoard ],
+        dfo:CoordinationProcess,
+        dfo:IntelligenceProcess ;
+    skos:definition "A doctrine process in which the joint collection management board manages collection requests and coordinates collection operations."@en .
 
 dfo:ManageCollectionRequirements a owl:Class ;
     rdfs:label "manage collection requirements"@en ;
@@ -1323,6 +1344,17 @@ dfo:PlanTaskExecuteAirMobility a owl:Class ;
         dfo:TaskingProcess ;
     skos:definition "A doctrine process in which the Air Mobility Division plans, coordinates, tasks, and executes intratheater air mobility missions in accordance with the JFACC's guidance."@en .
 
+dfo:PrepareAllocationRequest a owl:Class ;
+    rdfs:label "prepare an allocation request"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-6.e.3.b> ;
+    rdfs:comment "CQ: CQ-D5"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:AirCapableComponent ],
+        dfo:PlanningProcess,
+        dfo:TaskingProcess ;
+    skos:definition "A doctrine process in which an air-capable component prepares an allocation request for transmission to the JFACC, based on the apportionment decision, its internal requirements and air support requests."@en .
+
 dfo:ProcessExploitAndDisseminateISRData a owl:Class ;
     rdfs:label "process, exploit, and disseminate ISR data"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-6.5.4.6>,
@@ -1418,6 +1450,16 @@ dfo:ProvideNationalIntelligence a owl:Class ;
             owl:someValuesFrom dfo:NationalTacticalIntegrationElement ],
         dfo:IntelligenceProcess ;
     skos:definition "A doctrine process in which the National Tactical Integration Element reaches back to the national intelligence community for perishable national-level intelligence supporting ATO planning and execution."@en .
+
+dfo:ProvidePersonnelRecoveryInformation a owl:Class ;
+    rdfs:label "provide personnel recovery information"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-10> ;
+    rdfs:comment "CQ: CQ-D5"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:JointPersonnelRecoveryCenter ],
+        dfo:CoordinationProcess ;
+    skos:definition "A doctrine process in which the joint personnel recovery center provides the information for the personnel recovery portion of the ATO special instructions."@en .
 
 dfo:ProvideServiceComponentSupport a owl:Class ;
     rdfs:label "provide Service component support"@en ;
@@ -1754,6 +1796,15 @@ dfo:AgileControlIntegrationTeam a owl:Class ;
     skos:altLabel "ACIT"@en ;
     skos:definition "A TACS element that is a ground-based C2 element of TACP personnel acting for the JFACC, deployed rapidly to create dispersed nodes that command pockets of airspace and control joint fires."@en ;
     skos:editorialNote "Emerging doctrine in AFDP 3-0.1."@en .
+
+dfo:AirCapableComponent a owl:Class ;
+    rdfs:label "air-capable component"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-6.e.3.b>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-6.e.3.c> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:JointForceC2Node ;
+    skos:definition "A joint force C2 node: a component of the joint force that has air capability and requests the allocation of its sorties from the JFACC."@en ;
+    skos:editorialNote "Generic: any component of the joint force with air capability; JP 3-30 does not name them individually here."@en .
 
 dfo:AirForceLiaisonElement a owl:Class ;
     rdfs:label "Air Force Liaison Element"@en ;
@@ -2141,6 +2192,25 @@ dfo:IntelligenceSummary a owl:Class ;
     skos:scopeNote "CCO category: Describes the intelligence situation for a period: a CCO Report."@en ;
     dfo:isInformationArtifactType true .
 
+dfo:JointCollectionManagementBoard a owl:Class ;
+    rdfs:label "joint collection management board"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch2-joint-force-commander-and-staff-responsibilities-p3>,
+        <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-1-objectives-effects-and-guidance-p7> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:JointForceC2Node ;
+    skos:altLabel "JCMB"@en ;
+    skos:definition "A joint force C2 node: a group formed by the JFC as a joint forum that manages collection requests and coordinates collection operations, typically chaired by the J-2."@en .
+
+dfo:JointFiresElement a owl:Class ;
+    rdfs:label "joint fires element"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch2-joint-force-commander-and-staff-responsibilities-p5>,
+        <https://w3id.org/aoc-dfo/source/JP-3-60-2018#term-joint-fires-element> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:JointForceC2Node ;
+    skos:altLabel "JFE"@en ;
+    skos:definition "A joint force C2 node: an optional staff element that integrates and synchronizes fires planning and coordination and provides recommendations to the operations directorate."@en ;
+    skos:editorialNote "Optional: the JFC may approve its formation (AFDP 3-60)."@en .
+
 dfo:JointForceStaff a owl:Class ;
     rdfs:label "Joint Force Staff"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-7.a>,
@@ -2172,6 +2242,15 @@ dfo:JointOperationsCenter a owl:Class ;
     rdfs:subClassOf dfo:JointForceC2Node ;
     skos:altLabel "JOC"@en ;
     skos:definition "A joint force C2 node from which the joint force staff operates; under the joint force staff option it also functions as the C2 node for joint air operations."@en .
+
+dfo:JointPersonnelRecoveryCenter a owl:Class ;
+    rdfs:label "joint personnel recovery center"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-10>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#abbr-JPRC> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:JointForceC2Node ;
+    skos:altLabel "JPRC"@en ;
+    skos:definition "A joint force C2 node that coordinates personnel recovery with the joint air operations center and provides the information for the personnel recovery portion of the ATO special instructions."@en .
 
 dfo:JointTargetList a owl:Class ;
     rdfs:label "joint target list"@en ;
@@ -3009,15 +3088,6 @@ dfo:JointAirOperationsCenter a owl:Class ;
     skos:definition "A C2 node that is a jointly staffed facility established for planning, directing, and executing joint air operations in support of the joint force commander's operation or campaign objectives."@en ;
     skos:editorialNote "An Air Force AOC expands with joint augmentation to form the JAOC when the COMAFFOR is the JFACC (JP 3-30 II-5.b.2), but a JAOC may be built around another Service's C2 system (II-5.a.1), so it is not a subclass of AirOperationsCenter."@en .
 
-dfo:JointForceC2Node a owl:Class ;
-    rdfs:label "joint force C2 node"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1>,
-        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-7.a>,
-        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-7.b> ;
-    rdfs:comment "CQ: CQ-D4"@en ;
-    rdfs:subClassOf dfo:C2Node ;
-    skos:definition "A C2 node of a joint force commander's headquarters, such as the joint force staff and the joint operations center from which it works."@en .
-
 dfo:MarineTacticalAirCommandCenter a owl:Class ;
     rdfs:label "Marine Tactical Air Command Center"@en ;
     dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-52#ch3-marine-air-command-and-control-system-maccs-p2>,
@@ -3293,14 +3363,14 @@ dfo:ISRDivision a owl:Class ;
     skos:definition "An AOC division that is part of an Air Operations Center."@en ;
     skos:editorialNote "Abbreviated ISRD in AFMAN 13-1AOC Vol 3 (2024) and AFDP 3-0.1 (2025), IRD in AFMAN 13-1AOC Vol 2 (2020); both kept as labels. A32: its designation in AFDP 3-0.1's AOC organization."@en .
 
-dfo:TaskingProcess a owl:Class ;
-    rdfs:label "tasking process"@en ;
-    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.8>,
-        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.5>,
-        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1> ;
-    rdfs:comment "CQ: CQ-D5"@en ;
-    rdfs:subClassOf dfo:DoctrineProcess ;
-    skos:definition "A doctrine process that produces or disseminates orders assigning missions, assets or airspace to forces. ENSIM function Tasking."@en .
+dfo:JointForceC2Node a owl:Class ;
+    rdfs:label "joint force C2 node"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-7.a>,
+        <https://w3id.org/aoc-dfo/source/JP-3-30-2019#II-7.b> ;
+    rdfs:comment "CQ: CQ-D4"@en ;
+    rdfs:subClassOf dfo:C2Node ;
+    skos:definition "A C2 node of a joint force commander's headquarters, such as the joint force staff and the joint operations center from which it works."@en .
 
 dfo:AirOperationsDirective a owl:Class ;
     rdfs:label "air operations directive"@en ;
@@ -3315,6 +3385,15 @@ dfo:AirOperationsDirective a owl:Class ;
     skos:definition "A doctrinal product that is the JFACC's written guidance for an ATO period: intent, concept of operations, the JFC's apportionment decision, prioritized objectives and tasks, and desired effects for targeting."@en ;
     skos:scopeNote "CCO category: Conveys the JFACC's guidance, intent, priorities and tasks, which direct the planning and execution of an ATO period."@en ;
     dfo:isInformationArtifactType true .
+
+dfo:TaskingProcess a owl:Class ;
+    rdfs:label "tasking process"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-2.3.8>,
+        <https://w3id.org/aoc-dfo/source/AFMAN-13-1AOCV3#para-4.5.5>,
+        <https://w3id.org/aoc-dfo/source/AOC-DFO-DES-1.1#sec-3.1> ;
+    rdfs:comment "CQ: CQ-D5"@en ;
+    rdfs:subClassOf dfo:DoctrineProcess ;
+    skos:definition "A doctrine process that produces or disseminates orders assigning missions, assets or airspace to forces. ENSIM function Tasking."@en .
 
 dfo:LiaisonElement a owl:Class ;
     rdfs:label "liaison element"@en ;

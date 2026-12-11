@@ -18,6 +18,10 @@ provide target strategy inputs and apportionment recommendations to the SRD,Targ
 provide the draft JIPTL to the MAAP team,Targeting Effects Team,Master Air Attack Plan Team
 provide the edited ROE to the C2 Plans Team,Strategy Division,C2 Planning Team
 send CAS requests to the ASOC over the JARN,Tactical Air Control Party,Air Support Operations Center
+send an allocation request to the JFACC,air-capable component,Joint Force Air Component Commander role
+send the approved TNL to the joint fires element,Targeting Effects Team,joint fires element
+send the draft JIPCL to the JCMB for approval,"Intelligence, Surveillance, and Reconnaissance Division",joint collection management board
+send the sortie allotment back to the components,Joint Air Operations Center,air-capable component
 submit the air apportionment recommendation to the JFC,Joint Force Air Component Commander role,Joint Force Commander role
 submit the draft air apportionment to the JFACC,Strategy Division,Joint Force Air Component Commander role
 transmit dynamic target taskings to C2 nodes over Link 16,Dynamic Targeting Cell,C2 node

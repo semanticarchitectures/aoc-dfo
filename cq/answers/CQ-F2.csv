@@ -5,8 +5,12 @@ stageLabel,flowLabel
 "stage 1: objectives, effects, and guidance",submit the air apportionment recommendation to the JFC
 "stage 1: objectives, effects, and guidance",submit the draft air apportionment to the JFACC
 stage 2: target development,present the draft JIPTL to the JFACC
+stage 2: target development,send the approved TNL to the joint fires element
+stage 2: target development,send the draft JIPCL to the JCMB for approval
 stage 3: weaponeering and allocation,pass the approved MAAP to the ATO production team
 stage 3: weaponeering and allocation,provide the draft JIPTL to the MAAP team
+stage 3: weaponeering and allocation,send an allocation request to the JFACC
+stage 3: weaponeering and allocation,send the sortie allotment back to the components
 stage 4: ATO production and dissemination,disseminate the ATO to the Combat Operations Division
 stage 4: ATO production and dissemination,disseminate the ATO to wing operations centers
 stage 4: ATO production and dissemination,provide SPINS inputs to the C2 Plans Team

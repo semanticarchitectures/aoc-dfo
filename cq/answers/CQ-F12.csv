@@ -1,6 +1,7 @@
 categoryLabel,producerLabel,flowLabel
 TACS element,Battle Control Center,distribute the tactical air picture to the AOC
 TACS element,Tactical Air Control Party,send CAS requests to the ASOC over the JARN
+joint force C2 node,air-capable component,send an allocation request to the JFACC
 liaison element,Battlefield Coordination Detachment,forward Army air support requests to the JFACC
 liaison element,Battlefield Coordination Detachment,forward Army airspace coordinating measure requests to the JFACC
 liaison element,Naval and Amphibious Liaison Element,coordinate naval airspace requests with the ACA
