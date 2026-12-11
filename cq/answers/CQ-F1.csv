@@ -9,6 +9,7 @@ air tasking order,Wing Operations Center,disseminate the ATO to wing operations 
 common tactical picture,Air Operations Center,disseminate CTP track data throughout the AOC
 common tactical picture,Air Operations Center,distribute the tactical air picture to the AOC
 common tactical picture,C2 node,transmit dynamic target taskings to C2 nodes over Link 16
+joint integrated prioritized collection list,joint collection management board,send the draft JIPCL to the JCMB for approval
 joint integrated prioritized target list,Joint Force Air Component Commander role,present the draft JIPTL to the JFACC
 joint integrated prioritized target list,Master Air Attack Plan Team,provide the draft JIPTL to the MAAP team
 master air attack plan,ATO Production Team,pass the approved MAAP to the ATO production team
@@ -22,3 +23,4 @@ rules of engagement,Wing Operations Center,disseminate the ATO to wing operation
 special instructions,C2 Planning Team,provide SPINS inputs to the C2 Plans Team
 special instructions,Combat Operations Division,disseminate the ATO to the Combat Operations Division
 special instructions,Wing Operations Center,disseminate the ATO to wing operations centers
+target nomination list,joint fires element,send the approved TNL to the joint fires element

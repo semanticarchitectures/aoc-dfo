@@ -74,7 +74,7 @@ def test_rejects_a_quote_not_in_its_source():
 
 
 def test_rejects_an_uncatalogued_end():
-    assert any("not a catalogued" in p for p in _broken(consumers="JointFiresElement"))
+    assert any("not a catalogued" in p for p in _broken(consumers="NotACataloguedNode"))
 
 
 def test_rejects_a_trigger_not_quoted():

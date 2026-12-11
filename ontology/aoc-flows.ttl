@@ -273,9 +273,21 @@ dfo:SecureVoiceNet a owl:Class ;
 
 dfo:TargetDevelopmentStage rdfs:subClassOf [ a owl:Restriction ;
             owl:onProperty obo:BFO_0000117 ;
-            owl:someValuesFrom dfo:PresentDraftJIPTLToJFACC ] .
+            owl:someValuesFrom dfo:PresentDraftJIPTLToJFACC ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:SendTNLToJFE ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:SendDraftJIPCLToJCMB ] .
 
 dfo:WeaponeeringAndAllocationStage rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:SendAllocationRequestToJFACC ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000117 ;
+            owl:someValuesFrom dfo:SendSortieAllotmentToComponents ],
+        [ a owl:Restriction ;
             owl:onProperty obo:BFO_0000117 ;
             owl:someValuesFrom dfo:PassApprovedMAAPToATOProduction ],
         [ a owl:Restriction ;
@@ -548,6 +560,91 @@ dfo:ProvideSPINSInputsToC2PlansTeam a owl:Class ;
         dfo:DataFlow ;
     skos:definition "A data flow from the Master Air Attack Plan Team to the C2 Planning Team: provide SPINS inputs to the C2 Plans Team."@en ;
     skos:editorialNote "The inputs are SPINS content contributed for publication."@en .
+
+dfo:SendAllocationRequestToJFACC a owl:Class ;
+    rdfs:label "send an allocation request to the JFACC"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-6.e.3.b> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000062 ;
+            owl:someValuesFrom dfo:ApproveAirApportionment ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:AirCapableComponent ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom [ a owl:Restriction ;
+                    owl:onProperty obo:BFO_0000196 ;
+                    owl:someValuesFrom dfo:JFACCRole ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom dfo:AllocationRequestMessageCarrier ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the air-capable component to the Joint Force Air Component Commander: send an allocation request to the JFACC."@en ;
+    dfo:trigger "Following the JFC’s air apportionment decision"@en .
+
+dfo:SendDraftJIPCLToJCMB a owl:Class ;
+    rdfs:label "send the draft JIPCL to the JCMB for approval"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p9> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:JointIntegratedPrioritizedCollectionList ] ) ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom dfo:JointCollectionManagementBoard ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:ISRDivision ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Intelligence, Surveillance, and Reconnaissance Division to the joint collection management board: send the draft JIPCL to the JCMB for approval."@en ;
+    skos:editorialNote "Only when the JFC delegates JIPCL coordination to the JFACC."@en ;
+    dfo:trigger "The JFC may delegate authority to the JFACC to coordinate the JIPCL"@en .
+
+dfo:SendSortieAllotmentToComponents a owl:Class ;
+    rdfs:label "send the sortie allotment back to the components"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/JP-3-30-2019#III-6.e.3.c> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:JointAirOperationsCenter ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom dfo:AirCapableComponent ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom dfo:SortieAllotmentMessageCarrier ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Joint Air Operations Center to the air-capable component: send the sortie allotment back to the components."@en ;
+    skos:editorialNote "The components are the air-capable components whose ALLOREQs the JAOC reviews."@en ;
+    dfo:trigger "as required"@en .
+
+dfo:SendTNLToJFE a owl:Class ;
+    rdfs:label "send the approved TNL to the joint fires element"@en ;
+    dcterms:source <https://w3id.org/aoc-dfo/source/AFDP-3-60#ch3-stage-2-target-development-p2> ;
+    rdfs:comment "CQ: CQ-F1 CQ-F2 CQ-F3"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty cco:ont00001921 ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:intersectionOf ( cco:ont00000253 [ a owl:Restriction ;
+                                owl:onProperty obo:BFO_0000101 ;
+                                owl:someValuesFrom dfo:TargetNominationList ] ) ] ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001833 ;
+            owl:someValuesFrom dfo:TargetingEffectsTeam ],
+        [ a owl:Restriction ;
+            owl:onProperty obo:BFO_0000062 ;
+            owl:someValuesFrom dfo:ApproveTargetNominationList ],
+        [ a owl:Restriction ;
+            owl:onProperty cco:ont00001922 ;
+            owl:someValuesFrom dfo:JointFiresElement ],
+        dfo:DataFlow ;
+    skos:definition "A data flow from the Targeting Effects Team to the joint fires element: send the approved TNL to the joint fires element."@en ;
+    skos:editorialNote "The TET creates the TNL in collaboration with other AOC teams (same paragraph)."@en ;
+    dfo:trigger "Once approved by the air component commander"@en .
 
 dfo:SubmitAirApportionmentRecommendationToJFC a owl:Class ;
     rdfs:label "submit the air apportionment recommendation to the JFC"@en ;

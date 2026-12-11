@@ -60,8 +60,8 @@ def test_every_class_is_labelled_defined_cited_and_cq_gated():
     g = _module()
     classes = [c for c in g.subjects(RDF.type, OWL.Class) if str(c).startswith(str(DFO))]
     # upper + task 2.1 (nodes, positions) + task 2.2 (nodes, positions) + task 2.3 (processes,
-    # authorities) + task 2.4 (stages) + task 2.5 (products, decisions)
-    assert len(classes) == (11 + 9 + 3 + 2) + (44 + 33) + (41 + 8) + (77 + 6) + 6 + (27 + 12)
+    # authorities) + task 2.4 (stages) + task 2.5 (products, decisions) + A015 (nodes, processes)
+    assert len(classes) == (11 + 9 + 3 + 2) + (44 + 33) + (41 + 8) + (77 + 6) + 6 + (27 + 12) + (4 + 4)
     for c in classes:
         assert g.value(c, RDFS.label) and g.value(c, SKOS.definition), c
         assert any(str(o).startswith("https://w3id.org/aoc-dfo/source/") and "#" in str(o)
